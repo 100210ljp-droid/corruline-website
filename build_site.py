@@ -7,9 +7,8 @@ from content_data import PRODUCTS, INDUSTRIES, ARTICLES as _ALL_ARTICLES, MARKET
 ARTICLES = [a for a in _ALL_ARTICLES if a['slug'] in
             ('rsc-box-guide', 'flute-guide', 'source-from-china')]
 
-# Phase 1: publish five developed-market pages first.
-MARKETS = [m for m in _ALL_MARKETS if m['slug'] in
-           ('usa', 'canada', 'uk', 'australia', 'netherlands')]
+# Publish all 20 country market pages.
+MARKETS = _ALL_MARKETS
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(ROOT, 'assets', 'img')
@@ -294,7 +293,19 @@ def home():
         'name': SITE['name'], 'url': SITE['url'],
         'description': 'Manufacturer of custom corrugated boxes, mailer boxes and printed cartons for B2B buyers.',
         'email': SITE['email'], 'telephone': SITE['whatsapp_display'],
-        'address': {'@type': 'PostalAddress', 'streetAddress': SITE['address'], 'addressCountry': 'CN'}
+        'address': {'@type': 'PostalAddress', 'streetAddress': SITE['address'], 'addressCountry': 'CN'},
+        'contactPoint': {
+            '@type': 'ContactPoint', 'contactType': 'sales',
+            'email': SITE['email'], 'telephone': SITE['whatsapp_display'],
+            'availableLanguage': ['English', 'Chinese'],
+            'areaServed': ['North America', 'Europe', 'Oceania', 'Asia', 'Middle East', 'Africa']
+        },
+        'knowsAbout': [
+            'corrugated boxes', 'shipping boxes', 'mailer boxes', 'custom printed cartons',
+            'double wall and triple wall corrugated board', 'E flute', 'B flute', 'C flute',
+            'RSC regular slotted cartons', 'die-cut packaging', 'corrugated inserts and partitions',
+            'e-commerce packaging', 'produce packaging', 'heavy duty cartons'
+        ]
     }
     website = {'@type': 'WebSite', '@id': SITE['url'] + '/#website', 'url': SITE['url'], 'name': SITE['name'], 'publisher': {'@id': SITE['url'] + '/#org'}}
     page('index.html', 'Corrugated Box Manufacturer | Custom Shipping & Mailer Boxes', 
@@ -426,6 +437,7 @@ def resources_index():
     global PREFIX
     PREFIX = ''
     rows = ''.join('''<tr><td><a href="%sresources/%s.html">%s</a></td><td>%s</td></tr>''' % (PREFIX, a['slug'], esc(a['title']), esc(a['meta'][:90] + '...')) for a in ARTICLES)
+    rows = '''<tr><td><a href="%sresources/glossary.html">Corrugated Packaging Glossary</a></td><td>Plain-English definitions of RSC, E/B/C flute, ECT, burst strength, die-cut, linerboard and 20+ packaging terms.</td></tr>''' % PREFIX + rows
     body = '''%s
 <section class="page-hero"><div class="container"><div class="crumb">Home / Resources</div>
 <h1>Resources &amp; Packaging Guides</h1><p>Technical explanations and buyer guides on corrugated boxes, board selection, strength testing and sourcing from China.</p></div></section>
@@ -453,7 +465,10 @@ def article_page(a):
 %s''' % (breadcrumb([('Resources', 'resources.html'), (a['title'], '')]), esc(a['title']), esc(a['meta']),
          img(a['image'], a['title']), esc(a['intro']), secs, faq_block(a['faq']), sidebar(related), cta_band())
     schema = {'@type': 'Article', 'headline': a['title'], 'description': a['meta'],
-              'publisher': {'@id': SITE['url'] + '/#org'}, 'author': {'@type': 'Organization', 'name': 'Corruline'},
+              'publisher': {'@id': SITE['url'] + '/#org'}, 'author': {'@id': SITE['url'] + '/#org'},
+              'datePublished': '2026-12-14', 'dateModified': '2026-12-14',
+              'inLanguage': 'en', 'articleSection': 'Corrugated Packaging Guide',
+              'about': {'@type': 'Thing', 'name': 'corrugated packaging'},
               'mainEntityOfPage': SITE['url'] + '/resources/' + a['slug'] + '.html'}
     path = 'resources/%s.html' % a['slug']
     page(path, a['title'], a['meta'], body, crumbs=[('Resources', 'resources.html'), (a['title'], '')])
@@ -636,6 +651,112 @@ def quote():
          'Request a custom corrugated box quote from Corruline. Simple inquiry form with WhatsApp. MOQ 5,000 units per design.',
          body, crumbs=[('Get a Quote', '')])
 
+# ---------- GLOSSARY (answer-first content for SEO & GEO) ----------
+GLOSSARY = [
+    ('Corrugated box', 'A shipping container made from corrugated fiberboard: a fluted paper core sandwiched between two flat linerboards. The flutes give the board stiffness and cushioning while keeping it lightweight and recyclable.'),
+    ('Corrugated fiberboard', 'Paper-based board made by bonding one or more fluted sheets (medium) to flat linerboards. Also called combined board. grades are single wall, double wall and triple wall.'),
+    ('RSC (Regular Slotted Carton)', 'The most common corrugated box style. All four flaps are the same length and meet at the centre when folded, creating a flat top and bottom. RSC boxes ship flat and are inexpensive to produce.'),
+    ('E flute', 'A fine corrugated flute about 1.5 mm thick. E flute has a smooth print surface and is used for mailer boxes, retail packaging and die-cut cartons where appearance matters more than stacking strength.'),
+    ('B flute', 'A medium corrugated flute about 3 mm thick. B flute offers good crush resistance and a reasonably smooth surface, common in shipping cartons, mailers and display packaging.'),
+    ('C flute', 'A coarser corrugated flute about 4 mm thick. C flute provides the best combination of stacking strength and cushioning, and is the standard choice for shipping cartons and heavier products.'),
+    ('Double wall board', 'Corrugated board with two layers of fluting between three liner sheets. It is thicker and stronger than single wall board and is used for heavier or larger cartons and long distribution routes.'),
+    ('Triple wall board', 'Corrugated board with three layers of fluting between four liner sheets. Used as a heavy-duty alternative to wooden crates for large, heavy or industrial products.'),
+    ('Linerboard', 'The flat outer and inner sheets bonded to the fluted medium in corrugated board. Kraft linerboard is known for strength; white-top linerboard is used when high-quality printing is required.'),
+    ('Flute (corrugation)', 'The wave-shaped paper core between linerboards. The flute profile (E, B, C and combinations) determines board thickness, stiffness, cushioning and print quality.'),
+    ('ECT (Edge Crush Test)', 'A measure of a corrugated board\'s stacking strength, expressed in kN/m or lb/in. ECT measures the force needed to crush a board edge and is widely used to specify shipping cartons.'),
+    ('Burst strength', 'The pressure, measured in kPa or psi, needed to rupture corrugated board. Burst strength indicates resistance to sudden impact and is another common board specification.'),
+    ('Box compression test (BCT)', 'A test that measures the maximum compressive load an empty box can carry before collapsing. BCT is used to verify stacking performance under warehouse loads.'),
+    ('MOQ (Minimum Order Quantity)', 'The smallest quantity a manufacturer will produce in one order. Corruline\'s MOQ is 5,000 units per design, which keeps tooling, setup and printing economical.'),
+    ('Die-cut box', 'A carton cut into a custom shape by a steel-rule die, allowing self-locking tabs, hand holes, vents and special structures that a standard RSC cannot provide.'),
+    ('Mailer box', 'A self-locking corrugated box used for e-commerce and subscription shipping. Mailer boxes usually use E or B flute for a good print surface and need no tape to close.'),
+    ('Produce carton', 'A ventilated corrugated box designed for fresh fruit and vegetables. Vents allow airflow and cooling, and the board must resist moisture through the cold chain.'),
+    ('Insert / partition', 'A corrugated internal component that separates products inside a carton or protects them from movement. Partitions are common for bottles, glass and fragile goods.'),
+    ('Flexographic printing', 'A high-speed printing method that uses flexible relief plates and fast-drying inks. It is the standard printing process for corrugated boxes and suits large production runs.'),
+    ('Litho-laminated printing', 'A process where a high-quality printed paper sheet is laminated onto corrugated board. It delivers near-offset print quality for premium retail packaging.'),
+    ('FSC / recycled fibre', 'FSC is a certification for responsibly sourced fibre. Recycled fibre content reduces virgin material use. Certification and recycled content must be confirmed per order and are not assumed.'),
+    ('HS 481910', 'The Harmonised System customs code for cartons, boxes and cases of corrugated paper or paperboard. It is the standard code used in international trade statistics for corrugated shipping boxes.'),
+    ('Container load (FCL / LCL)', 'FCL means a full container load; LCL means less than a container load shared with other cargo. Corrugated boxes ship flat to reduce volume, and the choice affects freight cost per unit.'),
+]
+
+GLOSSARY_FAQ = [
+    ['What is the most common corrugated box style?', 'The Regular Slotted Carton (RSC) is the most common style. All four flaps are the same length and meet at the centre when folded. RSC boxes ship flat, cost less to produce and suit most shipping applications.'],
+    ['Which flute should I choose: E, B or C?', 'Choose E flute (about 1.5 mm) for printed mailer and retail boxes, B flute (about 3 mm) for general shipping cartons with good print, and C flute (about 4 mm) for maximum stacking strength and cushioning in shipping cartons. Double wall combines flutes for heavier loads.'],
+    ['What does ECT mean on a corrugated box specification?', 'ECT stands for Edge Crush Test. It measures the stacking strength of corrugated board in kN/m or lb/in. A higher ECT rating means the board resists compression better, which matters for stacked shipping cartons.'],
+    ['What is the minimum order quantity for custom corrugated boxes?', 'The minimum order quantity at Corruline is 5,000 units per design. Mixed designs can be discussed, but each design has its own minimum of 5,000 units.'],
+    ['How many units fit in a container?', 'It depends on box dimensions, board thickness and whether the boxes ship flat or assembled. Corrugated boxes normally ship flat (knocked down) to maximise container utilisation. Send your dimensions and we will calculate the loading quantity per 20ft or 40ft container.'],
+]
+
+def glossary():
+    global PREFIX
+    PREFIX = '../'
+    terms = ''.join('<h2>%s</h2><p>%s</p>' % (esc(term), esc(defn)) for term, defn in GLOSSARY)
+    body = '''%s
+<section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Glossary</div>
+<h1>Corrugated Packaging Glossary</h1><p>Plain-English definitions of the terms used in corrugated box specifications, board selection and export packaging. Written for B2B buyers, not engineers.</p></div></section>
+<section><div class="container content-layout"><article class="article">
+<p class="lead">This glossary defines the corrugated packaging terms that appear most often in quotations, drawings and specifications. Each definition is written to be understood without an engineering background.</p>
+%s
+<h2>Frequently asked questions</h2>%s
+<p style="font-size:13px;color:var(--muted)">Definitions are provided for general B2B packaging information. Board grades, test values and compliance requirements are confirmed per order.</p>
+</article>%s</div></section>
+%s''' % (breadcrumb([('Resources', 'resources.html'), ('Glossary', '')]), terms, faq_block(GLOSSARY_FAQ), sidebar([(p['slug'], p['title']) for p in PRODUCTS[:5]]), cta_band())
+    page('resources/glossary.html', 'Corrugated Packaging Glossary | Box Terms Defined',
+         'Plain-English definitions of 23 corrugated packaging terms: RSC, E/B/C flute, ECT, burst strength, double wall board, die-cut, MOQ and more.',
+         body, schema=faq_schema(GLOSSARY_FAQ), crumbs=[('Resources', 'resources.html'), ('Glossary', '')])
+
+# ---------- LLM DISCOVERY FILES (llms.txt standard) ----------
+def write_llms():
+    base = SITE['url']
+    core = [
+        ('Home', 'index.html', 'Corrugated box manufacturer profile, products and 20 export markets'),
+        ('Products', 'products.html', 'Eight corrugated box and packaging product ranges'),
+        ('Industries', 'industries.html', 'Industry-specific packaging solutions'),
+        ('Solutions', 'solutions.html', 'Custom packaging capabilities and options'),
+        ('Resources', 'resources.html', 'Technical guides and buyer resources'),
+        ('Corrugated Packaging Glossary', 'resources/glossary.html', 'Definitions of 23 corrugated packaging terms'),
+        ('RSC Box Guide', 'resources/rsc-box-guide.html', 'Regular Slotted Carton styles and uses'),
+        ('Flute Selection Guide', 'resources/flute-guide.html', 'How to choose E, B and C flute'),
+        ('Sourcing from China', 'resources/source-from-china.html', 'Guide to importing corrugated boxes from China'),
+        ('Global Markets', 'markets.html', '20 country market pages'),
+        ('About', 'about.html', 'Company and manufacturing overview'),
+        ('Contact', 'contact.html', 'Email, WhatsApp and address'),
+        ('Get a Quote', 'quote.html', 'Inquiry form with WhatsApp, MOQ 5,000'),
+    ]
+    lines = [
+        '# Corruline',
+        '',
+        '> B2B manufacturer of custom corrugated boxes, shipping cartons, mailer boxes and printed packaging in China. MOQ 5,000 units per design. Exports to 20 countries.',
+        '',
+        '## Key facts',
+        '',
+        '- Manufacturer, not a retailer. Production base in Shenzhen, Guangdong, China.',
+        '- Products: corrugated shipping boxes, mailer boxes, heavy duty cartons, custom printed boxes, corrugated displays, inserts and partitions, produce packaging, honeycomb protective packaging.',
+        '- Board options: single wall, double wall and triple wall; E, B and C flute.',
+        '- Minimum order quantity: 5,000 units per design.',
+        '- All products are manufactured in China and exported. No local factory, office or warehouse is claimed in any destination country.',
+        '- Trade references are to HS 481910 (cartons and boxes of corrugated paper or paperboard).',
+        '',
+        '## Documentation',
+        '',
+    ]
+    lines += ['- [%s](%s/%s): %s' % (t, base, p, d) for t, p, d in core]
+    lines += ['', '## Country market pages', '']
+    for m in MARKETS:
+        lines.append('- [%s](%s/markets/%s.html): %s' % (m['country'], base, m['slug'], m['intro'][:150]))
+    with open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
+
+    # llms-full.txt: fuller per-page summaries
+    full = ['# Corruline - full content index', '',
+            '> Custom corrugated packaging manufacturer in China. MOQ 5,000 units per design.', '']
+    for t, p, d in core:
+        full += ['## %s' % t, 'URL: %s/%s' % (base, p), d, '']
+    for m in MARKETS:
+        full += ['## %s market' % m['country'], 'URL: %s/markets/%s.html' % (base, m['slug']),
+                 'Demand: ' + m['demand'], 'Logistics: ' + m['logistics'], '']
+    with open(os.path.join(ROOT, 'llms-full.txt'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(full) + '\n')
+
 # ---------- SITEMAP / ROBOTS ----------
 all_paths = []
 def collect():
@@ -645,6 +766,7 @@ def collect():
     for p in PRODUCTS: all_paths.append('products/%s.html' % p['slug'])
     for i in INDUSTRIES: all_paths.append('industries/%s.html' % i['slug'])
     for a in ARTICLES: all_paths.append('resources/%s.html' % a['slug'])
+    all_paths.append('resources/glossary.html')
     for m in MARKETS: all_paths.append('markets/%s.html' % m['slug'])
 
 def write_sitemap():
@@ -653,7 +775,15 @@ def write_sitemap():
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % urls
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f: f.write(xml)
     with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
-        f.write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE['url'])
+        f.write('User-agent: *\nAllow: /\n\n'
+                '# AI search crawlers are welcome to read and cite this site.\n'
+                'User-agent: GPTBot\nAllow: /\n\n'
+                'User-agent: ChatGPT-User\nAllow: /\n\n'
+                'User-agent: OAI-SearchBot\nAllow: /\n\n'
+                'User-agent: PerplexityBot\nAllow: /\n\n'
+                'User-agent: ClaudeBot\nAllow: /\n\n'
+                'User-agent: Google-Extended\nAllow: /\n\n'
+                'Sitemap: %s/sitemap.xml\n' % SITE['url'])
 
 # ---------- RUN ----------
 collect()
@@ -665,10 +795,12 @@ for i in INDUSTRIES: industry_page(i)
 solutions()
 resources_index()
 for a in ARTICLES: article_page(a)
+glossary()
 markets_index()
 for m in MARKETS: market_page(m)
 about()
 contact()
 quote()
 write_sitemap()
-print('Built %d pages + sitemap.xml + robots.txt' % len(all_paths))
+write_llms()
+print('Built %d pages + sitemap.xml + robots.txt + llms.txt + llms-full.txt' % len(all_paths))
