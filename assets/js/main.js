@@ -44,9 +44,6 @@
         company: get('inq-company'),
         whatsapp: get('inq-whatsapp'),
         email: get('inq-email'),
-        country: get('inq-country'),
-        product: get('inq-product'),
-        quantity: get('inq-quantity'),
         message: get('inq-message'),
         website: get('inq-website'), // honeypot
         page: window.location.pathname
@@ -56,7 +53,7 @@
     function validate() {
       var v = values();
       if (!v.name) { alert('Please enter your name.'); return null; }
-      if (!v.whatsapp && !v.email) { alert('Please enter your WhatsApp number or business email.'); return null; }
+      if (!v.whatsapp && !v.email) { alert('Please enter a phone/WhatsApp number or your email.'); return null; }
       if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) { alert('Please enter a valid business email.'); return null; }
       return v;
     }
@@ -67,11 +64,8 @@
         '',
         'Name: ' + v.name,
         'Company: ' + (v.company || '-'),
-        'WhatsApp: ' + (v.whatsapp || '-'),
+        'Phone / WhatsApp: ' + (v.whatsapp || '-'),
         'Email: ' + (v.email || '-'),
-        'Country: ' + (v.country || '-'),
-        'Product Type: ' + (v.product || '-'),
-        'Quantity: ' + (v.quantity || '5,000 units (MOQ)'),
         'Message / Specifications: ' + (v.message || '-'),
         '',
         'Page: ' + v.page

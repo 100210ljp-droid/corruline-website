@@ -611,11 +611,8 @@ def quote_form():
   <div class="form-grid">
     <div><label for="inq-name">Your Name *</label><input id="inq-name" type="text" placeholder="Full name"></div>
     <div><label for="inq-company">Company</label><input id="inq-company" type="text" placeholder="Company name"></div>
-    <div><label for="inq-whatsapp">WhatsApp Number</label><input id="inq-whatsapp" type="text" placeholder="+86 ... or your country code"></div>
-    <div><label for="inq-email">Business Email</label><input id="inq-email" type="email" placeholder="name@company.com"></div>
-    <div><label for="inq-country">Destination Country</label><input id="inq-country" type="text" placeholder="e.g. United States"></div>
-    <div><label for="inq-product">Product Type</label><select id="inq-product"><option value="">Select a product</option>%s</select></div>
-    <div><label for="inq-quantity">Quantity</label><input id="inq-quantity" type="text" placeholder="5,000 units (MOQ)"></div>
+    <div><label for="inq-whatsapp">Phone or WhatsApp number</label><input id="inq-whatsapp" type="text" placeholder="+86 ... or your country code"></div>
+    <div><label for="inq-email">Your Email</label><input id="inq-email" type="email" placeholder="name@company.com"></div>
     <div class="full"><label for="inq-message">Box size / message</label><textarea id="inq-message" placeholder="Inside dimensions, board or flute, printing needs, destination port, or anything else we should know."></textarea></div>
     <div class="full"><label for="inq-files">Attach artwork or drawing (optional)</label>
       <label class="file-drop" for="inq-files">
@@ -627,13 +624,13 @@ def quote_form():
     </div>
   </div>
   <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="inq-website">Website</label><input id="inq-website" type="text" tabindex="-1" autocomplete="off"></div>
-  <p class="form-note">Please provide either a WhatsApp number or a business email. You may send partial details; our sales team will confirm the missing specifications. MOQ is 5,000 units per design. You can attach your artwork, drawing or specification sheet directly above &mdash; no need to send a separate email.</p>
+  <p class="form-note">Please provide either a phone/WhatsApp number or your email. You may send partial details; our sales team will confirm the missing specifications. MOQ is 5,000 units per design. You can attach your artwork, drawing or specification sheet directly above &mdash; no need to send a separate email.</p>
   <div class="form-actions">
     <button type="button" class="btn btn-primary" id="send-email">Send Inquiry</button>
     <button type="button" class="btn btn-whatsapp" id="send-whatsapp">Send via WhatsApp</button>
   </div>
   <div class="form-status" id="form-status"></div>
-</form>''' % ''.join('<option value="%s">%s</option>' % (esc(p['title']), esc(p['title'])) for p in PRODUCTS)
+</form>'''
 
 def contact():
     global PREFIX

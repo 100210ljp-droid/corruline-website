@@ -121,11 +121,8 @@ export async function onRequest(context) {
   const rows = [
     ['Name', name],
     ['Company', field('company')],
-    ['WhatsApp', whatsapp],
+    ['Phone / WhatsApp', whatsapp],
     ['Email', email],
-    ['Country', field('country')],
-    ['Product Type', field('product')],
-    ['Quantity', field('quantity')],
     ['Message / Specifications', field('message')],
     ['Source Page', field('page')],
     ['Attachments', files.length ? files.map(function (f) { return safeName(f.name); }).join(', ') : '-']
