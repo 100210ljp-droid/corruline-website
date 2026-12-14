@@ -51,11 +51,20 @@ if os.path.isdir(IMG):
                     pass
                 break
 
+# Asset version stamp from the newest image file's mtime, used to bust caches.
+def _img_ver():
+    try:
+        return str(int(max(os.path.getmtime(os.path.join(IMG, f))
+                           for f in os.listdir(IMG) if f.endswith('.webp'))))
+    except Exception:
+        return '1'
+IMG_VER = _img_ver()
+
 def img(name, alt=''):
     if name == 'produce-packaging.png':
         name = 'shipping-boxes.png'
     name = name[:-4] + '.webp' if name.endswith('.png') else name
-    return '<img src="%sassets/img/%s" alt="%s" loading="lazy">' % (PREFIX, esc(name), esc(alt))
+    return '<img src="%sassets/img/%s?v=%s" alt="%s" loading="lazy">' % (PREFIX, esc(name), IMG_VER, esc(alt))
 
 # Cache-busting version stamp from the source file's modification time.
 def asset_ver(rel):
