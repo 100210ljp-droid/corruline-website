@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://corruline.com/sitemap.xml
+Sitemap: https://corruline-website.pages.dev/sitemap.xml
