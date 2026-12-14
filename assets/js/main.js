@@ -104,14 +104,6 @@
       });
     }
 
-    // Fallback: open a mail draft if the server endpoint is unavailable
-    // (e.g. when previewing the static files locally without Cloudflare Pages).
-    function mailtoFallback(v) {
-      var text = buildText(v);
-      var subject = 'Inquiry: ' + (v.product || 'Corrugated Boxes') + ' - ' + (v.company || v.name);
-      window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-    }
-
     var emailBtn = document.getElementById('send-email');
     if (emailBtn) {
       var emailLabel = emailBtn.textContent;
@@ -124,9 +116,7 @@
             showStatus('Thank you. Your inquiry has been received — our sales team will reply shortly.');
             clearForm();
           } else {
-            // Server unavailable: still give the visitor a working path.
-            showStatus('Could not send automatically. Opening your email app as a fallback, or use the WhatsApp button for a faster reply.', true);
-            setTimeout(function () { mailtoFallback(v); }, 400);
+            showStatus('Sorry, we could not send your inquiry right now. Please try again, or use the WhatsApp button to reach our sales team directly.', true);
           }
         });
       });

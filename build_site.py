@@ -57,6 +57,16 @@ def img(name, alt=''):
     name = name[:-4] + '.webp' if name.endswith('.png') else name
     return '<img src="%sassets/img/%s" alt="%s" loading="lazy">' % (PREFIX, esc(name), esc(alt))
 
+# Cache-busting version stamp from the source file's modification time.
+def asset_ver(rel):
+    fp = os.path.join(ROOT, rel)
+    try:
+        return str(int(os.path.getmtime(fp)))
+    except OSError:
+        return '1'
+JS_VER = asset_ver('assets/js/main.js')
+CSS_VER = asset_ver('assets/css/style.css')
+
 # ---------- navigation / chrome ----------
 NAV = [
     ('Products', 'products.html'), ('Industries', 'industries.html'),
@@ -98,8 +108,8 @@ def footer():
     </div>
   </div>
 </footer>
-<script src="%sassets/js/main.js"></script>
-</body></html>''' % (PREFIX, prod, ind, res, esc(SITE['address']), SITE['email'], SITE['email'], SITE['whatsapp_link'], esc(SITE['whatsapp_display']), PREFIX)
+<script src="%sassets/js/main.js?v=%s"></script>
+</body></html>''' % (PREFIX, prod, ind, res, esc(SITE['address']), SITE['email'], SITE['email'], SITE['whatsapp_link'], esc(SITE['whatsapp_display']), PREFIX, JS_VER)
 
 def breadcrumb(items):
     parts = ['<a href="%sindex.html">Home</a>' % PREFIX]
@@ -141,14 +151,14 @@ def page(path, title, desc, body, schema=None, crumbs=None, og_type='website'):
 <meta property="og:site_name" content="Corruline">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">%s</script>
-<link rel="stylesheet" href="%sassets/css/style.css">
+<link rel="stylesheet" href="%sassets/css/style.css?v=%s">
 </head>
 <body>
 %s
 <main>
 %s
 </main>
-%s''' % (esc(title), esc(desc), canonical, PREFIX, og_type, esc(title), esc(desc), canonical, ldjson, PREFIX, header(), body, footer())
+%s''' % (esc(title), esc(desc), canonical, PREFIX, og_type, esc(title), esc(desc), canonical, ldjson, PREFIX, CSS_VER, header(), body, footer())
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, 'w', encoding='utf-8') as f:
