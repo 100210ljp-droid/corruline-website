@@ -5,8 +5,9 @@
   var CONFIG = {
     email: 'bpf2000@foxmail.com',
     whatsapp: '8615099817100',
-    // Optional: set to your Formspree / form endpoint to submit directly without opening an email app.
-    formEndpoint: ''
+    // Cloudflare Pages Function endpoint (functions/api/inquiry.js).
+    // Submitting here sends the inquiry through Brevo on the server side.
+    endpoint: '/api/inquiry'
   };
 
   // Mobile menu
@@ -30,8 +31,9 @@
   if (form) {
     var status = document.getElementById('form-status');
 
+    function get(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
     function values() {
-      var get = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
       return {
         name: get('inq-name'),
         company: get('inq-company'),
@@ -41,6 +43,7 @@
         product: get('inq-product'),
         quantity: get('inq-quantity'),
         message: get('inq-message'),
+        website: get('inq-website'), // honeypot
         page: window.location.pathname
       };
     }
@@ -69,41 +72,84 @@
       ].join('\n');
     }
 
-    function showStatus(text) {
+    function showStatus(text, isError) {
       if (!status) return;
       status.textContent = text;
       status.style.display = 'block';
+      status.style.background = isError ? '#fdecea' : '#e8f6ed';
+      status.style.color = isError ? '#a4262c' : '#155c34';
+    }
+
+    function clearForm() { form.reset(); }
+
+    function busy(btn, on, original) {
+      if (!btn) return;
+      btn.disabled = on;
+      btn.textContent = on ? 'Sending...' : original;
+    }
+
+    // Send the inquiry to the Cloudflare Pages function. Returns a promise
+    // resolving to { ok: boolean, error?: string }.
+    function postInquiry(v) {
+      return fetch(CONFIG.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(v)
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (data) {
+          return { ok: r.ok && data.ok !== false, error: data.error, message: data.message };
+        });
+      }).catch(function () {
+        return { ok: false, error: 'Network error' };
+      });
+    }
+
+    // Fallback: open a mail draft if the server endpoint is unavailable
+    // (e.g. when previewing the static files locally without Cloudflare Pages).
+    function mailtoFallback(v) {
+      var text = buildText(v);
+      var subject = 'Inquiry: ' + (v.product || 'Corrugated Boxes') + ' - ' + (v.company || v.name);
+      window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
     }
 
     var emailBtn = document.getElementById('send-email');
     if (emailBtn) {
+      var emailLabel = emailBtn.textContent;
       emailBtn.addEventListener('click', function () {
         var v = validate(); if (!v) return;
-        var text = buildText(v);
-        var subject = 'Inquiry: ' + (v.product || 'Corrugated Boxes') + ' - ' + (v.company || v.name);
-        window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-        showStatus('Your email draft is ready. Please send it in your email app. For a faster reply, also use the WhatsApp button.');
-        if (CONFIG.formEndpoint) postToEndpoint(v);
+        busy(emailBtn, true, emailLabel);
+        postInquiry(v).then(function (res) {
+          busy(emailBtn, false, emailLabel);
+          if (res.ok) {
+            showStatus('Thank you. Your inquiry has been received — our sales team will reply shortly.');
+            clearForm();
+          } else {
+            // Server unavailable: still give the visitor a working path.
+            showStatus('Could not send automatically. Opening your email app as a fallback, or use the WhatsApp button for a faster reply.', true);
+            setTimeout(function () { mailtoFallback(v); }, 400);
+          }
+        });
       });
     }
 
     var waBtn = document.getElementById('send-whatsapp');
     if (waBtn) {
+      var waLabel = waBtn.textContent;
       waBtn.addEventListener('click', function () {
         var v = validate(); if (!v) return;
         var text = buildText(v);
         window.open('https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
         showStatus('WhatsApp is opening with your inquiry. Press send there to reach our sales team.');
-        if (CONFIG.formEndpoint) postToEndpoint(v);
+        // Also record the lead on the server so nothing is lost if the buyer
+        // closes WhatsApp without pressing send. Silent, non-blocking.
+        if (v.whatsapp || v.email) {
+          fetch(CONFIG.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(v)
+          }).catch(function () {});
+        }
       });
-    }
-
-    function postToEndpoint(v) {
-      fetch(CONFIG.formEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(v)
-      }).catch(function () {});
     }
 
     // Quick WhatsApp links anywhere on the page

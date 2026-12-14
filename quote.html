@@ -42,10 +42,11 @@
     <div><label for="inq-quantity">Quantity</label><input id="inq-quantity" type="text" placeholder="5,000 units (MOQ)"></div>
     <div class="full"><label for="inq-message">Box size / message</label><textarea id="inq-message" placeholder="Inside dimensions, board or flute, printing needs, destination port, or anything else we should know."></textarea></div>
   </div>
+  <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="inq-website">Website</label><input id="inq-website" type="text" tabindex="-1" autocomplete="off"></div>
   <p class="form-note">Please provide either a WhatsApp number or a business email. You may send partial details; our sales team will confirm the missing specifications. MOQ is 5,000 units per design. If you have artwork or a drawing, send it by email or WhatsApp after submitting.</p>
   <div class="form-actions">
+    <button type="button" class="btn btn-primary" id="send-email">Send Inquiry</button>
     <button type="button" class="btn btn-whatsapp" id="send-whatsapp">Send via WhatsApp</button>
-    <button type="button" class="btn btn-outline" id="send-email">Send via Email</button>
   </div>
   <div class="form-status" id="form-status"></div>
 </form>
