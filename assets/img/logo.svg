@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 52" width="250" height="52" role="img" aria-label="Corruline">
+  <rect x="0" y="4" width="44" height="44" rx="10" fill="#16324f"/>
+  <g fill="none" stroke="#d9a05b" stroke-width="3" stroke-linecap="round">
+    <path d="M8 16 Q15 10 22 16 T36 16"/>
+    <path d="M8 25 Q15 19 22 25 T36 25"/>
+    <path d="M8 34 Q15 28 22 34 T36 34"/>
+  </g>
+  <text x="55" y="30" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" letter-spacing="0.8" fill="#16324f">CORRULINE</text>
+  <text x="56" y="43" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="700" letter-spacing="2.2" fill="#b4793c">CORRUGATED PACKAGING</text>
+</svg>

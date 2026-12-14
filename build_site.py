@@ -1,0 +1,651 @@
+# -*- coding: utf-8 -*-
+"""Build the Corruline static B2B website."""
+import os, json, html
+from content_data import PRODUCTS, INDUSTRIES, ARTICLES as _ALL_ARTICLES, MARKETS as _ALL_MARKETS
+
+# Phase 1: publish only the three highest-value technical articles.
+ARTICLES = [a for a in _ALL_ARTICLES if a['slug'] in
+            ('rsc-box-guide', 'flute-guide', 'source-from-china')]
+
+# Phase 1: publish five developed-market pages first.
+MARKETS = [m for m in _ALL_MARKETS if m['slug'] in
+           ('usa', 'canada', 'uk', 'australia', 'netherlands')]
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+IMG = os.path.join(ROOT, 'assets', 'img')
+PREFIX = ''
+SITE = {
+    'url': 'https://corruline.com',
+    'name': 'Corruline',
+    'email': 'bpf2000@foxmail.com',
+    'whatsapp_display': '+86 150 9981 7100',
+    'whatsapp_link': 'https://wa.me/8615099817100',
+    'address': 'Building 22, No. 18 Linle Road, Longgang District, Shenzhen, Guangdong 518116, China',
+    'moq': '5,000 units'
+}
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+# ---------- normalize image names ----------
+RENAMES = {
+    'Photorealistic_wide_industrial_': 'factory-floor.png',
+    'Photorealistic_product_photogr_': 'shipping-boxes.png',
+    'Photorealistic_product_photo_o_': 'mailer-boxes.png',
+    'Photorealistic_industrial_prod_': 'heavy-duty-boxes.png',
+    'Photorealistic_photograph_insi_': 'flexo-printing.png',
+    'Extreme_close_up_macro_photogr_': 'board-flutes.png',
+    'Photorealistic_quality_control_': 'quality-testing.png',
+    'Photorealistic_photograph_of_f_': 'container-loading.png',
+}
+if os.path.isdir(IMG):
+    for f in os.listdir(IMG):
+        for p, new in RENAMES.items():
+            if f.startswith(p) and f != new:
+                try:
+                    os.rename(os.path.join(IMG, f), os.path.join(IMG, new))
+                except OSError:
+                    pass
+                break
+
+def img(name, alt=''):
+    if name == 'produce-packaging.png':
+        name = 'shipping-boxes.png'
+    name = name[:-4] + '.webp' if name.endswith('.png') else name
+    return '<img src="%sassets/img/%s" alt="%s" loading="lazy">' % (PREFIX, esc(name), esc(alt))
+
+# ---------- navigation / chrome ----------
+NAV = [
+    ('Products', 'products.html'), ('Industries', 'industries.html'),
+    ('Solutions', 'solutions.html'), ('Resources', 'resources.html'),
+    ('Global Markets', 'markets.html'), ('About', 'about.html'), ('Contact', 'contact.html')
+]
+
+def header():
+    links = ''.join('<a href="%s%s">%s</a>' % (PREFIX, u, t) for t, u in NAV)
+    return '''
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="%sindex.html"><img src="%sassets/img/logo.svg" alt="Corruline - Corrugated Packaging Manufacturer" class="brand-logo"></a>
+    <nav class="main-nav" aria-label="Main navigation">%s<a class="nav-cta" href="%squote.html">Get a Quote</a></nav>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>''' % (PREFIX, PREFIX, links, PREFIX)
+
+def footer():
+    prod = ''.join('<li><a href="%sproducts/%s.html">%s</a></li>' % (PREFIX, p['slug'], esc(p['title'])) for p in PRODUCTS[:6])
+    ind = ''.join('<li><a href="%sindustries/%s.html">%s</a></li>' % (PREFIX, i['slug'], esc(i['title'])) for i in INDUSTRIES)
+    res = ''.join('<li><a href="%sresources/%s.html">%s</a></li>' % (PREFIX, a['slug'], esc(a['title'][:38])) for a in ARTICLES[:6])
+    return '''
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Corruline</h4>
+        <p>Chinese manufacturer of custom corrugated boxes, mailer boxes and retail packaging for B2B importers and brands worldwide. MOQ 5,000 units per design.</p>
+        <p><a href="%squote.html" style="color:#fff;text-decoration:underline">Request a quote &rarr;</a></p>
+      </div>
+      <div><h4>Products</h4><ul>%s</ul></div>
+      <div><h4>Solutions</h4><ul>%s</ul></div>
+      <div><h4>Resources</h4><ul>%s</ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; <span id="year">2026</span> Corruline. All rights reserved.</div>
+      <div>%s &nbsp;|&nbsp; <a href="mailto:%s">%s</a> &nbsp;|&nbsp; <a href="%s" target="_blank" rel="noopener">WhatsApp %s</a></div>
+    </div>
+  </div>
+</footer>
+<script src="%sassets/js/main.js"></script>
+</body></html>''' % (PREFIX, prod, ind, res, esc(SITE['address']), SITE['email'], SITE['email'], SITE['whatsapp_link'], esc(SITE['whatsapp_display']), PREFIX)
+
+def breadcrumb(items):
+    parts = ['<a href="%sindex.html">Home</a>' % PREFIX]
+    for label, url in items:
+        if url:
+            parts.append('<a href="%s%s">%s</a>' % (PREFIX, url, esc(label)))
+        else:
+            parts.append('<span>%s</span>' % esc(label))
+    return '<nav class="breadcrumbs container" aria-label="Breadcrumb">%s</nav>' % ' <span aria-hidden="true">/</span> '.join(parts)
+
+def page(path, title, desc, body, schema=None, crumbs=None, og_type='website'):
+    global PREFIX
+    PREFIX = '../' * path.count('/')
+    canonical = SITE['url'] + '/' + path
+    ld = []
+    if schema:
+        ld.append(schema)
+    crumbs = crumbs or []
+    ld.append({
+        '@type': 'BreadcrumbList',
+        'itemListElement': [{'@type': 'ListItem', 'position': n+1, 'name': label,
+                             'item': SITE['url'] + '/' + (url or path)}
+                            for n, (label, url) in enumerate([('Home', 'index.html')] + crumbs)]
+    })
+    ldjson = json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False)
+    out = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%s | Corruline</title>
+<meta name="description" content="%s">
+<link rel="canonical" href="%s">
+<link rel="icon" href="%sassets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="%s">
+<meta property="og:title" content="%s">
+<meta property="og:description" content="%s">
+<meta property="og:url" content="%s">
+<meta property="og:site_name" content="Corruline">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">%s</script>
+<link rel="stylesheet" href="%sassets/css/style.css">
+</head>
+<body>
+%s
+<main>
+%s
+</main>
+%s''' % (esc(title), esc(desc), canonical, PREFIX, og_type, esc(title), esc(desc), canonical, ldjson, PREFIX, header(), body, footer())
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, 'w', encoding='utf-8') as f:
+        f.write(out)
+    return path
+
+def faq_block(faqs):
+    if not faqs:
+        return ''
+    items = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (esc(q), esc(a)) for q, a in faqs)
+    return '<div class="faq">%s</div>' % items
+
+def faq_schema(faqs):
+    return {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q,
+            'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faqs]}
+
+def cta_band(title='Ready to quote your corrugated boxes?', text='Share your box dimensions, quantity and destination. MOQ 5,000 units per design.'):
+    return '''
+<section class="tint"><div class="container"><div class="cta-band">
+  <div><h2>%s</h2><p>%s</p></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <a class="btn btn-primary" href="%squote.html">Request a Quote</a>
+    <a class="btn btn-ghost" href="%s" target="_blank" rel="noopener">WhatsApp Us</a>
+  </div>
+</div></div></section>''' % (esc(title), esc(text), PREFIX, SITE['whatsapp_link'])
+
+def sidebar(product_links, title='Related Products'):
+    lis = ''.join('<li><a href="%sproducts/%s.html">%s</a></li>' % (PREFIX, slug, esc(nm)) for slug, nm in product_links)
+    return '''<aside class="sidebar">
+      <div class="card"><h3>%s</h3><ul>%s</ul></div>
+      <div class="card"><h3>Talk to our sales team</h3><p style="font-size:14px;color:var(--muted)">Response by email or WhatsApp. Include your box size and quantity for a faster quotation.</p>
+      <a class="btn btn-whatsapp btn-sm" href="%s" target="_blank" rel="noopener" style="width:100%%">WhatsApp %s</a>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px">MOQ %s per design</p></div>
+    </aside>''' % (esc(title), lis, SITE['whatsapp_link'], esc(SITE['whatsapp_display']), SITE['moq'])
+
+# ---------- HOME ----------
+def home():
+    global PREFIX
+    PREFIX = ''
+    prod_cards = ''.join('''<article class="card product-card">%s<div class="card-body"><h3><a href="%sproducts/%s.html">%s</a></h3><p>%s</p><span class="link-arrow">View details</span></div></article>''' %
+        (img(p['image'], p['h1']), PREFIX, p['slug'], esc(p['title']), esc(p['intro'][:150] + '...')) for p in PRODUCTS[:4])
+    apps = [('Contain', 'Shipping cartons engineered to move products through distribution and storage without damage.', 'contain'),
+            ('Protect', 'Inserts, partitions and multi-wall boards that protect what is inside the carton.', 'protect'),
+            ('Promote', 'Printed cartons and displays that turn packaging into a brand touchpoint.', 'promote')]
+    app_cards = ''.join('''<div class="card"><div class="card-icon">%s</div><h3>%s</h3><p>%s</p><a class="link-arrow" href="%ssolutions.html#%s">Explore</a></div>''' %
+        (['&#9635;','&#9673;','&#9733;'][n], t, esc(d), PREFIX, anchor) for n, (t, d, anchor) in enumerate(apps))
+    ind_cards = ''.join('''<article class="card"><h3><a href="%sindustries/%s.html">%s</a></h3><p>%s</p><a class="link-arrow" href="%sindustries/%s.html">See solutions</a></article>''' %
+        (PREFIX, i['slug'], esc(i['title']), esc(i['intro'][:130] + '...'), PREFIX, i['slug']) for i in INDUSTRIES[:6])
+    regions = {}
+    for m in MARKETS:
+        regions.setdefault(m['region'], []).append(m)
+    market_html = ''
+    for r, items in regions.items():
+        links = ''.join('<a href="%smarkets/%s.html">%s<span>Custom corrugated boxes</span></a>' % (PREFIX, m['slug'], esc(m['country'])) for m in items)
+        market_html += '<div class="region-block"><h3>%s</h3><div class="market-list">%s</div></div>' % (esc(r), links)
+    art_cards = ''.join('''<li><a href="%sresources/%s.html">%s</a></li>''' % (PREFIX, a['slug'], esc(a['title'])) for a in ARTICLES[:5])
+    body = '''
+<section class="hero"><div class="container hero-inner">
+  <div>
+    <span style="color:#e7b87a;letter-spacing:2px;font-size:12px;font-weight:800">CHINA CORRUGATED BOX MANUFACTURER</span>
+    <h1>Custom Corrugated Boxes Built for Global B2B Buyers</h1>
+    <p class="lead">Shipping boxes, mailer boxes and printed cartons manufactured in China for importers, distributors, brands and manufacturers in 20 target markets. MOQ 5,000 units per design.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="%squote.html">Get a Corrugated Box Quote</a>
+      <a class="btn btn-ghost" href="%sproducts.html">Browse Products</a>
+    </div>
+    <div class="hero-proof">
+      <div><strong>5,000</strong><span>Units MOQ per design</span></div>
+      <div><strong>20</strong><span>Global markets served</span></div>
+      <div><strong>Custom</strong><span>Sizes, flutes &amp; printing</span></div>
+      <div><strong>Direct</strong><span>Factory supply from China</span></div>
+    </div>
+  </div>
+  <div class="hero-media">%s</div>
+</div></section>
+
+<section class="alt"><div class="container"><div class="section-head">
+  <span class="eyebrow">Packaging applications</span><h2>Corrugated packaging for every business need</h2>
+  <p>Following the way packaging buyers think, we organise our capability around what a box must do, not only its shape.</p>
+</div><div class="grid g3">%s</div></div></section>
+
+<section><div class="container"><div class="section-head">
+  <span class="eyebrow">Products</span><h2>Corrugated boxes and packaging we manufacture</h2>
+  <p>From standard shipping cartons to custom printed mailers, every product is made to your specification and checked before shipment.</p>
+</div><div class="grid g4">%s</div>
+<div class="center" style="margin-top:32px"><a class="btn btn-outline" href="%sproducts.html">View all products</a></div></div></section>
+
+<section class="tint"><div class="container"><div class="section-head">
+  <span class="eyebrow">How we work</span><h2>From inquiry to container, clearly defined</h2>
+  <p>A straightforward process designed for B2B procurement teams.</p>
+</div><div class="steps">
+  <div class="step"><h4>Inquiry</h4><p>Send size, quantity, board and destination.</p></div>
+  <div class="step"><h4>Specification</h4><p>We confirm structure, flute and print details.</p></div>
+  <div class="step"><h4>Sample</h4><p>Physical sample reviewed and approved.</p></div>
+  <div class="step"><h4>Production</h4><p>Mass production with in-process checks.</p></div>
+  <div class="step"><h4>Export</h4><p>Packing, documents and shipment arranged.</p></div>
+</div></div></section>
+
+<section class="alt"><div class="container"><div class="section-head">
+  <span class="eyebrow">Industries</span><h2>Solutions by industry</h2>
+  <p>Different products face different risks in transit. We design corrugated packaging around the conditions your goods actually see.</p>
+</div><div class="grid g3">%s</div></div></section>
+
+<section><div class="container"><div class="content-layout">
+  <div><span class="eyebrow">Knowledge</span><h2>Technical guides for packaging buyers</h2>
+  <p class="lead">Practical answers on box styles, board selection, strength testing and sourcing from China.</p>
+  <ul class="article">%s</ul>
+  <a class="link-arrow" href="%sresources.html">Visit the resource centre</a></div>
+  <div class="card"><h3>Quick specification checklist</h3>
+    <ul class="article"><li>Inside length x width x height</li><li>Box style and board / flute</li><li>Print colours and artwork</li><li>Quantity (MOQ 5,000)</li><li>Destination country</li><li>Product weight and stacking need</li></ul>
+    <a class="btn btn-primary btn-sm" href="%squote.html" style="width:100%%;margin-top:8px">Send your specification</a>
+  </div>
+</div></div></section>
+
+<section class="tint"><div class="container"><div class="section-head">
+  <span class="eyebrow">Global Markets</span><h2>Serving importers in 20 target countries</h2>
+  <p>Every market page explains the local demand profile, product fit and the real logistics route from our production base in China. We do not claim local factories, offices or warehouses.</p>
+</div>%s</div></section>
+
+%s
+''' % (PREFIX, PREFIX, img('factory-floor.png', 'Corrugated box manufacturing workshop'), app_cards, prod_cards, PREFIX, ind_cards, art_cards, PREFIX, PREFIX, market_html, cta_band())
+    schema = {
+        '@type': 'Organization', '@id': SITE['url'] + '/#org',
+        'name': SITE['name'], 'url': SITE['url'],
+        'description': 'Manufacturer of custom corrugated boxes, mailer boxes and printed cartons for B2B buyers.',
+        'email': SITE['email'], 'telephone': SITE['whatsapp_display'],
+        'address': {'@type': 'PostalAddress', 'streetAddress': SITE['address'], 'addressCountry': 'CN'}
+    }
+    website = {'@type': 'WebSite', '@id': SITE['url'] + '/#website', 'url': SITE['url'], 'name': SITE['name'], 'publisher': {'@id': SITE['url'] + '/#org'}}
+    page('index.html', 'Corrugated Box Manufacturer | Custom Shipping & Mailer Boxes', 
+         'Corruline is a Chinese corrugated box manufacturer supplying custom shipping boxes, mailer boxes and printed cartons to B2B buyers in 20 countries. MOQ 5,000 units.',
+         body, schema=website, crumbs=[])
+    # add Organization to home schema separately by rewriting
+    p = os.path.join(ROOT, 'index.html')
+    s = open(p, encoding='utf-8').read()
+    s = s.replace('"@graph": [', '"@graph": [' + json.dumps(schema, ensure_ascii=False) + ',', 1)
+    open(p, 'w', encoding='utf-8').write(s)
+
+# ---------- PRODUCTS ----------
+def products_index():
+    global PREFIX
+    PREFIX = ''
+    cards = ''.join('''<article class="card product-card">%s<div class="card-body"><h3><a href="%sproducts/%s.html">%s</a></h3><p>%s</p><span class="link-arrow">View product</span></div></article>''' %
+        (img(p['image'], p['h1']), PREFIX, p['slug'], esc(p['title']), esc(p['intro'][:160] + '...')) for p in PRODUCTS)
+    body = '''%s
+<section class="page-hero"><div class="container"><div class="crumb">Home / Products</div>
+<h1>Corrugated Boxes &amp; Packaging Products</h1>
+<p>Custom corrugated shipping boxes, mailer boxes, heavy-duty cartons and printed packaging manufactured in China. MOQ 5,000 units per design.</p></div></section>
+<section><div class="container"><div class="grid g3">%s</div></div></section>
+%s''' % (breadcrumb([('Products', '')]), cards, cta_band())
+    page('products.html', 'Corrugated Box Products | Custom Packaging Manufacturer',
+         'Explore custom corrugated shipping boxes, mailer boxes, heavy-duty cartons, printed boxes and protective packaging. Factory supply, MOQ 5,000.',
+         body, crumbs=[('Products', '')])
+
+def product_page(p):
+    global PREFIX
+    PREFIX = '../'
+    feats = ''.join('<div class="feature-item"><h3>%s</h3><p>%s</p></div>' % (esc(t), esc(d)) for t, d in p['features'])
+    struct_rows = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % tuple(esc(x) for x in r) for r in p['structures'])
+    spec_rows = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (esc(a), esc(b)) for a, b in p['specs'])
+    related = [(x['slug'], x['title']) for x in PRODUCTS if x['slug'] != p['slug']][:5]
+    body = '''%s
+<section class="page-hero"><div class="container"><div class="crumb">Home / Products / %s</div>
+<h1>%s</h1><p>%s</p></div></section>
+%s
+<section><div class="container content-layout"><article class="article">
+  <h2>Product overview</h2><p class="lead">%s</p>
+  <h2>Key features</h2><div class="grid g2">%s</div>
+  <h2>Box types and structures</h2>
+  <table><thead><tr><th>Structure</th><th>Description</th><th>Typical use</th></tr></thead><tbody>%s</tbody></table>
+  <h2>Specification and customization</h2>
+  <table><thead><tr><th>Item</th><th>Options / requirement</th></tr></thead><tbody>%s</tbody></table>
+  <div class="note">All specifications, lead times and test values are confirmed against your drawing, sample and order. We do not publish unverified performance figures.</div>
+  <h2>Frequently asked questions</h2>%s
+</article>%s</div></section>
+%s''' % (breadcrumb([('Products', 'products.html'), (p['title'], '')]), esc(p['title']), esc(p['h1']), esc(p['intro'][:200]),
+         '<section style="padding:34px 0 0"><div class="container">' + img(p['image'], p['h1']) + '</div></section>',
+         esc(p['intro']), feats, struct_rows, spec_rows, faq_block(p['faq']), sidebar(related), cta_band())
+    schema = {'@type': 'Product', 'name': p['h1'], 'description': p['intro'],
+              'brand': {'@type': 'Brand', 'name': 'Corruline'},
+              'manufacturer': {'@id': SITE['url'] + '/#org'},
+              'audience': {'@type': 'BusinessAudience'},
+              'url': SITE['url'] + '/products/' + p['slug'] + '.html'}
+    path = 'products/%s.html' % p['slug']
+    page(path, p['h1'], p['meta'], body, schema=faq_schema(p['faq']), crumbs=[('Products', 'products.html'), (p['title'], '')])
+    fp = os.path.join(ROOT, path)
+    s = open(fp, encoding='utf-8').read()
+    s = s.replace('"@graph": [', '"@graph": [' + json.dumps(schema, ensure_ascii=False) + ',', 1)
+    open(fp, 'w', encoding='utf-8').write(s)
+
+# ---------- INDUSTRIES ----------
+def industries_index():
+    global PREFIX
+    PREFIX = ''
+    cards = ''.join('''<article class="card product-card">%s<div class="card-body"><h3><a href="%sindustries/%s.html">%s</a></h3><p>%s</p><span class="link-arrow">View solutions</span></div></article>''' %
+        (img(i['image'], i['h1']), PREFIX, i['slug'], esc(i['title']), esc(i['intro'][:150] + '...')) for i in INDUSTRIES)
+    body = '''%s
+<section class="page-hero"><div class="container"><div class="crumb">Home / Industries</div>
+<h1>Industries We Serve</h1><p>Corrugated packaging solutions built around the handling, protection and presentation needs of specific industries.</p></div></section>
+<section><div class="container"><div class="grid g3">%s</div></div></section>
+%s''' % (breadcrumb([('Industries', '')]), cards, cta_band())
+    page('industries.html', 'Industries Served | Corrugated Packaging Solutions',
+         'Corrugated packaging for e-commerce, food and beverage, agriculture, electronics, automotive and retail industries. Custom boxes, MOQ 5,000.',
+         body, crumbs=[('Industries', '')])
+
+def industry_page(i):
+    global PREFIX
+    PREFIX = '../'
+    needs = ''.join('<div class="feature-item"><h3>%s</h3><p>%s</p></div>' % (esc(t), esc(d)) for t, d in i['needs'])
+    plinks = [(p['slug'], p['title']) for p in PRODUCTS if p['slug'] in i['products']]
+    body = '''%s
+<section class="page-hero"><div class="container"><div class="crumb">Home / Industries / %s</div>
+<h1>%s</h1><p>%s</p></div></section>
+<section style="padding:34px 0 0"><div class="container">%s</div></section>
+<section><div class="container content-layout"><article class="article">
+<h2>What this market needs from corrugated packaging</h2><div class="grid g2">%s</div>
+<h2>Recommended products</h2>
+<ul>%s</ul>
+<h2>How we support your programme</h2>
+<p>We start from your product dimensions, weight and distribution route, then confirm board grade, box structure, printing and internal protection. A physical sample is approved before production. Every order has a minimum of %s units per design, and export documents and shipping terms are agreed before dispatch.</p>
+<div class="note">Material compliance, test requirements and delivery terms depend on the destination market and are confirmed in writing for each project.</div>
+</article>%s</div></section>
+%s''' % (breadcrumb([('Industries', 'industries.html'), (i['title'], '')]), esc(i['title']), esc(i['h1']), esc(i['intro']),
+         img(i['image'], i['h1']), needs,
+         ''.join('<li><a href="%sproducts/%s.html">%s</a></li>' % (PREFIX, s, esc(n)) for s, n in plinks), SITE['moq'],
+         sidebar(plinks), cta_band())
+    page('industries/%s.html' % i['slug'], i['h1'], i['meta'], body, crumbs=[('Industries', 'industries.html'), (i['title'], '')])
+
+# ---------- SOLUTIONS ----------
+def solutions():
+    global PREFIX
+    PREFIX = ''
+    blocks = [('contain','Contain','Shipping cartons built to move goods through warehouses, ports and last-mile networks. Reliable dimensions, consistent board and efficient pallet patterns.'),
+              ('protect','Protect','Inserts, partitions, layer pads and multi-wall constructions that reduce damage from movement, stacking and handling.'),
+              ('promote','Promote','Printed cartons, mailers and retail displays that carry your brand from the distribution centre to the shelf.')]
+    secs = ''.join('''<div id="%s" style="margin-bottom:34px"><h3>%s</h3><p>%s</p><a class="link-arrow" href="%sproducts.html">Explore products</a></div>''' %
+        (a, t, esc(d), PREFIX) for a, t, d in blocks)
+    body = '''%s
+<section class="page-hero"><div class="container"><div class="crumb">Home / Solutions</div>
+<h1>Corrugated Packaging Solutions</h1><p>We organise our manufacturing capability the way buyers specify packaging: by what the box must contain, protect and promote.</p></div></section>
+<section><div class="container content-layout"><article class="article">%s
+<h2>By industry</h2><p>Each industry has different handling and presentation requirements. Start from the industry page that matches your business, then follow the linked product pages.</p>
+<ul>%s</ul>
+<h2>By board and structure</h2><p>Single wall, double wall and triple wall constructions; E, B and C flute; RSC, die-cut, mailer, full overlap and display structures. Selection is based on product weight, box size, stack height and print requirement.</p>
+<a class="link-arrow" href="%sresources/flute-guide.html">Read the flute selection guide</a>
+</article>%s</div></section>
+%s''' % (breadcrumb([('Solutions', '')]), secs,
+         ''.join('<li><a href="%sindustries/%s.html">%s</a></li>' % (PREFIX, i['slug'], esc(i['title'])) for i in INDUSTRIES),
+         PREFIX, sidebar([(p['slug'], p['title']) for p in PRODUCTS[:5]]), cta_band())
+    page('solutions.html', 'Corrugated Packaging Solutions | Contain, Protect, Promote',
+         'Custom corrugated solutions organised by application: contain, protect and promote. Industry-specific packaging from a China manufacturer.',
+         body, crumbs=[('Solutions', '')])
+
+# ---------- RESOURCES ----------
+def resources_index():
+    global PREFIX
+    PREFIX = ''
+    rows = ''.join('''<tr><td><a href="%sresources/%s.html">%s</a></td><td>%s</td></tr>''' % (PREFIX, a['slug'], esc(a['title']), esc(a['meta'][:90] + '...')) for a in ARTICLES)
+    body = '''%s
+<section class="page-hero"><div class="container"><div class="crumb">Home / Resources</div>
+<h1>Resources &amp; Packaging Guides</h1><p>Technical explanations and buyer guides on corrugated boxes, board selection, strength testing and sourcing from China.</p></div></section>
+<section><div class="container"><table class="article" style="background:#fff;border:1px solid var(--line);padding:20px;border-radius:10px">
+<thead><tr><th>Guide</th><th>What it covers</th></tr></thead><tbody>%s</tbody></table></div></section>
+%s''' % (breadcrumb([('Resources', '')]), rows, cta_band())
+    page('resources.html', 'Corrugated Packaging Resources | Technical Guides',
+         'Free technical guides on RSC boxes, flute selection, ECT and burst testing, box measurement, sourcing from China and export packaging.',
+         body, crumbs=[('Resources', '')])
+
+def article_page(a):
+    global PREFIX
+    PREFIX = '../'
+    secs = ''.join('<h2>%s</h2><p>%s</p>' % (esc(h), esc(t)) for h, t in a['sections'])
+    related = [(p['slug'], p['title']) for p in PRODUCTS[:5]]
+    body = '''%s
+<section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Article</div>
+<h1>%s</h1><p>%s</p></div></section>
+<section style="padding:34px 0 0"><div class="container">%s</div></section>
+<section><div class="container content-layout"><article class="article">
+<p class="lead">%s</p>%s
+<h2>FAQ</h2>%s
+<p style="font-size:13px;color:var(--muted)">This guide is provided for general B2B packaging information. Product specifications, test values and compliance requirements are confirmed per order.</p>
+</article>%s</div></section>
+%s''' % (breadcrumb([('Resources', 'resources.html'), (a['title'], '')]), esc(a['title']), esc(a['meta']),
+         img(a['image'], a['title']), esc(a['intro']), secs, faq_block(a['faq']), sidebar(related), cta_band())
+    schema = {'@type': 'Article', 'headline': a['title'], 'description': a['meta'],
+              'publisher': {'@id': SITE['url'] + '/#org'}, 'author': {'@type': 'Organization', 'name': 'Corruline'},
+              'mainEntityOfPage': SITE['url'] + '/resources/' + a['slug'] + '.html'}
+    path = 'resources/%s.html' % a['slug']
+    page(path, a['title'], a['meta'], body, crumbs=[('Resources', 'resources.html'), (a['title'], '')])
+    fp = os.path.join(ROOT, path)
+    s = open(fp, encoding='utf-8').read()
+    s = s.replace('"@graph": [', '"@graph": [' + json.dumps(schema, ensure_ascii=False) + ',', 1)
+    open(fp, 'w', encoding='utf-8').write(s)
+
+# ---------- MARKETS ----------
+def markets_index():
+    global PREFIX
+    PREFIX = ''
+    regions = {}
+    for m in MARKETS:
+        regions.setdefault(m['region'], []).append(m)
+    html_blocks = ''
+    for r, items in regions.items():
+        links = ''.join('<a href="%smarkets/%s.html">%s<span>%s</span></a>' % (PREFIX, m['slug'], esc(m['country']), esc(m['region'])) for m in items)
+        html_blocks += '<div class="region-block"><h3>%s</h3><div class="market-list">%s</div></div>' % (esc(r), links)
+    faq = [
+        ['Do you have a factory or office in my country?', 'No. All products are manufactured in China and exported. We do not claim a local factory, office, warehouse or local staff in any target country.'],
+        ['Can you ship to my country?', 'We serve the 20 countries listed on this page. Shipping routes, ports, transit time and trade terms are confirmed per order with your freight forwarder.'],
+        ['What is the minimum order quantity?', 'The MOQ is 5,000 units per design for custom corrugated boxes.'],
+        ['Are the market pages based on verified data?', 'Each page describes demand drivers and logistics considerations. Trade figures should be checked against current HS 481910 data from UN Comtrade or ITC Trade Map before commercial decisions.']
+    ]
+    body = '''%s
+<section class="page-hero"><div class="container"><div class="crumb">Home / Global Markets</div>
+<h1>Global Markets We Serve</h1><p>Corruline manufactures corrugated packaging in China and exports to 20 target countries. Each market page explains local demand, product fit and the real shipping route.</p></div></section>
+<section><div class="container">%s</div></section>
+<section class="alt"><div class="container content-layout"><article class="article"><h2>Sourcing from China: common questions</h2>%s</article>%s</div></section>
+%s''' % (breadcrumb([('Global Markets', '')]), html_blocks, faq_block(faq), sidebar([(p['slug'], p['title']) for p in PRODUCTS[:5]]), cta_band())
+    page('markets.html', 'Global Markets | Corrugated Boxes Exported from China',
+         'Custom corrugated boxes exported from China to 20 markets: United States, Canada, UK, Europe, Australia, Middle East, South Africa and Mongolia.',
+         body, schema=faq_schema(faq), crumbs=[('Global Markets', '')])
+
+def market_page(m):
+    global PREFIX
+    PREFIX = '../'
+    plinks = [(p['slug'], p['title']) for p in PRODUCTS if p['slug'] in m['products']]
+    ind_html = ''.join('<span class="tag">%s</span>' % esc(x) for x in m['industries'])
+    faq = [
+        ['Do you have a local factory, office or warehouse in %s?' % m['country'], 'No. All boxes are manufactured at our production base in China and exported. We do not claim a local facility, local phone number or local team in %s.' % m['country']],
+        ['What is the MOQ for orders to %s?' % m['country'], 'The minimum order quantity is %s per design. Mixed designs can be discussed, but each design has its own minimum.' % SITE['moq']],
+        ['How is shipping to %s arranged?' % m['country'], '%s Transit time, freight cost and delivery terms depend on the carrier schedule, season and customs clearance, and are confirmed per order.' % esc(m['logistics'])],
+        ['Can you produce custom printed boxes for %s?' % m['country'], 'Yes. We supply printed shipping cartons, mailers and retail packaging. Printing method, artwork requirements and colour approval are agreed before production.'],
+        ['What documents are needed to import into %s?' % m['country'], 'A commercial invoice, packing list and bill of lading are standard. Your customs broker can confirm destination-specific requirements, duties and product labelling rules.'],
+        ['How do I get a quotation?', 'Send your box dimensions, quantity, board or flute requirement, printing details and destination through the quote form or WhatsApp. We will confirm missing specifications with you.']
+    ]
+    body = '''%s
+<section class="page-hero"><div class="container"><div class="crumb">Home / Global Markets / %s</div>
+<h1>%s</h1><p>Custom corrugated packaging manufactured in China for importers, distributors, manufacturers and brands in %s. Share your box dimensions, board requirements and order quantity to receive a tailored quotation.</p>
+<div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="%squote.html">Request a Corrugated Box Quote</a><a class="btn btn-ghost" href="%sproducts.html">Explore Products</a></div></div></section>
+<section><div class="container"><div class="facts">
+<div class="fact"><strong>%s</strong><span>Units MOQ per design</span></div>
+<div class="fact"><strong>China</strong><span>Production base</span></div>
+<div class="fact"><strong>Custom</strong><span>Sizes, board &amp; print</span></div>
+<div class="fact"><strong>Export</strong><span>Documented shipment</span></div>
+</div></div></section>
+<section><div class="container content-layout"><article class="article">
+<h2>Market demand in %s</h2><p class="lead">%s</p><p>%s</p>
+<h2>Key buyer groups</h2><p>%s</p><div>%s</div>
+<h2>Product solutions</h2><p>Based on the demand profile in %s, the following product ranges are the most relevant starting point. Each is made to your dimensions and board requirement.</p>
+<ul>%s</ul>
+<h2>Importing from China</h2><p>%s</p>
+<h2>Specifications and customization</h2><p>We confirm inside dimensions, board layers, E / B / C flute selection, liner combinations, printing, die-cutting, hand holes, vents and partitions against your drawing or sample. Strength-related requirements such as ECT, burst or box compression are defined and tested per order.</p>
+<h2>Transport and delivery</h2><p>%s</p>
+<div class="note">%s</div>
+<h2>Quality and testing</h2><p>Incoming material checks, dimensional verification, print approval and in-process inspection are standard. Test reports are provided against the agreed specification; no untested performance values are claimed.</p>
+<h2>Frequently asked questions</h2>%s
+</article>%s</div></section>
+%s''' % (breadcrumb([('Global Markets', 'markets.html'), (m['country'], '')]), esc(m['country']), esc(m['h1']), esc(m['country']), PREFIX, PREFIX,
+         SITE['moq'], esc(m['country']), esc(m['intro']), esc(m['demand']), esc(m['buyer']), ind_html, esc(m['country']),
+         ''.join('<li><a href="%sproducts/%s.html">%s</a></li>' % (PREFIX, s, esc(n)) for s, n in plinks),
+         esc(m['intro']), esc(m['logistics']), esc(m['research']), faq_block(faq), sidebar(plinks), cta_band())
+    schema = {'@type': 'Service', 'name': 'Corrugated box supply to ' + m['country'],
+              'provider': {'@id': SITE['url'] + '/#org'}, 'description': m['intro'],
+              'areaServed': {'@type': 'Country', 'name': m['country']}}
+    path = 'markets/%s.html' % m['slug']
+    page(path, m['h1'], 'Custom corrugated boxes for businesses in %s. Manufactured in China for importers and brands, with export shipping and MOQ 5,000. Get a quote.' % m['country'],
+         body, schema=faq_schema(faq), crumbs=[('Global Markets', 'markets.html'), (m['country'], '')])
+    fp = os.path.join(ROOT, path)
+    s = open(fp, encoding='utf-8').read()
+    s = s.replace('"@graph": [', '"@graph": [' + json.dumps(schema, ensure_ascii=False) + ',', 1)
+    open(fp, 'w', encoding='utf-8').write(s)
+
+# ---------- ABOUT / CONTACT / QUOTE ----------
+def about():
+    global PREFIX
+    PREFIX = ''
+    body = '''%s
+<section class="page-hero"><div class="container"><div class="crumb">Home / About Us</div>
+<h1>About Corruline</h1><p>A B2B corrugated packaging brand focused on custom manufacturing in China and export supply to international buyers.</p></div></section>
+<section style="padding:34px 0 0"><div class="container">%s</div></section>
+<section><div class="container content-layout"><article class="article">
+<h2>Our focus</h2><p class="lead">Corruline is dedicated to one product family: corrugated packaging. We do not sell rigid boxes, jewellery boxes, gift boxes or paper bags. This focus lets us keep specifications, production and quality checks consistent for buyers who purchase boxes in container-load quantities.</p>
+<h2>What we supply</h2><p>Corrugated shipping boxes, mailer boxes, heavy-duty cartons, custom printed boxes, retail displays, produce packaging, inserts and partitions, and protective paperboard components. Every design is made to customer dimensions, board grade and print requirements.</p>
+<h2>How we work with buyers</h2><p>We work from a clear specification: inside dimensions, quantity, board or flute, printing, destination and the load the box must carry. A physical sample is approved before production. Inspection records and any agreed test reports accompany the project. Export documents and trade terms are agreed before shipment.</p>
+<h2>Commercial terms</h2><p>The minimum order quantity is %s per design. Sample cost, production lead time, payment terms and shipping arrangements are confirmed in writing per order. We do not publish unverified certifications, factory scale claims or customer case studies.</p>
+<h2>Global reach</h2><p>Our website covers 20 target countries across North America, Europe, Oceania, the Middle East, Africa and Asia. Each market page explains how goods move from our production base in China to the destination, without implying local facilities we do not have.</p>
+<div class="note">Company registration details, certifications andfactory information can be added here once verified documents are supplied. We have deliberately left out claims that cannot be substantiated.</div>
+</article>%s</div></section>
+%s''' % (breadcrumb([('About', '')]), img('factory-floor.png', 'Corruline corrugated box production workshop'), SITE['moq'],
+         sidebar([(p['slug'], p['title']) for p in PRODUCTS[:5]]), cta_band())
+    page('about.html', 'About Corruline | Corrugated Packaging Manufacturer',
+         'Learn about Corruline: a B2B corrugated packaging manufacturer in China supplying custom boxes to 20 global markets. MOQ 5,000.',
+         body, crumbs=[('About', '')])
+
+def quote_form():
+    return '''
+<form class="form-card" id="inquiry-form" onsubmit="return false">
+  <div class="form-grid">
+    <div><label for="inq-name">Your Name *</label><input id="inq-name" type="text" placeholder="Full name"></div>
+    <div><label for="inq-company">Company</label><input id="inq-company" type="text" placeholder="Company name"></div>
+    <div><label for="inq-whatsapp">WhatsApp Number</label><input id="inq-whatsapp" type="text" placeholder="+86 ... or your country code"></div>
+    <div><label for="inq-email">Business Email</label><input id="inq-email" type="email" placeholder="name@company.com"></div>
+    <div><label for="inq-country">Destination Country</label><input id="inq-country" type="text" placeholder="e.g. United States"></div>
+    <div><label for="inq-product">Product Type</label><select id="inq-product"><option value="">Select a product</option>%s</select></div>
+    <div><label for="inq-quantity">Quantity</label><input id="inq-quantity" type="text" placeholder="5,000 units (MOQ)"></div>
+    <div class="full"><label for="inq-message">Box size / message</label><textarea id="inq-message" placeholder="Inside dimensions, board or flute, printing needs, destination port, or anything else we should know."></textarea></div>
+  </div>
+  <p class="form-note">Please provide either a WhatsApp number or a business email. You may send partial details; our sales team will confirm the missing specifications. MOQ is 5,000 units per design. If you have artwork or a drawing, send it by email or WhatsApp after submitting.</p>
+  <div class="form-actions">
+    <button type="button" class="btn btn-whatsapp" id="send-whatsapp">Send via WhatsApp</button>
+    <button type="button" class="btn btn-outline" id="send-email">Send via Email</button>
+  </div>
+  <div class="form-status" id="form-status"></div>
+</form>''' % ''.join('<option value="%s">%s</option>' % (esc(p['title']), esc(p['title'])) for p in PRODUCTS)
+
+def contact():
+    global PREFIX
+    PREFIX = ''
+    body = '''%s
+<section class="page-hero"><div class="container"><div class="crumb">Home / Contact</div>
+<h1>Contact Corruline</h1><p>Tell us what box you need. Our sales team will confirm specifications, MOQ and shipping details by email or WhatsApp.</p></div></section>
+<section><div class="container content-layout">
+<div>
+  <h2>Send an inquiry</h2>
+  %s
+</div>
+<aside class="sidebar">
+  <div class="card"><h3>Contact details</h3>
+    <ul class="contact-list">
+      <li><strong>Email</strong><a href="mailto:%s">%s</a></li>
+      <li><strong>Phone / WhatsApp / WeChat</strong><a href="%s" target="_blank" rel="noopener">%s</a></li>
+      <li><strong>Factory address</strong>%s</li>
+      <li><strong>Minimum order</strong>%s per design</li>
+    </ul>
+    <a class="btn btn-whatsapp btn-sm" href="%s" target="_blank" rel="noopener" style="width:100%%">Chat on WhatsApp</a>
+  </div>
+  <div class="card"><h3>What to include</h3><ul class="article"><li>Inside box dimensions</li><li>Quantity and destination</li><li>Board / flute requirement</li><li>Printing and artwork</li><li>Product weight</li></ul></div>
+</aside>
+</div></section>
+''' % (breadcrumb([('Contact', '')]), quote_form(), SITE['email'], SITE['email'], SITE['whatsapp_link'], esc(SITE['whatsapp_display']), esc(SITE['address']), SITE['moq'], SITE['whatsapp_link'])
+    page('contact.html', 'Contact Corruline | Corrugated Box Manufacturer',
+         'Contact Corruline for custom corrugated box quotations. Email bpf2000@foxmail.com or WhatsApp +86 150 9981 7100. MOQ 5,000 units.',
+         body, crumbs=[('Contact', '')])
+
+def quote():
+    global PREFIX
+    PREFIX = ''
+    steps = [('1','Send inquiry','Use the form with your basic box details.'),('2','Confirm specification','We review dimensions, board, print and quantity.'),('3','Approve sample','A physical sample is reviewed before production.'),('4','Produce and inspect','Mass production with in-process quality checks.'),('5','Ship','Packing, documents and export arranged.')]
+    st = ''.join('<div class="step"><h4>%s. %s</h4><p>%s</p></div>' % (n, esc(t), esc(d)) for n, t, d in steps)
+    body = '''%s
+<section class="page-hero"><div class="container"><div class="crumb">Home / Get a Quote</div>
+<h1>Request a Corrugated Box Quote</h1><p>Share what you know. Our team will confirm the missing details. MOQ 5,000 units per design.</p></div></section>
+<section><div class="container content-layout">
+<div>%s
+<div style="margin-top:38px"><span class="eyebrow">What happens next</span><h2>A simple, transparent process</h2><div class="steps" style="grid-template-columns:repeat(2,1fr)">%s</div></div>
+</div>
+<aside class="sidebar">
+<div class="card"><h3>Prefer WhatsApp?</h3><p style="font-size:14px;color:var(--muted)">Send your box details directly and get a faster response.</p>
+<a class="btn btn-whatsapp btn-sm" href="%s" target="_blank" rel="noopener" style="width:100%%">%s</a></div>
+<div class="card"><h3>Email</h3><p style="font-size:14px"><a href="mailto:%s">%s</a></p><p style="font-size:12px;color:var(--muted)">For drawings, artwork and large files, please email or send by WhatsApp.</p></div>
+<div class="card"><h3>MOQ</h3><p style="font-size:14px">%s per design. This keeps setup, tooling and printing economical for B2B orders.</p></div>
+</aside>
+</div></section>
+''' % (breadcrumb([('Get a Quote', '')]), quote_form(), st, SITE['whatsapp_link'], esc(SITE['whatsapp_display']), SITE['email'], SITE['email'], SITE['moq'])
+    page('quote.html', 'Get a Quote | Custom Corrugated Boxes',
+         'Request a custom corrugated box quote from Corruline. Simple inquiry form with WhatsApp. MOQ 5,000 units per design.',
+         body, crumbs=[('Get a Quote', '')])
+
+# ---------- SITEMAP / ROBOTS ----------
+all_paths = []
+def collect():
+    global PREFIX
+    for fn in ['index.html','products.html','industries.html','solutions.html','resources.html','markets.html','about.html','contact.html','quote.html']:
+        all_paths.append(fn)
+    for p in PRODUCTS: all_paths.append('products/%s.html' % p['slug'])
+    for i in INDUSTRIES: all_paths.append('industries/%s.html' % i['slug'])
+    for a in ARTICLES: all_paths.append('resources/%s.html' % a['slug'])
+    for m in MARKETS: all_paths.append('markets/%s.html' % m['slug'])
+
+def write_sitemap():
+    urls = ''.join('<url><loc>%s/%s</loc><changefreq>weekly</changefreq><priority>%s</priority></url>' %
+                   (SITE['url'], p, '1.0' if p == 'index.html' else '0.7') for p in all_paths)
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % urls
+    with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f: f.write(xml)
+    with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
+        f.write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE['url'])
+
+# ---------- RUN ----------
+collect()
+home()
+products_index()
+for p in PRODUCTS: product_page(p)
+industries_index()
+for i in INDUSTRIES: industry_page(i)
+solutions()
+resources_index()
+for a in ARTICLES: article_page(a)
+markets_index()
+for m in MARKETS: market_page(m)
+about()
+contact()
+quote()
+write_sitemap()
+print('Built %d pages + sitemap.xml + robots.txt' % len(all_paths))
