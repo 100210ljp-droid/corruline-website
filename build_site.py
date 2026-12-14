@@ -617,9 +617,17 @@ def quote_form():
     <div><label for="inq-product">Product Type</label><select id="inq-product"><option value="">Select a product</option>%s</select></div>
     <div><label for="inq-quantity">Quantity</label><input id="inq-quantity" type="text" placeholder="5,000 units (MOQ)"></div>
     <div class="full"><label for="inq-message">Box size / message</label><textarea id="inq-message" placeholder="Inside dimensions, board or flute, printing needs, destination port, or anything else we should know."></textarea></div>
+    <div class="full"><label for="inq-files">Attach artwork or drawing (optional)</label>
+      <label class="file-drop" for="inq-files">
+        <input id="inq-files" type="file" multiple accept=".pdf,.ai,.cdr,.eps,.dxf,.dwg,.jpg,.jpeg,.png,.tif,.tiff,.bmp,.zip,.doc,.docx,.xls,.xlsx,.txt,.svg">
+        <span class="file-drop-text"><strong>Click to choose files</strong> or drag and drop here</span>
+        <span class="file-drop-hint">PDF, AI, CDR, EPS, DXF, JPG, PNG, ZIP, Office files &middot; up to 5 files, 10 MB each</span>
+      </label>
+      <ul class="file-list" id="file-list"></ul>
+    </div>
   </div>
   <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="inq-website">Website</label><input id="inq-website" type="text" tabindex="-1" autocomplete="off"></div>
-  <p class="form-note">Please provide either a WhatsApp number or a business email. You may send partial details; our sales team will confirm the missing specifications. MOQ is 5,000 units per design. If you have artwork or a drawing, send it by email or WhatsApp after submitting.</p>
+  <p class="form-note">Please provide either a WhatsApp number or a business email. You may send partial details; our sales team will confirm the missing specifications. MOQ is 5,000 units per design. You can attach your artwork, drawing or specification sheet directly above &mdash; no need to send a separate email.</p>
   <div class="form-actions">
     <button type="button" class="btn btn-primary" id="send-email">Send Inquiry</button>
     <button type="button" class="btn btn-whatsapp" id="send-whatsapp">Send via WhatsApp</button>

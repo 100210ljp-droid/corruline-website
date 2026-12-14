@@ -1,7 +1,8 @@
 // Cloudflare Pages Function: POST /api/inquiry
-// Receives the site inquiry form and sends the email through Brevo (sib-api-v3).
+// Receives the site inquiry form (multipart/form-data, supports file uploads)
+// and sends the email through Brevo (sib-api-v3), attaching uploaded files.
 //
-// Required secret (set in Cloudflare Dashboard > Pages > project > Settings >
+// Required secret (Cloudflare Dashboard > Pages > project > Settings >
 // Environment variables > Secrets):
 //   BREVO_API_KEY   - your Brevo API key
 //
@@ -15,6 +16,11 @@ const FROM_EMAIL = 'melody@corruline.com';
 const FROM_NAME = 'Corruline Inquiry';
 const TO_EMAIL = 'bpf2000@foxmail.com';
 const TO_NAME = 'Corruline Sales';
+
+// Upload limits (kept conservative for Brevo + Workers request-size limits).
+const MAX_FILES = 5;
+const MAX_FILE_BYTES = 10 * 1024 * 1024;      // 10 MB per file
+const MAX_TOTAL_BYTES = 20 * 1024 * 1024;     // 20 MB total attachments
 
 function json(data, status) {
   return new Response(JSON.stringify(data), {
@@ -32,6 +38,21 @@ function esc(s) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+// ArrayBuffer -> base64, Workers-safe (no Node Buffer dependency).
+function toBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  const chunk = 0x8000; // avoid call-stack limits on large files
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+function safeName(name) {
+  return String(name || 'attachment').split(/[\\/]/).pop().replace(/[^\w.\- ]/g, '_').slice(0, 120) || 'attachment';
+}
+
 export async function onRequest(context) {
   const { request, env } = context;
 
@@ -44,19 +65,32 @@ export async function onRequest(context) {
   }
   if (request.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
 
-  let v;
-  try {
-    v = await request.json();
-  } catch (e) {
-    return json({ ok: false, error: 'Invalid request body.' }, 400);
+  // Parse multipart form data (also accepts plain JSON for backwards compatibility).
+  const ctype = request.headers.get('content-type') || '';
+  let form = null;
+  let jsonBody = null;
+  if (ctype.indexOf('multipart/form-data') === 0 || ctype.indexOf('application/x-www-form-urlencoded') === 0) {
+    try { form = await request.formData(); }
+    catch (e) { return json({ ok: false, error: 'Invalid form data.' }, 400); }
+  } else {
+    try { jsonBody = await request.json(); }
+    catch (e) { return json({ ok: false, error: 'Invalid request body.' }, 400); }
   }
 
-  // Honeypot: hidden field that real users never fill.
-  if (v.website) return json({ ok: true });
+  const field = function (key) {
+    if (form) {
+      const val = form.get(key);
+      return val && typeof val !== 'object' ? String(val).trim() : '';
+    }
+    return String((jsonBody && jsonBody[key]) || '').trim();
+  };
 
-  const name = String(v.name || '').trim();
-  const whatsapp = String(v.whatsapp || '').trim();
-  const email = String(v.email || '').trim();
+  // Honeypot: hidden field that real users never fill.
+  if (field('website')) return json({ ok: true });
+
+  const name = field('name');
+  const whatsapp = field('whatsapp');
+  const email = field('email');
 
   if (!name) return json({ ok: false, error: 'Name is required.' }, 400);
   if (!whatsapp && !email) return json({ ok: false, error: 'Please provide a WhatsApp number or a business email.' }, 400);
@@ -65,25 +99,40 @@ export async function onRequest(context) {
   const apiKey = env.BREVO_API_KEY;
   if (!apiKey) return json({ ok: false, error: 'Mail service is not configured yet.' }, 500);
 
-  const fromEmail = env.BREVO_FROM_EMAIL || FROM_EMAIL;
-  const fromName = env.BREVO_FROM_NAME || FROM_NAME;
-  const toEmail = env.BREVO_TO_EMAIL || TO_EMAIL;
-  const toName = env.BREVO_TO_NAME || TO_NAME;
+  // Collect uploaded files.
+  let files = [];
+  if (form) {
+    files = form.getAll('files').filter(function (f) { return f && typeof f !== 'string' && f.size > 0; });
+  }
+  if (files.length > MAX_FILES) {
+    return json({ ok: false, error: 'Please attach no more than ' + MAX_FILES + ' files.' }, 400);
+  }
+  let totalBytes = 0;
+  for (const f of files) {
+    if (f.size > MAX_FILE_BYTES) {
+      return json({ ok: false, error: 'Each file must be under 10 MB. (' + safeName(f.name) + ')' }, 400);
+    }
+    totalBytes += f.size;
+  }
+  if (totalBytes > MAX_TOTAL_BYTES) {
+    return json({ ok: false, error: 'Total attachment size must be under 20 MB.' }, 400);
+  }
 
   const rows = [
     ['Name', name],
-    ['Company', String(v.company || '').trim()],
+    ['Company', field('company')],
     ['WhatsApp', whatsapp],
     ['Email', email],
-    ['Country', String(v.country || '').trim()],
-    ['Product Type', String(v.product || '').trim()],
-    ['Quantity', String(v.quantity || '').trim()],
-    ['Message / Specifications', String(v.message || '').trim()],
-    ['Source Page', String(v.page || '').trim()]
+    ['Country', field('country')],
+    ['Product Type', field('product')],
+    ['Quantity', field('quantity')],
+    ['Message / Specifications', field('message')],
+    ['Source Page', field('page')],
+    ['Attachments', files.length ? files.map(function (f) { return safeName(f.name); }).join(', ') : '-']
   ];
 
-  const subject = 'New Inquiry: ' + (String(v.product || '').trim() || 'Corrugated Boxes') +
-    ' - ' + (String(v.company || '').trim() || name);
+  const subject = 'New Inquiry: ' + (field('product') || 'Corrugated Boxes') +
+    ' - ' + (field('company') || name);
 
   const textBody = rows.map(function (r) { return r[0] + ': ' + (r[1] || '-'); }).join('\n');
   const htmlRows = rows.map(function (r) {
@@ -97,14 +146,22 @@ export async function onRequest(context) {
     '<p style="color:#888;font-size:12px;margin-top:16px">MOQ 5,000 units per design. Reply directly to this email to contact the buyer.</p></div>';
 
   const payload = {
-    sender: { email: fromEmail, name: fromName },
-    to: [{ email: toEmail, name: toName }],
+    sender: { email: env.BREVO_FROM_EMAIL || FROM_EMAIL, name: env.BREVO_FROM_NAME || FROM_NAME },
+    to: [{ email: env.BREVO_TO_EMAIL || TO_EMAIL, name: env.BREVO_TO_NAME || TO_NAME }],
     subject: subject,
     htmlContent: htmlBody,
     textContent: textBody
   };
-  // Let the sales team reply straight to the buyer.
   if (email) payload.replyTo = { email: email, name: name };
+
+  // Encode each uploaded file as a Brevo attachment.
+  if (files.length) {
+    payload.attachment = [];
+    for (const f of files) {
+      const buf = await f.arrayBuffer();
+      payload.attachment.push({ content: toBase64(buf), name: safeName(f.name) });
+    }
+  }
 
   try {
     const resp = await fetch('https://api.brevo.com/v3/smtp/email', {
