@@ -164,13 +164,34 @@ textarea{min-height:110px;resize:vertical}
 
 /* Footer */
 .site-footer{background:var(--navy-2);color:#c9d6e2;padding:58px 0 24px}
-.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:36px;margin-bottom:36px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1.25fr;gap:28px;margin-bottom:36px}
 .footer-grid h4{color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
 .footer-grid ul{list-style:none;padding:0;margin:0}
 .footer-grid li{margin-bottom:9px;font-size:14px}
 .footer-grid a{color:#b9c9d8}
 .footer-grid a:hover{color:#fff}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:13px;color:#8fa5b8;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* Footer contact QR codes */
+.footer-contact .qr-pair{display:flex;gap:14px;flex-wrap:wrap}
+.footer-contact .qr-item{width:104px;text-align:center}
+.footer-contact .qr-item img{width:104px;height:104px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;display:block;margin-bottom:6px}
+.footer-contact .qr-item span{display:block;font-size:13px;font-weight:600;color:#e7eef5}
+.footer-contact .qr-email{font-size:13px;margin:14px 0 0;line-height:1.5}
+.footer-contact .qr-email a{color:#fff;text-decoration:underline;word-break:break-all}
+
+/* Floating quick-contact buttons */
+.float-contact{position:fixed;right:16px;bottom:120px;z-index:999;display:flex;flex-direction:column;gap:10px}
+.float-btn{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.22);transition:transform .18s ease,box-shadow .18s ease}
+.float-btn:hover{transform:translateY(-2px) scale(1.06);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.float-btn svg{width:24px;height:24px;fill:#fff}
+.float-wa{background:#25d366}
+.float-mail{background:#1b6ef3}
+.float-quote{background:#e8731a}
+@media(max-width:640px){
+  .float-contact{right:10px;bottom:86px;gap:8px}
+  .float-btn{width:42px;height:42px}
+  .float-btn svg{width:22px;height:22px}
+}
 
 /* Utility */
 .tag{display:inline-block;background:#f1e7d9;color:var(--kraft-dark);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;margin:0 6px 6px 0}
