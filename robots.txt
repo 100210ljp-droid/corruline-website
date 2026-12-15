@@ -20,4 +20,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://corruline-website.pages.dev/sitemap.xml
+Sitemap: https://corruline.com/sitemap.xml

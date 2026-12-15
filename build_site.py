@@ -17,11 +17,9 @@ MARKETS = _ALL_MARKETS
 ROOT = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(ROOT, 'assets', 'img')
 PREFIX = ''
-# Deploy URL. Override with env var SITE_URL when the custom domain is ready:
-#   SITE_URL=https://corruline.com python build_site.py
-# Default targets the Cloudflare Pages free domain for the "corruline-website" project.
+# Production URL. Override with env var SITE_URL if the site is served elsewhere.
 SITE = {
-    'url': os.environ.get('SITE_URL', 'https://corruline-website.pages.dev'),
+    'url': os.environ.get('SITE_URL', 'https://corruline.com'),
     'name': 'Corruline',
     'email': 'bpf2000@foxmail.com',
     'whatsapp_display': '+86 150 9981 7100',

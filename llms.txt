@@ -13,41 +13,41 @@
 
 ## Documentation
 
-- [Home](https://corruline-website.pages.dev/index.html): Corrugated box manufacturer profile, products and 20 export markets
-- [Products](https://corruline-website.pages.dev/products.html): Eight corrugated box and packaging product ranges
-- [Industries](https://corruline-website.pages.dev/industries.html): Industry-specific packaging solutions
-- [Solutions](https://corruline-website.pages.dev/solutions.html): Custom packaging capabilities and options
-- [Resources](https://corruline-website.pages.dev/resources.html): Technical guides and buyer resources
-- [Corrugated Packaging Glossary](https://corruline-website.pages.dev/resources/glossary.html): Definitions of 23 corrugated packaging terms
-- [RSC Box Guide](https://corruline-website.pages.dev/resources/rsc-box-guide.html): Regular Slotted Carton styles and uses
-- [Flute Selection Guide](https://corruline-website.pages.dev/resources/flute-guide.html): How to choose E, B and C flute
-- [Sourcing from China](https://corruline-website.pages.dev/resources/source-from-china.html): Guide to importing corrugated boxes from China
-- [Top 10 Carton Box Manufacturers in China](https://corruline-website.pages.dev/resources/top-carton-box-manufacturers-china.html): Ten Chinese carton factories with verifiable websites, factory facts and official images
-- [Top 10 Carton Box Manufacturers in Singapore](https://corruline-website.pages.dev/resources/top-carton-box-manufacturers-singapore.html): Ten Singapore carton factories with official sources, factory facts and supplier images
-- [Global Markets](https://corruline-website.pages.dev/markets.html): 20 country market pages
-- [About](https://corruline-website.pages.dev/about.html): Company and manufacturing overview
-- [Contact](https://corruline-website.pages.dev/contact.html): Email, WhatsApp and address
-- [Get a Quote](https://corruline-website.pages.dev/quote.html): Inquiry form with WhatsApp, MOQ 5,000
+- [Home](https://corruline.com/index.html): Corrugated box manufacturer profile, products and 20 export markets
+- [Products](https://corruline.com/products.html): Eight corrugated box and packaging product ranges
+- [Industries](https://corruline.com/industries.html): Industry-specific packaging solutions
+- [Solutions](https://corruline.com/solutions.html): Custom packaging capabilities and options
+- [Resources](https://corruline.com/resources.html): Technical guides and buyer resources
+- [Corrugated Packaging Glossary](https://corruline.com/resources/glossary.html): Definitions of 23 corrugated packaging terms
+- [RSC Box Guide](https://corruline.com/resources/rsc-box-guide.html): Regular Slotted Carton styles and uses
+- [Flute Selection Guide](https://corruline.com/resources/flute-guide.html): How to choose E, B and C flute
+- [Sourcing from China](https://corruline.com/resources/source-from-china.html): Guide to importing corrugated boxes from China
+- [Top 10 Carton Box Manufacturers in China](https://corruline.com/resources/top-carton-box-manufacturers-china.html): Ten Chinese carton factories with verifiable websites, factory facts and official images
+- [Top 10 Carton Box Manufacturers in Singapore](https://corruline.com/resources/top-carton-box-manufacturers-singapore.html): Ten Singapore carton factories with official sources, factory facts and supplier images
+- [Global Markets](https://corruline.com/markets.html): 20 country market pages
+- [About](https://corruline.com/about.html): Company and manufacturing overview
+- [Contact](https://corruline.com/contact.html): Email, WhatsApp and address
+- [Get a Quote](https://corruline.com/quote.html): Inquiry form with WhatsApp, MOQ 5,000
 
 ## Country market pages
 
-- [United States](https://corruline-website.pages.dev/markets/usa.html): The United States is one of the world's largest users of corrugated shipping boxes. Demand comes from e-commerce fulfilment, manufacturing, food and a
-- [Canada](https://corruline-website.pages.dev/markets/canada.html): Canada's corrugated packaging demand is spread across food processing, manufacturing, retail distribution and a growing e-commerce sector, with strong
-- [United Kingdom](https://corruline-website.pages.dev/markets/uk.html): The United Kingdom has a mature corrugated packaging market driven by food and beverage, retail, e-commerce and manufacturing. UK buyers pay close att
-- [France](https://corruline-website.pages.dev/markets/france.html): France has strong demand for corrugated packaging from food and beverage, agriculture, retail logistics and manufacturing. Wine, fresh produce and con
-- [Italy](https://corruline-website.pages.dev/markets/italy.html): Italy's corrugated packaging demand is driven by food and beverage, agricultural exports, machinery, furniture and fashion. Both standard shipping car
-- [Spain](https://corruline-website.pages.dev/markets/spain.html): Spain is a major exporter of fresh fruit and vegetables, and its corrugated packaging demand also comes from food processing, retail and manufacturing
-- [Netherlands](https://corruline-website.pages.dev/markets/netherlands.html): The Netherlands is a major European logistics gateway, with strong food, retail and distribution sectors. Corrugated boxes are used heavily in warehou
-- [Belgium](https://corruline-website.pages.dev/markets/belgium.html): Belgium combines a strong food industry, chemical and pharmaceutical manufacturing, and a central European distribution role. Corrugated packaging is 
-- [Poland](https://corruline-website.pages.dev/markets/poland.html): Poland has a large manufacturing base, a fast-growing e-commerce sector and significant food processing activity, all of which drive demand for corrug
-- [Czech Republic](https://corruline-website.pages.dev/markets/czech-republic.html): The Czech Republic has a strong automotive and electronics manufacturing base, supported by logistics and e-commerce. Corrugated boxes are used for bo
-- [Romania](https://corruline-website.pages.dev/markets/romania.html): Romania's corrugated packaging demand comes from manufacturing, agriculture, food processing and retail, with growing interest from e-commerce busines
-- [Turkey](https://corruline-website.pages.dev/markets/turkey.html): Turkey has a large manufacturing and export base, including textiles, food, appliances and industrial goods, supported by a well-developed corrugated 
-- [Norway](https://corruline-website.pages.dev/markets/norway.html): Norway's corrugated packaging demand is linked to food and seafood, manufacturing, retail and logistics. Long distances and demanding climate conditio
-- [Australia](https://corruline-website.pages.dev/markets/australia.html): Australia has strong demand for corrugated packaging from e-commerce, agriculture, food processing, mining and manufacturing, with many buyers importi
-- [New Zealand](https://corruline-website.pages.dev/markets/new-zealand.html): New Zealand's corrugated packaging demand is driven by agriculture, food and beverage exports, retail and a growing e-commerce sector.
-- [South Africa](https://corruline-website.pages.dev/markets/south-africa.html): South Africa has a diversified economy with strong agriculture, food and beverage, manufacturing and retail sectors, all of which use corrugated packa
-- [Saudi Arabia](https://corruline-website.pages.dev/markets/saudi-arabia.html): Saudi Arabia's corrugated packaging demand comes from food and beverage, consumer goods, industrial products and a large trade and distribution sector
-- [United Arab Emirates](https://corruline-website.pages.dev/markets/uae.html): The UAE is a major trading and re-export hub. Corrugated packaging demand comes from food and beverage, consumer goods, retail and industrial distribu
-- [Kuwait](https://corruline-website.pages.dev/markets/kuwait.html): Kuwait's packaging demand is linked to food and beverage, consumer goods, retail and trade. The market is smaller than neighbouring Gulf hubs, so buye
-- [Mongolia](https://corruline-website.pages.dev/markets/mongolia.html): Mongolia's corrugated packaging demand comes from food and beverage, retail, e-commerce, mining and industrial supplies. As a landlocked market, logis
+- [United States](https://corruline.com/markets/usa.html): The United States is one of the world's largest users of corrugated shipping boxes. Demand comes from e-commerce fulfilment, manufacturing, food and a
+- [Canada](https://corruline.com/markets/canada.html): Canada's corrugated packaging demand is spread across food processing, manufacturing, retail distribution and a growing e-commerce sector, with strong
+- [United Kingdom](https://corruline.com/markets/uk.html): The United Kingdom has a mature corrugated packaging market driven by food and beverage, retail, e-commerce and manufacturing. UK buyers pay close att
+- [France](https://corruline.com/markets/france.html): France has strong demand for corrugated packaging from food and beverage, agriculture, retail logistics and manufacturing. Wine, fresh produce and con
+- [Italy](https://corruline.com/markets/italy.html): Italy's corrugated packaging demand is driven by food and beverage, agricultural exports, machinery, furniture and fashion. Both standard shipping car
+- [Spain](https://corruline.com/markets/spain.html): Spain is a major exporter of fresh fruit and vegetables, and its corrugated packaging demand also comes from food processing, retail and manufacturing
+- [Netherlands](https://corruline.com/markets/netherlands.html): The Netherlands is a major European logistics gateway, with strong food, retail and distribution sectors. Corrugated boxes are used heavily in warehou
+- [Belgium](https://corruline.com/markets/belgium.html): Belgium combines a strong food industry, chemical and pharmaceutical manufacturing, and a central European distribution role. Corrugated packaging is 
+- [Poland](https://corruline.com/markets/poland.html): Poland has a large manufacturing base, a fast-growing e-commerce sector and significant food processing activity, all of which drive demand for corrug
+- [Czech Republic](https://corruline.com/markets/czech-republic.html): The Czech Republic has a strong automotive and electronics manufacturing base, supported by logistics and e-commerce. Corrugated boxes are used for bo
+- [Romania](https://corruline.com/markets/romania.html): Romania's corrugated packaging demand comes from manufacturing, agriculture, food processing and retail, with growing interest from e-commerce busines
+- [Turkey](https://corruline.com/markets/turkey.html): Turkey has a large manufacturing and export base, including textiles, food, appliances and industrial goods, supported by a well-developed corrugated 
+- [Norway](https://corruline.com/markets/norway.html): Norway's corrugated packaging demand is linked to food and seafood, manufacturing, retail and logistics. Long distances and demanding climate conditio
+- [Australia](https://corruline.com/markets/australia.html): Australia has strong demand for corrugated packaging from e-commerce, agriculture, food processing, mining and manufacturing, with many buyers importi
+- [New Zealand](https://corruline.com/markets/new-zealand.html): New Zealand's corrugated packaging demand is driven by agriculture, food and beverage exports, retail and a growing e-commerce sector.
+- [South Africa](https://corruline.com/markets/south-africa.html): South Africa has a diversified economy with strong agriculture, food and beverage, manufacturing and retail sectors, all of which use corrugated packa
+- [Saudi Arabia](https://corruline.com/markets/saudi-arabia.html): Saudi Arabia's corrugated packaging demand comes from food and beverage, consumer goods, industrial products and a large trade and distribution sector
+- [United Arab Emirates](https://corruline.com/markets/uae.html): The UAE is a major trading and re-export hub. Corrugated packaging demand comes from food and beverage, consumer goods, retail and industrial distribu
+- [Kuwait](https://corruline.com/markets/kuwait.html): Kuwait's packaging demand is linked to food and beverage, consumer goods, retail and trade. The market is smaller than neighbouring Gulf hubs, so buye
+- [Mongolia](https://corruline.com/markets/mongolia.html): Mongolia's corrugated packaging demand comes from food and beverage, retail, e-commerce, mining and industrial supplies. As a landlocked market, logis
