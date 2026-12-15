@@ -587,10 +587,10 @@ ARTICLES = [
     },
     {
         "slug": "top-carton-box-manufacturers-singapore",
-        "title": "Top 10 Carton Box Manufacturers in Singapore: A Verified B2B Buyer's Guide",
-        "meta": "Ten Singapore corrugated carton manufacturers with official sources, factory facts and supplier images. Compare box capability, certifications and RFQ questions.",
+        "title": "Top 10 Carton Box Manufacturers in Singapore: Six Local Factories and Four China-Based Suppliers",
+        "meta": "Compare six Singapore carton factories with four China-based suppliers serving Singapore buyers. Verified company facts, official images, MOQ and RFQ questions.",
         "image": "factory-floor.png",
-        "intro": "Singapore has a compact but technically strong carton industry. This guide lists ten manufacturers with publicly checkable information and explains what to verify before an RFQ.",
+        "intro": "Compare six Singapore-based carton manufacturers with four China-based suppliers. Each profile uses official sources and explains what to verify before an RFQ.",
         "sections": [],
         "faq": SG_TOP10_FAQ,
         "custom_builder": "singapore_top10",
