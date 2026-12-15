@@ -3,6 +3,7 @@
 
 from top10_article import FAQ as TOP10_FAQ
 from singapore_top10_article import FAQ as SG_TOP10_FAQ
+from dubai_top10_article import FAQ as DUBAI_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -594,6 +595,19 @@ ARTICLES = [
         "sections": [],
         "faq": SG_TOP10_FAQ,
         "custom_builder": "singapore_top10",
+        "date_published": "2026-12-15",
+        "date_modified": "2026-12-15",
+        "itemlist": True
+    },
+    {
+        "slug": "top-carton-box-manufacturers-dubai",
+        "title": "Top 10 Carton Box Manufacturers in Dubai: Six UAE Factories and Four China-Based Suppliers",
+        "meta": "Compare six UAE carton factories serving Dubai with four China-based suppliers. Verified company facts, official images, MOQ and RFQ questions for B2B buyers.",
+        "image": "factory-floor.png",
+        "intro": "Compare six UAE-based carton manufacturers serving Dubai with four China-based suppliers. Each profile uses official sources and explains what to verify before an RFQ.",
+        "sections": [],
+        "faq": DUBAI_TOP10_FAQ,
+        "custom_builder": "dubai_top10",
         "date_published": "2026-12-15",
         "date_modified": "2026-12-15",
         "itemlist": True
