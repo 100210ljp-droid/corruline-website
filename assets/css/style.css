@@ -232,3 +232,25 @@ img.hero-img{width:100%;border-radius:10px;box-shadow:var(--shadow)}
   .footer-grid{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr}
 }
+
+/* Research article: supplier guide */
+.answer-box{background:#fff;border-left:4px solid var(--kraft);border-radius:8px;padding:22px 26px;margin:24px 0;box-shadow:var(--shadow)}
+.answer-box h2{margin-top:0}
+.article h4{font-size:17px;margin:20px 0 8px;color:var(--navy)}
+.article .supplier{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin:26px 0;box-shadow:var(--shadow)}
+.article .supplier h3{margin:0 0 6px;font-size:22px;scroll-margin-top:90px}
+.supplier-meta{font-size:14px;color:var(--muted);margin:0 0 12px}
+.article .supplier figure{margin:14px 0 18px}
+.article .supplier figure img{width:100%;max-height:330px;object-fit:cover;border-radius:8px;background:var(--paper)}
+.article .supplier figcaption{font-size:12px;color:var(--muted);margin-top:7px}
+.article .supplier ul{margin-bottom:12px}
+.text-link{font-weight:700;color:var(--kraft-dark);text-decoration:underline}
+.disclaimer{font-size:12px;color:var(--muted)}
+.table-scroll{overflow-x:auto;margin:18px 0}
+.table-scroll table{min-width:720px;font-size:14px}
+@media(max-width:640px){
+  .article .supplier{padding:18px}
+  .answer-box{padding:18px}
+}
+.content-layout>article,.content-layout>aside{min-width:0}
+.table-scroll{max-width:100%}

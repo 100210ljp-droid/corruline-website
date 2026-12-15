@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Content data for Corruline B2B corrugated packaging website."""
 
+from top10_article import FAQ as TOP10_FAQ
+
 PRODUCTS = [
     {
         "slug": "corrugated-shipping-boxes",
@@ -568,6 +570,19 @@ ARTICLES = [
             ["Can both methods print on kraft board?", "Yes. White-top or coated liners give better colour reproduction, while kraft board gives a natural look with more limited colour brightness."],
             ["Do you provide print samples?", "Yes. We recommend approving a physical sample, especially for brand colours and detailed artwork."]
         ]
+    },
+    {
+        "slug": "top-carton-box-manufacturers-china",
+        "title": "Top 10 Carton Box Manufacturers in China: A Verified B2B Buyer's Guide",
+        "meta": "Ten Chinese carton box manufacturers with verifiable websites, factory facts and official images. Compare MOQ, board strength, printing and export capability before you request a quote.",
+        "image": "factory-floor.png",
+        "intro": "China has thousands of corrugated carton factories. This guide lists ten with publicly checkable information and explains what to verify before an RFQ.",
+        "sections": [],
+        "faq": TOP10_FAQ,
+        "custom_builder": "top10",
+        "date_published": "2026-12-15",
+        "date_modified": "2026-12-15",
+        "itemlist": True
     }
 ]
 

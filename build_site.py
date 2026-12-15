@@ -2,10 +2,12 @@
 """Build the Corruline static B2B website."""
 import os, json, html
 from content_data import PRODUCTS, INDUSTRIES, ARTICLES as _ALL_ARTICLES, MARKETS as _ALL_MARKETS
+from top10_article import build_body as build_top10_body, itemlist_schema as top10_itemlist_schema
 
-# Phase 1: publish only the three highest-value technical articles.
+# Published guides. Add new slugs here after the article data is ready.
 ARTICLES = [a for a in _ALL_ARTICLES if a['slug'] in
-            ('rsc-box-guide', 'flute-guide', 'source-from-china')]
+            ('rsc-box-guide', 'flute-guide', 'source-from-china',
+             'top-carton-box-manufacturers-china')]
 
 # Publish all 20 country market pages.
 MARKETS = _ALL_MARKETS
@@ -482,7 +484,19 @@ def article_page(a):
     PREFIX = '../'
     secs = ''.join('<h2>%s</h2><p>%s</p>' % (esc(h), esc(t)) for h, t in a['sections'])
     related = [(p['slug'], p['title']) for p in PRODUCTS[:5]]
-    body = '''%s
+    crumbs = [('Resources', 'resources.html'), (a['title'], '')]
+    if a.get('custom_builder') == 'top10':
+        body = '''%s
+<section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Article</div>
+<h1>%s</h1><p>%s</p></div></section>
+<section><div class="container content-layout"><article class="article">
+%s
+<p style="font-size:13px;color:var(--muted)">This guide is provided for general B2B packaging information. Product specifications, test values and compliance requirements are confirmed per order.</p>
+</article>%s</div></section>
+%s''' % (breadcrumb(crumbs), esc(a['title']), esc(a['meta']),
+         build_top10_body(PREFIX, esc), sidebar(related), cta_band())
+    else:
+        body = '''%s
 <section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Article</div>
 <h1>%s</h1><p>%s</p></div></section>
 <section style="padding:34px 0 0"><div class="container">%s</div></section>
@@ -491,19 +505,26 @@ def article_page(a):
 <h2>FAQ</h2>%s
 <p style="font-size:13px;color:var(--muted)">This guide is provided for general B2B packaging information. Product specifications, test values and compliance requirements are confirmed per order.</p>
 </article>%s</div></section>
-%s''' % (breadcrumb([('Resources', 'resources.html'), (a['title'], '')]), esc(a['title']), esc(a['meta']),
+%s''' % (breadcrumb(crumbs), esc(a['title']), esc(a['meta']),
          img(a['image'], a['title']), esc(a['intro']), secs, faq_block(a['faq']), sidebar(related), cta_band())
     schema = {'@type': 'Article', 'headline': a['title'], 'description': a['meta'],
               'publisher': {'@id': SITE['url'] + '/#org'}, 'author': {'@id': SITE['url'] + '/#org'},
-              'datePublished': '2026-12-14', 'dateModified': '2026-12-14',
+              'datePublished': a.get('date_published', '2026-12-14'),
+              'dateModified': a.get('date_modified', '2026-12-14'),
               'inLanguage': 'en', 'articleSection': 'Corrugated Packaging Guide',
               'about': {'@type': 'Thing', 'name': 'corrugated packaging'},
               'mainEntityOfPage': SITE['url'] + '/resources/' + a['slug'] + '.html'}
+    schemas = [schema]
+    if a.get('faq'):
+        schemas.append(faq_schema(a['faq']))
+    if a.get('itemlist'):
+        schemas.append(top10_itemlist_schema(SITE['url']))
     path = 'resources/%s.html' % a['slug']
-    page(path, a['title'], a['meta'], body, crumbs=[('Resources', 'resources.html'), (a['title'], '')])
+    page(path, a['title'], a['meta'], body, crumbs=crumbs)
     fp = os.path.join(ROOT, path)
     s = open(fp, encoding='utf-8').read()
-    s = s.replace('"@graph": [', '"@graph": [' + json.dumps(schema, ensure_ascii=False) + ',', 1)
+    for sc in schemas:
+        s = s.replace('"@graph": [', '"@graph": [' + json.dumps(sc, ensure_ascii=False) + ',', 1)
     open(fp, 'w', encoding='utf-8').write(s)
 
 # ---------- MARKETS ----------
@@ -751,6 +772,7 @@ def write_llms():
         ('RSC Box Guide', 'resources/rsc-box-guide.html', 'Regular Slotted Carton styles and uses'),
         ('Flute Selection Guide', 'resources/flute-guide.html', 'How to choose E, B and C flute'),
         ('Sourcing from China', 'resources/source-from-china.html', 'Guide to importing corrugated boxes from China'),
+        ('Top 10 Carton Box Manufacturers in China', 'resources/top-carton-box-manufacturers-china.html', 'Ten Chinese carton factories with verifiable websites, factory facts and official images'),
         ('Global Markets', 'markets.html', '20 country market pages'),
         ('About', 'about.html', 'Company and manufacturing overview'),
         ('Contact', 'contact.html', 'Email, WhatsApp and address'),
