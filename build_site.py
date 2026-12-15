@@ -3,11 +3,13 @@
 import os, json, html
 from content_data import PRODUCTS, INDUSTRIES, ARTICLES as _ALL_ARTICLES, MARKETS as _ALL_MARKETS
 from top10_article import build_body as build_top10_body, itemlist_schema as top10_itemlist_schema
+from singapore_top10_article import build_body as build_sg_top10_body, itemlist_schema as sg_top10_itemlist_schema
 
 # Published guides. Add new slugs here after the article data is ready.
 ARTICLES = [a for a in _ALL_ARTICLES if a['slug'] in
             ('rsc-box-guide', 'flute-guide', 'source-from-china',
-             'top-carton-box-manufacturers-china')]
+             'top-carton-box-manufacturers-china',
+             'top-carton-box-manufacturers-singapore')]
 
 # Publish all 20 country market pages.
 MARKETS = _ALL_MARKETS
@@ -485,7 +487,9 @@ def article_page(a):
     secs = ''.join('<h2>%s</h2><p>%s</p>' % (esc(h), esc(t)) for h, t in a['sections'])
     related = [(p['slug'], p['title']) for p in PRODUCTS[:5]]
     crumbs = [('Resources', 'resources.html'), (a['title'], '')]
-    if a.get('custom_builder') == 'top10':
+    if a.get('custom_builder') in ('top10', 'singapore_top10'):
+        custom_body = (build_sg_top10_body if a.get('custom_builder') == 'singapore_top10'
+                       else build_top10_body)(PREFIX, esc)
         body = '''%s
 <section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Article</div>
 <h1>%s</h1><p>%s</p></div></section>
@@ -494,7 +498,7 @@ def article_page(a):
 <p style="font-size:13px;color:var(--muted)">This guide is provided for general B2B packaging information. Product specifications, test values and compliance requirements are confirmed per order.</p>
 </article>%s</div></section>
 %s''' % (breadcrumb(crumbs), esc(a['title']), esc(a['meta']),
-         build_top10_body(PREFIX, esc), sidebar(related), cta_band())
+         custom_body, sidebar(related), cta_band())
     else:
         body = '''%s
 <section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Article</div>
@@ -518,7 +522,9 @@ def article_page(a):
     if a.get('faq'):
         schemas.append(faq_schema(a['faq']))
     if a.get('itemlist'):
-        schemas.append(top10_itemlist_schema(SITE['url']))
+        itemlist_fn = (sg_top10_itemlist_schema if a.get('custom_builder') == 'singapore_top10'
+                       else top10_itemlist_schema)
+        schemas.append(itemlist_fn(SITE['url']))
     path = 'resources/%s.html' % a['slug']
     page(path, a['title'], a['meta'], body, crumbs=crumbs)
     fp = os.path.join(ROOT, path)
@@ -773,6 +779,7 @@ def write_llms():
         ('Flute Selection Guide', 'resources/flute-guide.html', 'How to choose E, B and C flute'),
         ('Sourcing from China', 'resources/source-from-china.html', 'Guide to importing corrugated boxes from China'),
         ('Top 10 Carton Box Manufacturers in China', 'resources/top-carton-box-manufacturers-china.html', 'Ten Chinese carton factories with verifiable websites, factory facts and official images'),
+        ('Top 10 Carton Box Manufacturers in Singapore', 'resources/top-carton-box-manufacturers-singapore.html', 'Ten Singapore carton factories with official sources, factory facts and supplier images'),
         ('Global Markets', 'markets.html', '20 country market pages'),
         ('About', 'about.html', 'Company and manufacturing overview'),
         ('Contact', 'contact.html', 'Email, WhatsApp and address'),

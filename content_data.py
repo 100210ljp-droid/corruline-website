@@ -2,6 +2,7 @@
 """Content data for Corruline B2B corrugated packaging website."""
 
 from top10_article import FAQ as TOP10_FAQ
+from singapore_top10_article import FAQ as SG_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -580,6 +581,19 @@ ARTICLES = [
         "sections": [],
         "faq": TOP10_FAQ,
         "custom_builder": "top10",
+        "date_published": "2026-12-15",
+        "date_modified": "2026-12-15",
+        "itemlist": True
+    },
+    {
+        "slug": "top-carton-box-manufacturers-singapore",
+        "title": "Top 10 Carton Box Manufacturers in Singapore: A Verified B2B Buyer's Guide",
+        "meta": "Ten Singapore corrugated carton manufacturers with official sources, factory facts and supplier images. Compare box capability, certifications and RFQ questions.",
+        "image": "factory-floor.png",
+        "intro": "Singapore has a compact but technically strong carton industry. This guide lists ten manufacturers with publicly checkable information and explains what to verify before an RFQ.",
+        "sections": [],
+        "faq": SG_TOP10_FAQ,
+        "custom_builder": "singapore_top10",
         "date_published": "2026-12-15",
         "date_modified": "2026-12-15",
         "itemlist": True
