@@ -8,6 +8,7 @@ from heavy_duty_top10_article import FAQ as HEAVY_DUTY_TOP10_FAQ
 from best_box_top10_article import FAQ as BEST_BOX_TOP10_FAQ
 from flute_types_article import FAQ as FLUTE_TYPES_FAQ
 from food_dubai_top10_article import FAQ as FOOD_DUBAI_TOP10_FAQ
+from cardboard_china_top10_article import FAQ as CARDBOARD_CHINA_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -663,6 +664,19 @@ ARTICLES = [
         "sections": [],
         "faq": FOOD_DUBAI_TOP10_FAQ,
         "custom_builder": "food_dubai_top10",
+        "date_published": "2026-12-16",
+        "date_modified": "2026-12-16",
+        "itemlist": True
+    },
+    {
+        "slug": "top-cardboard-box-manufacturers-china",
+        "title": "Top 10 Cardboard Box Manufacturers in China: A Verified B2B Buyer's Guide",
+        "meta": "Ten cardboard box manufacturers in China with verifiable websites, product ranges, certifications and official images. Compare corrugated box factories before you request a quote.",
+        "image": "factory-floor.png",
+        "intro": "China's cardboard box factories range from listed paper-to-box groups to specialist converters. This guide compares ten with publicly checkable information and explains what to verify before an RFQ.",
+        "sections": [],
+        "faq": CARDBOARD_CHINA_TOP10_FAQ,
+        "custom_builder": "cardboard_china_top10",
         "date_published": "2026-12-16",
         "date_modified": "2026-12-16",
         "itemlist": True
