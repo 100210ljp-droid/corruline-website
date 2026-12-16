@@ -244,6 +244,9 @@ img.hero-img{width:100%;border-radius:10px;box-shadow:var(--shadow)}
 .article .supplier figure img{width:100%;max-height:330px;object-fit:cover;border-radius:8px;background:var(--paper)}
 .article .supplier figcaption{font-size:12px;color:var(--muted);margin-top:7px}
 .article .supplier ul{margin-bottom:12px}
+.supplier-cta{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--kraft);border-radius:8px;padding:16px 18px;margin:18px 0 2px}
+.supplier-cta p{margin:0 0 12px;font-size:14px;line-height:1.6}
+.supplier-cta .btn{white-space:nowrap}
 .text-link{font-weight:700;color:var(--kraft-dark);text-decoration:underline}
 .disclaimer{font-size:12px;color:var(--muted)}
 .table-scroll{overflow-x:auto;margin:18px 0}

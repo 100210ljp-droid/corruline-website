@@ -6,6 +6,8 @@ All company claims below were checked against the supplier's own website on
 reproduced; supplier images are credited and linked to their source pages.
 """
 
+from supplier_cta import build_supplier_cta
+
 SUPPLIERS = [
     {
         "name": "Xiamen Hexing Packaging Printing Co., Ltd. (Hexing Packaging)",
@@ -306,6 +308,7 @@ commit an order. Research date: 15 December 2026.</p>
             'Visit the official site &rarr;</a> <span class="disclaimer">(%s)</span></p>'
             % (e(s["source"]), e(s["source_label"]))
         )
+        parts.append(build_supplier_cta(s['short'], prefix, e))
         parts.append('</section>')
         profiles.append("".join(parts))
 

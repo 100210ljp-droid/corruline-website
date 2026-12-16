@@ -8,6 +8,8 @@ linked official pages on 2026-12-16. Statements described as "the site says"
 or "self-reported" come from the supplier, not from independent audit.
 """
 
+from supplier_cta import build_supplier_cta
+
 SUPPLIERS = [
     {
         "name": "Ox Box (Ockerlund Industries)",
@@ -342,6 +344,7 @@ sites paid for inclusion or ranking.</p>
             'Visit the official site &rarr;</a> <span class="disclaimer">(%s)</span></p>'
             % (e(s["source"]), e(s["source_label"]))
         )
+        parts.append(build_supplier_cta(s['short'], prefix, e))
         parts.append('</section>')
         profiles.append("".join(parts))
 

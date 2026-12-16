@@ -36,6 +36,20 @@
     var fileList = document.getElementById('file-list');
     var dropZone = fileInput ? fileInput.closest('.file-drop') : null;
 
+    // Prefill context when the visitor arrives from a "Request a Quote" button
+    // on a supplier profile (quote.html?source=Supplier-Name).
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var source = params.get('source');
+      var msgEl = document.getElementById('inq-message');
+      if (source && msgEl && !msgEl.value) {
+        source = source.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+        msgEl.value = 'I would like a quote for a corrugated box similar to ' + source +
+          ', built to my own specification.\n\nInside dimensions (L x W x H, mm): \n' +
+          'Quantity: \nBoard / flute: \nPrinting: \nDestination port / country: ';
+      }
+    } catch (e) { /* URLSearchParams not available: proceed without prefill */ }
+
     function get(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
 
     function values() {

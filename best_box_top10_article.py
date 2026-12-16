@@ -8,6 +8,8 @@ from the linked official pages on 2026-12-16; self-reported figures are
 labelled as such. The order is editorial, not a revenue ranking.
 """
 
+from supplier_cta import build_supplier_cta
+
 SUPPLIERS = [
     {
         "name": "International Paper",
@@ -341,6 +343,7 @@ sites paid for inclusion or ranking.</p>
             'Visit the official site &rarr;</a> <span class="disclaimer">(%s)</span></p>'
             % (e(s["source"]), e(s["source_label"]))
         )
+        parts.append(build_supplier_cta(s['short'], prefix, e))
         parts.append('</section>')
         profiles.append("".join(parts))
 
