@@ -4,6 +4,7 @@
 from top10_article import FAQ as TOP10_FAQ
 from singapore_top10_article import FAQ as SG_TOP10_FAQ
 from dubai_top10_article import FAQ as DUBAI_TOP10_FAQ
+from heavy_duty_top10_article import FAQ as HEAVY_DUTY_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -610,6 +611,19 @@ ARTICLES = [
         "custom_builder": "dubai_top10",
         "date_published": "2026-12-15",
         "date_modified": "2026-12-15",
+        "itemlist": True
+    },
+    {
+        "slug": "top-heavy-duty-corrugated-box-manufacturers",
+        "title": "Top 10 Heavy Duty Corrugated Box Manufacturers: A Verified B2B Buyer's Guide",
+        "meta": "Ten heavy duty corrugated box manufacturers with verifiable websites, ECT grades, board construction and official images. Compare MOQ, testing and factory data before you request a quote.",
+        "image": "factory-floor.png",
+        "intro": "Heavy duty corrugated boxes carry loads that crush standard cartons. This guide compares ten manufacturers with publicly checkable information and explains what to verify before an RFQ.",
+        "sections": [],
+        "faq": HEAVY_DUTY_TOP10_FAQ,
+        "custom_builder": "heavy_duty_top10",
+        "date_published": "2026-12-16",
+        "date_modified": "2026-12-16",
         "itemlist": True
     }
 ]

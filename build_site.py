@@ -5,13 +5,15 @@ from content_data import PRODUCTS, INDUSTRIES, ARTICLES as _ALL_ARTICLES, MARKET
 from top10_article import build_body as build_top10_body, itemlist_schema as top10_itemlist_schema
 from singapore_top10_article import build_body as build_sg_top10_body, itemlist_schema as sg_top10_itemlist_schema
 from dubai_top10_article import build_body as build_dubai_top10_body, itemlist_schema as dubai_top10_itemlist_schema
+from heavy_duty_top10_article import build_body as build_heavy_duty_top10_body, itemlist_schema as heavy_duty_top10_itemlist_schema
 
 # Published guides. Add new slugs here after the article data is ready.
 ARTICLES = [a for a in _ALL_ARTICLES if a['slug'] in
             ('rsc-box-guide', 'flute-guide', 'source-from-china',
              'top-carton-box-manufacturers-china',
              'top-carton-box-manufacturers-singapore',
-             'top-carton-box-manufacturers-dubai')]
+             'top-carton-box-manufacturers-dubai',
+             'top-heavy-duty-corrugated-box-manufacturers')]
 
 # Publish all 20 country market pages.
 MARKETS = _ALL_MARKETS
@@ -487,9 +489,10 @@ def article_page(a):
     secs = ''.join('<h2>%s</h2><p>%s</p>' % (esc(h), esc(t)) for h, t in a['sections'])
     related = [(p['slug'], p['title']) for p in PRODUCTS[:5]]
     crumbs = [('Resources', 'resources.html'), (a['title'], '')]
-    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10'):
+    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10'):
         custom_body = (build_sg_top10_body if a.get('custom_builder') == 'singapore_top10'
                        else build_dubai_top10_body if a.get('custom_builder') == 'dubai_top10'
+                       else build_heavy_duty_top10_body if a.get('custom_builder') == 'heavy_duty_top10'
                        else build_top10_body)(PREFIX, esc)
         body = '''%s
 <section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Article</div>
@@ -525,7 +528,8 @@ def article_page(a):
     if a.get('itemlist'):
         itemlist_fn = {
             'singapore_top10': sg_top10_itemlist_schema,
-            'dubai_top10': dubai_top10_itemlist_schema
+            'dubai_top10': dubai_top10_itemlist_schema,
+            'heavy_duty_top10': heavy_duty_top10_itemlist_schema
         }.get(a.get('custom_builder'), top10_itemlist_schema)
         schemas.append(itemlist_fn(SITE['url']))
     path = 'resources/%s.html' % a['slug']
@@ -784,6 +788,7 @@ def write_llms():
         ('Top 10 Carton Box Manufacturers in China', 'resources/top-carton-box-manufacturers-china.html', 'Ten Chinese carton factories with verifiable websites, factory facts and official images'),
         ('Top 10 Carton Box Manufacturers in Singapore', 'resources/top-carton-box-manufacturers-singapore.html', 'Ten Singapore carton factories with official sources, factory facts and supplier images'),
         ('Top 10 Carton Box Manufacturers in Dubai', 'resources/top-carton-box-manufacturers-dubai.html', 'Six UAE carton factories serving Dubai and four China-based suppliers, with verified facts and images'),
+        ('Top 10 Heavy Duty Corrugated Box Manufacturers', 'resources/top-heavy-duty-corrugated-box-manufacturers.html', 'Six US and UK heavy-duty corrugated specialists and four China-based suppliers, with ECT grades, testing data and official images'),
         ('Global Markets', 'markets.html', '20 country market pages'),
         ('About', 'about.html', 'Company and manufacturing overview'),
         ('Contact', 'contact.html', 'Email, WhatsApp and address'),
