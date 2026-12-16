@@ -3,6 +3,8 @@
 import os, json, html
 from content_data import PRODUCTS, INDUSTRIES, ARTICLES as _ALL_ARTICLES, MARKETS as _ALL_MARKETS
 from flute_types_article import build_body as build_flute_types_body
+from food_dubai_top10_article import build_body as build_food_dubai_top10_body
+from food_dubai_top10_article import itemlist_schema as food_dubai_top10_itemlist_schema
 from top10_article import build_body as build_top10_body, itemlist_schema as top10_itemlist_schema
 from singapore_top10_article import build_body as build_sg_top10_body, itemlist_schema as sg_top10_itemlist_schema
 from dubai_top10_article import build_body as build_dubai_top10_body, itemlist_schema as dubai_top10_itemlist_schema
@@ -17,7 +19,8 @@ ARTICLES = [a for a in _ALL_ARTICLES if a['slug'] in
              'top-carton-box-manufacturers-dubai',
              'top-heavy-duty-corrugated-box-manufacturers',
              'top-best-box-companies',
-             'types-of-flutes-in-corrugated-boxes')]
+             'types-of-flutes-in-corrugated-boxes',
+             'top-food-packaging-companies-dubai')]
 
 # Publish all 20 country market pages.
 MARKETS = _ALL_MARKETS
@@ -493,12 +496,13 @@ def article_page(a):
     secs = ''.join('<h2>%s</h2><p>%s</p>' % (esc(h), esc(t)) for h, t in a['sections'])
     related = [(p['slug'], p['title']) for p in PRODUCTS[:5]]
     crumbs = [('Resources', 'resources.html'), (a['title'], '')]
-    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types'):
+    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types', 'food_dubai_top10'):
         custom_body = (build_sg_top10_body if a.get('custom_builder') == 'singapore_top10'
                        else build_dubai_top10_body if a.get('custom_builder') == 'dubai_top10'
                        else build_heavy_duty_top10_body if a.get('custom_builder') == 'heavy_duty_top10'
                        else build_best_box_top10_body if a.get('custom_builder') == 'best_box_top10'
                        else build_flute_types_body if a.get('custom_builder') == 'flute_types'
+                       else build_food_dubai_top10_body if a.get('custom_builder') == 'food_dubai_top10'
                        else build_top10_body)(PREFIX, esc)
         body = '''%s
 <section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Article</div>
@@ -544,7 +548,8 @@ def article_page(a):
             'singapore_top10': sg_top10_itemlist_schema,
             'dubai_top10': dubai_top10_itemlist_schema,
             'heavy_duty_top10': heavy_duty_top10_itemlist_schema,
-            'best_box_top10': best_box_top10_itemlist_schema
+            'best_box_top10': best_box_top10_itemlist_schema,
+            'food_dubai_top10': food_dubai_top10_itemlist_schema
         }.get(a.get('custom_builder'), top10_itemlist_schema)
         schemas.append(itemlist_fn(SITE['url']))
     path = 'resources/%s.html' % a['slug']
@@ -806,6 +811,7 @@ def write_llms():
         ('Top 10 Carton Box Manufacturers in Dubai', 'resources/top-carton-box-manufacturers-dubai.html', 'Six UAE carton factories serving Dubai and four China-based suppliers, with verified facts and images'),
         ('Top 10 Heavy Duty Corrugated Box Manufacturers', 'resources/top-heavy-duty-corrugated-box-manufacturers.html', 'Six US and UK heavy-duty corrugated specialists and four China-based suppliers, with ECT grades, testing data and official images'),
         ('Top 10 Best Box Companies', 'resources/top-best-box-companies.html', 'Six large corrugated and fibre-based packaging groups and four China-based direct suppliers, with plant, mill, certification and MOQ data'),
+        ('Top 10 Food Packaging Companies in Dubai', 'resources/top-food-packaging-companies-dubai.html', 'Six UAE food packaging manufacturers and four China-based suppliers, with product ranges, certifications, factory data and official images'),
         ('Global Markets', 'markets.html', '20 country market pages'),
         ('About', 'about.html', 'Company and manufacturing overview'),
         ('Contact', 'contact.html', 'Email, WhatsApp and address'),
