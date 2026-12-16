@@ -5,6 +5,7 @@ from top10_article import FAQ as TOP10_FAQ
 from singapore_top10_article import FAQ as SG_TOP10_FAQ
 from dubai_top10_article import FAQ as DUBAI_TOP10_FAQ
 from heavy_duty_top10_article import FAQ as HEAVY_DUTY_TOP10_FAQ
+from best_box_top10_article import FAQ as BEST_BOX_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -622,6 +623,19 @@ ARTICLES = [
         "sections": [],
         "faq": HEAVY_DUTY_TOP10_FAQ,
         "custom_builder": "heavy_duty_top10",
+        "date_published": "2026-12-16",
+        "date_modified": "2026-12-16",
+        "itemlist": True
+    },
+    {
+        "slug": "top-best-box-companies",
+        "title": "Top 10 Best Box Companies: A Verified B2B Buyer's Guide",
+        "meta": "Ten box companies with verifiable websites, plant and mill data, certifications and official images. Compare scale, MOQ and test capability before you request a quote.",
+        "image": "factory-floor.png",
+        "intro": "The best box company depends on volume, board grade and destination. This guide compares ten companies with publicly checkable information and explains what to verify before an RFQ.",
+        "sections": [],
+        "faq": BEST_BOX_TOP10_FAQ,
+        "custom_builder": "best_box_top10",
         "date_published": "2026-12-16",
         "date_modified": "2026-12-16",
         "itemlist": True
