@@ -2,6 +2,7 @@
 """Build the Corruline static B2B website."""
 import os, json, html
 from content_data import PRODUCTS, INDUSTRIES, ARTICLES as _ALL_ARTICLES, MARKETS as _ALL_MARKETS
+from flute_types_article import build_body as build_flute_types_body
 from top10_article import build_body as build_top10_body, itemlist_schema as top10_itemlist_schema
 from singapore_top10_article import build_body as build_sg_top10_body, itemlist_schema as sg_top10_itemlist_schema
 from dubai_top10_article import build_body as build_dubai_top10_body, itemlist_schema as dubai_top10_itemlist_schema
@@ -15,7 +16,8 @@ ARTICLES = [a for a in _ALL_ARTICLES if a['slug'] in
              'top-carton-box-manufacturers-singapore',
              'top-carton-box-manufacturers-dubai',
              'top-heavy-duty-corrugated-box-manufacturers',
-             'top-best-box-companies')]
+             'top-best-box-companies',
+             'types-of-flutes-in-corrugated-boxes')]
 
 # Publish all 20 country market pages.
 MARKETS = _ALL_MARKETS
@@ -491,11 +493,12 @@ def article_page(a):
     secs = ''.join('<h2>%s</h2><p>%s</p>' % (esc(h), esc(t)) for h, t in a['sections'])
     related = [(p['slug'], p['title']) for p in PRODUCTS[:5]]
     crumbs = [('Resources', 'resources.html'), (a['title'], '')]
-    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10'):
+    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types'):
         custom_body = (build_sg_top10_body if a.get('custom_builder') == 'singapore_top10'
                        else build_dubai_top10_body if a.get('custom_builder') == 'dubai_top10'
                        else build_heavy_duty_top10_body if a.get('custom_builder') == 'heavy_duty_top10'
                        else build_best_box_top10_body if a.get('custom_builder') == 'best_box_top10'
+                       else build_flute_types_body if a.get('custom_builder') == 'flute_types'
                        else build_top10_body)(PREFIX, esc)
         body = '''%s
 <section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Article</div>
@@ -507,17 +510,25 @@ def article_page(a):
 %s''' % (breadcrumb(crumbs), esc(a['title']), esc(a['meta']),
          custom_body, sidebar(related), cta_band())
     else:
+        guide_order = ('rsc-box-guide', 'flute-guide', 'types-of-flutes-in-corrugated-boxes',
+                       'single-double-triple-wall', 'ect-vs-burst', 'source-from-china')
+        guide_titles = {x['slug']: x['title'] for x in ARTICLES}
+        guides = [(s, guide_titles[s]) for s in guide_order if s in guide_titles and s != a['slug']][:4]
+        guide_html = '<h2>Related guides</h2><ul>%s</ul>' % ''.join(
+            '<li><a href="../resources/%s.html">%s</a></li>' % (s, esc(t)) for s, t in guides)
         body = '''%s
 <section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Article</div>
 <h1>%s</h1><p>%s</p></div></section>
 <section style="padding:34px 0 0"><div class="container">%s</div></section>
 <section><div class="container content-layout"><article class="article">
 <p class="lead">%s</p>%s
+%s
 <h2>FAQ</h2>%s
 <p style="font-size:13px;color:var(--muted)">This guide is provided for general B2B packaging information. Product specifications, test values and compliance requirements are confirmed per order.</p>
 </article>%s</div></section>
 %s''' % (breadcrumb(crumbs), esc(a['title']), esc(a['meta']),
-         img(a['image'], a['title']), esc(a['intro']), secs, faq_block(a['faq']), sidebar(related), cta_band())
+         img(a['image'], a['title']), esc(a['intro']), secs, guide_html,
+         faq_block(a['faq']), sidebar(related), cta_band())
     schema = {'@type': 'Article', 'headline': a['title'], 'description': a['meta'],
               'publisher': {'@id': SITE['url'] + '/#org'}, 'author': {'@id': SITE['url'] + '/#org'},
               'datePublished': a.get('date_published', '2026-12-14'),
@@ -788,6 +799,7 @@ def write_llms():
         ('Corrugated Packaging Glossary', 'resources/glossary.html', 'Definitions of 23 corrugated packaging terms'),
         ('RSC Box Guide', 'resources/rsc-box-guide.html', 'Regular Slotted Carton styles and uses'),
         ('Flute Selection Guide', 'resources/flute-guide.html', 'How to choose E, B and C flute'),
+        ('Types of Flutes in Corrugated Boxes', 'resources/types-of-flutes-in-corrugated-boxes.html', 'A, B, C, E and F flute compared by thickness, flute count, strength and print surface, plus double wall combinations and a selection guide'),
         ('Sourcing from China', 'resources/source-from-china.html', 'Guide to importing corrugated boxes from China'),
         ('Top 10 Carton Box Manufacturers in China', 'resources/top-carton-box-manufacturers-china.html', 'Ten Chinese carton factories with verifiable websites, factory facts and official images'),
         ('Top 10 Carton Box Manufacturers in Singapore', 'resources/top-carton-box-manufacturers-singapore.html', 'Ten Singapore carton factories with official sources, factory facts and supplier images'),

@@ -6,6 +6,7 @@ from singapore_top10_article import FAQ as SG_TOP10_FAQ
 from dubai_top10_article import FAQ as DUBAI_TOP10_FAQ
 from heavy_duty_top10_article import FAQ as HEAVY_DUTY_TOP10_FAQ
 from best_box_top10_article import FAQ as BEST_BOX_TOP10_FAQ
+from flute_types_article import FAQ as FLUTE_TYPES_FAQ
 
 PRODUCTS = [
     {
@@ -639,6 +640,18 @@ ARTICLES = [
         "date_published": "2026-12-16",
         "date_modified": "2026-12-16",
         "itemlist": True
+    },
+    {
+        "slug": "types-of-flutes-in-corrugated-boxes",
+        "title": "Types of Flutes in Corrugated Boxes: A, B, C, E and F Flute Explained",
+        "meta": "Compare A, B, C, E and F flute in corrugated boxes: thickness, flute count, strength, print surface and uses. Learn how double wall combinations work and how to choose the right flute.",
+        "image": "board-flutes.png",
+        "intro": "The flute inside corrugated board decides its thickness, cushioning, strength and print surface. This guide explains the five common flute profiles and how to choose between them.",
+        "sections": [],
+        "faq": FLUTE_TYPES_FAQ,
+        "custom_builder": "flute_types",
+        "date_published": "2026-12-16",
+        "date_modified": "2026-12-16"
     }
 ]
 
