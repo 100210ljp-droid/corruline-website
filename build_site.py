@@ -802,10 +802,11 @@ def write_llms():
     base = SITE['url']
     core = [
         ('Home', 'index.html', 'Corrugated box manufacturer profile, products and 20 export markets'),
-        ('Products', 'products.html', 'Eight corrugated box and packaging product ranges'),
+        ('Products', 'products.html', 'Nine corrugated box and packaging product ranges'),
         ('Industries', 'industries.html', 'Industry-specific packaging solutions'),
         ('Solutions', 'solutions.html', 'Custom packaging capabilities and options'),
         ('Resources', 'resources.html', 'Technical guides and buyer resources'),
+        ('Custom Multi Depth Boxes', 'products/multi-depth-boxes.html', 'Adjustable-height corrugated boxes with multiple score lines — one carton fits several product heights, cutting box SKUs, void fill and dimensional weight; 2-4 depths, single or double wall, custom dieline and print, MOQ 5,000'),
         ('Corrugated Packaging Glossary', 'resources/glossary.html', 'Definitions of 23 corrugated packaging terms'),
         ('RSC Box Guide', 'resources/rsc-box-guide.html', 'Regular Slotted Carton styles and uses'),
         ('Flute Selection Guide', 'resources/flute-guide.html', 'How to choose E, B and C flute'),
@@ -831,7 +832,7 @@ def write_llms():
         '## Key facts',
         '',
         '- Manufacturer, not a retailer. Production base in Shenzhen, Guangdong, China.',
-        '- Products: corrugated shipping boxes, mailer boxes, heavy duty cartons, custom printed boxes, corrugated displays, inserts and partitions, produce packaging, honeycomb protective packaging.',
+        '- Products: corrugated shipping boxes, mailer boxes, heavy duty cartons, custom printed boxes, corrugated displays, inserts and partitions, produce packaging, honeycomb protective packaging, multi-depth (adjustable-height) boxes.',
         '- Board options: single wall, double wall and triple wall; E, B and C flute.',
         '- Minimum order quantity: 5,000 units per design.',
         '- All products are manufactured in China and exported. No local factory, office or warehouse is claimed in any destination country.',

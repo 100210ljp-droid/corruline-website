@@ -298,6 +298,47 @@ PRODUCTS = [
             ["Do edge protectors reduce damage?", "They help distribute strap pressure and protect carton edges from handling damage. Correct size and placement should be confirmed for your pallet pattern."],
             ["What is the MOQ?", "5,000 units per design."]
         ]
+    },
+    {
+        "slug": "multi-depth-boxes",
+        "title": "Multi-Depth Boxes",
+        "h1": "Custom Multi Depth Boxes Manufacturer",
+        "meta": "Custom multi depth boxes manufacturer in China. Adjustable-height corrugated boxes with multiple score lines — one carton fits several product heights. Reduce SKUs, void fill and dimensional weight. MOQ 5,000. Get a quote.",
+        "kw": "multi depth boxes, multi depth corrugated boxes, adjustable depth boxes, adjustable height shipping boxes, multi depth cartons, custom multi depth boxes manufacturer",
+        "image": "multi-depth-boxes.webp",
+        "intro": "Multi depth boxes are corrugated cartons with extra horizontal score lines on the side panels, so one box can be folded down to several different heights. Instead of stocking five box sizes for five product heights, a fulfilment team trims and folds a single carton to the depth it needs. That means fewer box SKUs, less storage, less void fill and lower dimensional-weight charges. As a custom multi depth boxes manufacturer, we build the score pattern, board grade and print around your product range. MOQ is 5,000 units per design.",
+        "features": [
+            ("One box, several heights", "Pre-scored side panels let operators cut the corners and fold down to the chosen depth — no carton sizer needed."),
+            ("Fewer SKUs to stock", "A single multi-depth carton replaces several fixed-depth sizes, freeing warehouse space and simplifying purchasing."),
+            ("Less void fill, lower freight", "A closer fit around the product reduces packing material and helps control dimensional weight on parcel shipments."),
+            ("Made to your range", "Score intervals, footprint, flute and printing are set from your product heights, weights and packing workflow.")
+        ],
+        "structures": [
+            ["Multi-depth RSC", "Regular slotted carton with 2-4 depth score lines on the side panels", "E-commerce, general fulfilment, mixed-height orders"],
+            ["Multi-depth mailer", "Die-cut mailer with adjustable height and branded print", "Subscription and direct-to-consumer shipments"],
+            ["Half-slotted multi-depth box", "Open-top carton with variable-height body and separate lid", "Storage, document and retail presentation"],
+            ["Double-wall multi-depth carton", "Heavier board with reinforced score lines for heavier loads", "Dense goods, appliances, industrial parts"]
+        ],
+        "specs": [
+            ["MOQ", "5,000 units per design"],
+            ["Depth options", "Typically 2, 3 or 4 fold-down heights per carton, set by your product range"],
+            ["Score intervals", "Custom spacing (for example every 2.5-5 cm / 1-2 in) confirmed on the dieline"],
+            ["Board", "Single wall (e.g. 32 ECT) for parcel shipping; double wall (e.g. 44 ECT) for heavier goods, confirmed per order"],
+            ["Flute", "B or C flute for shipping strength; E flute for retail-facing mailers"],
+            ["Printing", "Flexo or digital, inside and outside, subject to artwork and quantity"],
+            ["Packing", "Shipped flat to save space and freight"],
+            ["Quote inputs", "Footprint (L x W), maximum height, number of depths, product weights, print and destination"]
+        ],
+        "faq": [
+            ["What is a multi depth box?", "A multi depth box (or adjustable-height box) is a corrugated carton with extra score lines on the side walls. You cut the corners down to the chosen line and fold the flaps at that height, so one box size fits products of several different heights."],
+            ["How many heights can one box adjust to?", "Common designs offer two, three or four depths. The number and spacing of the score lines are set on the dieline to match your product range, so we build the pattern around the heights you actually ship."],
+            ["Do multi depth boxes save money?", "They can. By replacing several fixed box sizes with one SKU they reduce inventory and storage, and by cutting empty space they lower void fill and dimensional-weight charges. The saving depends on your product mix and order profile."],
+            ["What board is used for multi depth boxes?", "Single wall 32 ECT board is common for everyday parcel shipping; double wall such as 44 ECT is used for heavier or stacked goods. The extra score lines do not reduce strength when the box is used at full height. Final grade is confirmed per order."],
+            ["Can multi depth boxes be printed?", "Yes. Flexo or digital printing is available on the outside and inside — logos, handling instructions, SKU panels and sizing guides. We recommend the process after reviewing your artwork and quantity."],
+            ["Are the boxes shipped flat or assembled?", "Flat. Multi depth boxes are packed flat to save storage and freight, then folded to the required height at the packing bench."],
+            ["What is the MOQ for custom multi depth boxes?", "5,000 units per design. Score pattern, size, board and print are all confirmed against a dieline and approved sample before production."],
+            ["How do I get a quote?", "Send your maximum footprint (length x width), the tallest and shortest products, how many depths you need, product weights, print requirements and destination port. We will propose a dieline and board grade, then send a competitive quote."]
+        ]
     }
 ]
 
@@ -315,7 +356,7 @@ INDUSTRIES = [
             ("Unboxing experience", "Interior print, custom inserts and branded mailers create a memorable opening."),
             ("Parcel protection", "Board grade and inserts selected for the product's weight and drop risk.")
         ],
-        "products": ["corrugated-mailer-boxes", "corrugated-shipping-boxes", "custom-printed-corrugated-boxes", "corrugated-inserts-partitions"]
+        "products": ["corrugated-mailer-boxes", "multi-depth-boxes", "corrugated-shipping-boxes", "custom-printed-corrugated-boxes", "corrugated-inserts-partitions"]
     },
     {
         "slug": "food-beverage",
