@@ -1,28 +1,97 @@
 # -*- coding: utf-8 -*-
 """Shared inquiry CTA shown under each supplier profile in the Top 10 guides.
 
-The message encourages the reader to send their own specification to Corruline
-for a competitive quote. The button links to the quote form and passes the
-supplier name as a URL parameter so the form can prefill the context line.
+Each supplier gets a short, individual marketing line keyed to what that
+supplier is best at, so the CTAs do not read like the same boilerplate repeated
+ten times. The button links to the quote form and passes the supplier name as a
+URL parameter so the form can prefill the context line.
 """
 from urllib.parse import quote as _urlquote
 
 
+# Short, supplier-specific one-liners. Key = supplier "short" name.
+# Each line nods to that supplier's real strength and invites an inquiry.
+PITCHES = {
+    # --- Top 10 carton box manufacturers in China ---
+    "Hexing Packaging": "Planning a large carton program? Send Corruline your volumes and specs for a competitive quote.",
+    "Shiteng Packaging": "Need heavy-duty, ESD or waxed cartons? Corruline quotes specialty board to your test requirements.",
+    "DE Printed Box": "Want print-heavy mailers or retail-ready boxes? Corruline matches your artwork and board grade.",
+    "PackCCP": "Running high-volume repeat orders? Corruline prices e-commerce mailers to your exact size and print.",
+    "Suneco Box": "Need produce cartons or export shippers? Corruline builds to your dimensions — send a spec for a quote.",
+    "Yison Printing": "Want strong graphics on retail and shipping boxes? Corruline can price the full set to your artwork.",
+    "Max Bright Packaging": "Mixing rigid and corrugated packaging? Corruline quotes the corrugated side to match your program.",
+    "ForestPackage": "After online-configured boxes with design support? Send Corruline your structure brief for a fast quote.",
+    "ZTP Packaging": "Need low-volume custom mailers or mixed sets? Corruline starts at 5,000 per design — send your spec.",
+    "BonitoPack": "Launching an e-commerce mailer program? Corruline offers design support and quotes to your exact size.",
+
+    # --- Singapore ---
+    "Pakoro": "Want flexible MOQ for a trial run? Corruline starts at 5,000 per design — send your size and artwork.",
+    "VantaPack": "Need audited export cartons with published ECT? Corruline provides board specs and quotes to your brief.",
+    "Corruline": "Have a written spec ready? Send Corruline your sizes, board and print for a direct factory quote.",
+    "Corruva": "Need bulk RSC, mailers or food cartons? Corruline quotes to your spec with in-house corrugation.",
+    "Tat Seng Packaging": "Placing a large regional corrugated order? Corruline quotes export-grade cartons to your spec.",
+    "AMB Packaging": "Need print-rich or retail-ready cartons? Corruline matches your artwork and finish — send the brief.",
+    "Federal Packaging Industries": "Shipping heavy or bulky goods? Corruline builds heavy-duty cartons to your load and size.",
+    "Singapore Cartons": "Need moving, document or storage cartons? Corruline makes them to size — send dimensions for a quote.",
+    "Trio Packaging": "Looking for high-capacity cartons or die-cut boxes? Corruline quotes to your layout and volume.",
+    "Union Containers": "Need sheets, die-cut cartons or board testing? Corruline quotes to your ECT and tolerance needs.",
+
+    # --- Dubai carton ---
+    "Arabian Packaging": "Running a high-volume corrugated program? Corruline quotes comparable specs — send yours.",
+    "Jebel Pack": "Need printed cartons in 2, 3 or 5 ply? Corruline builds to your ply, size and print.",
+    "Jebel Ali Carton Factory": "Want made-to-order printed cartons? Corruline quotes from your box design — send a drawing.",
+    "Modern Carto": "Need small runs or print-heavy retail cartons? Corruline approves a sample before production.",
+    "Pinnacle Packaging": "Sourcing cartons and protective packing together? Corruline can quote the corrugated part.",
+    "Al Wafaa": "Need standard RSC, partitions or 2-ply rolls? Corruline quotes bulk cartons to your size.",
+
+    # --- Heavy duty ---
+    "Ox Box": "Moving heavy loads or need bulk bins? Corruline engineers cartons to your load and transit needs.",
+    "Tri-Wall": "Shipping high-value or dangerous goods? Corruline can quote cartons to your transit test protocol.",
+    "Smurfit Westrock": "Want a documented strength calculation? Corruline provides board specs and quotes to your brief.",
+    "Georgia-Pacific": "Need food-certified bulk bins? Corruline quotes food-contact cartons to your specification.",
+    "Rox Packaging": "Want locally made cartons with ISTA testing? Corruline quotes export-grade cartons to your test needs.",
+    "Boxes and Packaging": "Need multi-site capacity and export design support? Corruline quotes to your design and volume.",
+
+    # --- Best box companies ---
+    "International Paper": "Want a broad box range? Corruline quotes custom cartons to your own size and print.",
+    "Packaging Corporation of America": "Running large-volume programs? Corruline can quote comparable volumes — send your spec.",
+    "Pratt Industries": "Need 100% recycled fibre? Corruline can discuss recycled board options for your cartons.",
+    "DS Smith": "Want circular, recyclable design? Corruline quotes recyclable cartons built to your spec.",
+    "Mondi": "Need heavy-duty or hazard packaging? Corruline can quote to your test and board requirements.",
+    "Klabin": "Importing fibre-based packaging at scale? Corruline ships export cartons to your specification.",
+
+    # --- Food packaging Dubai ---
+    "Hotpack": "Need a wide foodservice range? Corruline quotes corrugated food cartons to your own spec.",
+    "ENPI Group": "Sourcing multi-material food packaging? Corruline can quote the paper and corrugated part.",
+    "Integrated Plastics": "Need custom printed food packaging? Corruline can quote matching cartons and outers.",
+    "Arabian Flexible": "After printed wrappers or laminates? Corruline quotes the shipping cartons that go with them.",
+    "Gulf East": "Need disposable food containers? Corruline quotes corrugated outers made to your size.",
+    "Foremost Plastic": "Sourcing rigid food containers? Corruline can quote the cartons to ship and display them.",
+
+    # --- Cardboard box manufacturers China ---
+    "Yongtai Packaging": "Need insulated or cold-chain cartons? Corruline builds laminated insulated board to your spec.",
+    "Forest Packing": "Running large-volume board and carton orders? Corruline quotes paper-to-box to your grade and size.",
+    "Fushan Paper": "Need heavy-duty triple-wall or wood-replacement packing? Corruline builds board to your load spec.",
+    "HuaJie Packaging": "Want structure-designed boxes or retail displays? Corruline quotes from your design brief.",
+    "Jiashun Packaging": "Need shipping cartons for e-commerce or produce? Corruline builds to your size and board.",
+    "Hengyu Packaging": "Need waterproof cartons or paper pallets? Corruline quotes industrial cartons to your spec.",
+}
+
+_FALLBACK = "Need a comparable box? Send Corruline your size, board and print for a fast quote."
+
+
 def build_supplier_cta(name, prefix, esc):
-    """Return HTML for a short marketing line + inquiry button.
+    """Return HTML for a short, personalized marketing line + inquiry button.
 
     name   - supplier short name
     prefix - '' for root pages, '../' for resources/ pages
     esc    - html escape function
     """
-    who = esc(name)
     href = "%squote.html?source=%s" % (prefix, _urlquote(name))
+    pitch = esc(PITCHES.get(name, _FALLBACK))
     return (
         '<div class="supplier-cta">'
-        '<p>Interested in a box like the <strong>%s</strong> above? '
-        'Corruline builds corrugated packaging to your own size, board and print '
-        'specification with a 5,000-unit MOQ and a sample approved before production. '
-        'Send us your specification for a competitive, no-obligation quote.</p>'
+        '<p>%s</p>'
         '<a class="btn btn-primary btn-sm" href="%s">Request a Quote &rarr;</a>'
         '</div>'
-    ) % (who, esc(href))
+    ) % (pitch, esc(href))
