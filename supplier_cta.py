@@ -75,6 +75,14 @@ PITCHES = {
     "HuaJie Packaging": "Want structure-designed boxes or retail displays? Corruline quotes from your design brief.",
     "Jiashun Packaging": "Need shipping cartons for e-commerce or produce? Corruline builds to your size and board.",
     "Hengyu Packaging": "Need waterproof cartons or paper pallets? Corruline quotes industrial cartons to your spec.",
+
+    # --- Cosmetic gift box manufacturers ---
+    "Pozzoli": "Want a prestige beauty box with a signature opening? Corruline quotes the corrugated outer to your spec.",
+    "Teal Packaging": "Testing a beauty box in small quantities? Corruline quotes shipping cartons to your own board and print.",
+    "Fullbright": "Need a second origin for your beauty packaging? Corruline quotes corrugated shippers to your spec.",
+    "Yongjian": "Shipping glass jars or droppers in a gift set? Corruline builds protective cartons to your load and size.",
+    "Topvisio": "Packing beauty gift sets for EU retail? Corruline quotes compliant corrugated outers to your spec.",
+    "Caiye Packaging": "Running a magnetic gift set program? Corruline can quote the outer cartons that ship and protect it.",
 }
 
 _FALLBACK = "Need a comparable box? Send Corruline your size, board and print for a fast quote."

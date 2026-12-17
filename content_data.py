@@ -9,6 +9,7 @@ from best_box_top10_article import FAQ as BEST_BOX_TOP10_FAQ
 from flute_types_article import FAQ as FLUTE_TYPES_FAQ
 from food_dubai_top10_article import FAQ as FOOD_DUBAI_TOP10_FAQ
 from cardboard_china_top10_article import FAQ as CARDBOARD_CHINA_TOP10_FAQ
+from cosmetic_gift_box_top10_article import FAQ as COSMETIC_GIFT_BOX_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -720,6 +721,19 @@ ARTICLES = [
         "custom_builder": "cardboard_china_top10",
         "date_published": "2026-12-16",
         "date_modified": "2026-12-16",
+        "itemlist": True
+    },
+    {
+        "slug": "top-cosmetic-gift-box-manufacturers",
+        "title": "Top 10 Cosmetic Gift Box Manufacturers: A Verified B2B Buyer's Guide",
+        "meta": "Ten cosmetic gift box manufacturers with verifiable websites, rigid and folding box ranges, MOQs and official images. Compare beauty packaging suppliers before you request a quote.",
+        "image": "factory-floor.png",
+        "intro": "Cosmetic gift box makers range from Italian prestige houses to US no-minimum printers and Asian factory-direct exporters. This guide compares ten with publicly checkable information and explains what to verify before an RFQ.",
+        "sections": [],
+        "faq": COSMETIC_GIFT_BOX_TOP10_FAQ,
+        "custom_builder": "cosmetic_gift_box_top10",
+        "date_published": "2026-12-17",
+        "date_modified": "2026-12-17",
         "itemlist": True
     }
 ]
