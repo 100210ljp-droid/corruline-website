@@ -12,6 +12,7 @@ from cardboard_china_top10_article import FAQ as CARDBOARD_CHINA_TOP10_FAQ
 from cosmetic_gift_box_top10_article import FAQ as COSMETIC_GIFT_BOX_TOP10_FAQ
 from toy_car_packaging_top10_article import FAQ as TOY_CAR_PACKAGING_TOP10_FAQ
 from blind_box_packaging_top10_article import FAQ as BLIND_BOX_PACKAGING_TOP10_FAQ
+from corrugated_display_top10_article import FAQ as CORRUGATED_DISPLAY_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -760,6 +761,19 @@ ARTICLES = [
         "sections": [],
         "faq": BLIND_BOX_PACKAGING_TOP10_FAQ,
         "custom_builder": "blind_box_packaging_top10",
+        "date_published": "2026-12-18",
+        "date_modified": "2026-12-18",
+        "itemlist": True
+    },
+    {
+        "slug": "top-corrugated-display-manufacturers",
+        "title": "Top 10 Corrugated Display Manufacturers: A Verified B2B Buyer's Guide",
+        "meta": "Ten corrugated display manufacturers with verifiable websites, floor, counter and pallet display ranges, load data and official images. Compare POP display suppliers before you request a quote.",
+        "image": "factory-floor.png",
+        "intro": "Corrugated display makers range from US retail display specialists to China POP factories and corrugated packaging suppliers. This guide compares ten with publicly checkable information and explains what to verify before an RFQ.",
+        "sections": [],
+        "faq": CORRUGATED_DISPLAY_TOP10_FAQ,
+        "custom_builder": "corrugated_display_top10",
         "date_published": "2026-12-18",
         "date_modified": "2026-12-18",
         "itemlist": True

@@ -99,6 +99,12 @@ PITCHES = {
     "Silver Edge Packaging": "Running a collectible or Japanese-style series? Corruline quotes the cartons that carry each display box.",
     "Vital Custom Boxes": "Packing premium blind gift boxes? Corruline can quote the outer cartons that protect each one.",
     "Hanyang Toy": "Planning a multi-design blind series with chase variants? Corruline quotes the master carton to your pack-out.",
+    "AK Packaging": "Sourcing floor or counter POP displays? Corruline quotes the cartons that ship and protect them.",
+    "PM Packaging": "Running a retail-ready display programme? Corruline can quote the master cartons and trays.",
+    "Creative Displays Now": "Planning an in-store display launch? Corruline quotes the corrugated shipper to your format.",
+    "WOW Display": "Need FSDUs, PDQs or pallet displays made? Corruline quotes the outer cartons for your rollout.",
+    "Kunshan Deco POP Display": "Developing a load-tested retail display? Corruline can quote the protective shipping cartons.",
+    "PopDisplay.me": "Specifying eco display stands by shelf load? Corruline quotes the matching export cartons.",
 }
 
 _FALLBACK = "Need a comparable box? Send Corruline your size, board and print for a fast quote."
