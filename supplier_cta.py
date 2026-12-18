@@ -83,6 +83,14 @@ PITCHES = {
     "Yongjian": "Shipping glass jars or droppers in a gift set? Corruline builds protective cartons to your load and size.",
     "Topvisio": "Packing beauty gift sets for EU retail? Corruline quotes compliant corrugated outers to your spec.",
     "Caiye Packaging": "Running a magnetic gift set program? Corruline can quote the outer cartons that ship and protect it.",
+
+    # --- Toy car packaging manufacturers ---
+    "PM Packaging": "Building a diecast series with trays and dividers? Corruline quotes the corrugated shipper to your spec.",
+    "Duke Packaging": "Testing a toy car carton in small runs? Corruline quotes the export shipper to your board and print.",
+    "BoxesGen": "Selling toy cars in the UK? Corruline quotes export cartons made to your size and print.",
+    "Custom Boxes Lab": "Running a hot-wheel style program? Corruline can quote the outer cartons that protect each retail box.",
+    "Packaging Hype": "Packing multi-car sets or collector editions? Corruline builds protective outer cartons to your brief.",
+    "Qingdao Vista": "Sourcing a clear-window toy car carton? Corruline quotes comparable boxes to your size and flute.",
 }
 
 _FALLBACK = "Need a comparable box? Send Corruline your size, board and print for a fast quote."

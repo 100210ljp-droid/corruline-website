@@ -9,6 +9,8 @@ from cardboard_china_top10_article import build_body as build_cardboard_china_to
 from cardboard_china_top10_article import itemlist_schema as cardboard_china_top10_itemlist_schema
 from cosmetic_gift_box_top10_article import build_body as build_cosmetic_gift_box_top10_body
 from cosmetic_gift_box_top10_article import itemlist_schema as cosmetic_gift_box_top10_itemlist_schema
+from toy_car_packaging_top10_article import build_body as build_toy_car_packaging_top10_body
+from toy_car_packaging_top10_article import itemlist_schema as toy_car_packaging_top10_itemlist_schema
 from top10_article import build_body as build_top10_body, itemlist_schema as top10_itemlist_schema
 from singapore_top10_article import build_body as build_sg_top10_body, itemlist_schema as sg_top10_itemlist_schema
 from dubai_top10_article import build_body as build_dubai_top10_body, itemlist_schema as dubai_top10_itemlist_schema
@@ -26,7 +28,8 @@ ARTICLES = [a for a in _ALL_ARTICLES if a['slug'] in
              'types-of-flutes-in-corrugated-boxes',
              'top-food-packaging-companies-dubai',
              'top-cardboard-box-manufacturers-china',
-             'top-cosmetic-gift-box-manufacturers')]
+             'top-cosmetic-gift-box-manufacturers',
+             'top-toy-car-packaging-manufacturers')]
 
 # Publish all 20 country market pages.
 MARKETS = _ALL_MARKETS
@@ -502,7 +505,7 @@ def article_page(a):
     secs = ''.join('<h2>%s</h2><p>%s</p>' % (esc(h), esc(t)) for h, t in a['sections'])
     related = [(p['slug'], p['title']) for p in PRODUCTS[:5]]
     crumbs = [('Resources', 'resources.html'), (a['title'], '')]
-    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types', 'food_dubai_top10', 'cardboard_china_top10', 'cosmetic_gift_box_top10'):
+    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types', 'food_dubai_top10', 'cardboard_china_top10', 'cosmetic_gift_box_top10', 'toy_car_packaging_top10'):
         custom_body = (build_sg_top10_body if a.get('custom_builder') == 'singapore_top10'
                        else build_dubai_top10_body if a.get('custom_builder') == 'dubai_top10'
                        else build_heavy_duty_top10_body if a.get('custom_builder') == 'heavy_duty_top10'
@@ -511,6 +514,7 @@ def article_page(a):
                        else build_food_dubai_top10_body if a.get('custom_builder') == 'food_dubai_top10'
                        else build_cardboard_china_top10_body if a.get('custom_builder') == 'cardboard_china_top10'
                        else build_cosmetic_gift_box_top10_body if a.get('custom_builder') == 'cosmetic_gift_box_top10'
+                       else build_toy_car_packaging_top10_body if a.get('custom_builder') == 'toy_car_packaging_top10'
                        else build_top10_body)(PREFIX, esc)
         body = '''%s
 <section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Article</div>
@@ -559,7 +563,8 @@ def article_page(a):
             'best_box_top10': best_box_top10_itemlist_schema,
             'food_dubai_top10': food_dubai_top10_itemlist_schema,
             'cardboard_china_top10': cardboard_china_top10_itemlist_schema,
-            'cosmetic_gift_box_top10': cosmetic_gift_box_top10_itemlist_schema
+            'cosmetic_gift_box_top10': cosmetic_gift_box_top10_itemlist_schema,
+            'toy_car_packaging_top10': toy_car_packaging_top10_itemlist_schema
         }.get(a.get('custom_builder'), top10_itemlist_schema)
         schemas.append(itemlist_fn(SITE['url']))
     path = 'resources/%s.html' % a['slug']
@@ -825,6 +830,7 @@ def write_llms():
         ('Top 10 Food Packaging Companies in Dubai', 'resources/top-food-packaging-companies-dubai.html', 'Six UAE food packaging manufacturers and four China-based suppliers, with product ranges, certifications, factory data and official images'),
         ('Top 10 Cardboard Box Manufacturers in China', 'resources/top-cardboard-box-manufacturers-china.html', 'Six Chinese cardboard box factories and four China-based brands, with board grades, certifications, capacity figures and official images'),
         ('Top 10 Cosmetic Gift Box Manufacturers', 'resources/top-cosmetic-gift-box-manufacturers.html', 'Six cosmetic and rigid gift box manufacturers in Italy, the US, China and Vietnam and four standing China-based brands, with structures, MOQs, certifications and official images'),
+        ('Top 10 Toy Car Packaging Manufacturers', 'resources/top-toy-car-packaging-manufacturers.html', 'Six toy and packaging suppliers in the US, UK, Mexico and China and four standing China-based brands, with window boxes, blister cards, MOQs and official images'),
         ('Global Markets', 'markets.html', '20 country market pages'),
         ('About', 'about.html', 'Company and manufacturing overview'),
         ('Contact', 'contact.html', 'Email, WhatsApp and address'),

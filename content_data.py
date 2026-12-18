@@ -10,6 +10,7 @@ from flute_types_article import FAQ as FLUTE_TYPES_FAQ
 from food_dubai_top10_article import FAQ as FOOD_DUBAI_TOP10_FAQ
 from cardboard_china_top10_article import FAQ as CARDBOARD_CHINA_TOP10_FAQ
 from cosmetic_gift_box_top10_article import FAQ as COSMETIC_GIFT_BOX_TOP10_FAQ
+from toy_car_packaging_top10_article import FAQ as TOY_CAR_PACKAGING_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -734,6 +735,19 @@ ARTICLES = [
         "custom_builder": "cosmetic_gift_box_top10",
         "date_published": "2026-12-17",
         "date_modified": "2026-12-17",
+        "itemlist": True
+    },
+    {
+        "slug": "top-toy-car-packaging-manufacturers",
+        "title": "Top 10 Toy Car Packaging Manufacturers: A Verified B2B Buyer's Guide",
+        "meta": "Ten toy car packaging manufacturers with verifiable websites, window box and blister card ranges, MOQs and official images. Compare diecast car packaging suppliers before you request a quote.",
+        "image": "factory-floor.png",
+        "intro": "Toy car packaging makers range from US structural carton engineers to UK short-run printers and China factory-direct window box exporters. This guide compares ten with publicly checkable information and explains what to verify before an RFQ.",
+        "sections": [],
+        "faq": TOY_CAR_PACKAGING_TOP10_FAQ,
+        "custom_builder": "toy_car_packaging_top10",
+        "date_published": "2026-12-18",
+        "date_modified": "2026-12-18",
         "itemlist": True
     }
 ]
