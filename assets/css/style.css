@@ -241,7 +241,7 @@ img.hero-img{width:100%;border-radius:10px;box-shadow:var(--shadow)}
 .article .supplier h3{margin:0 0 6px;font-size:22px;scroll-margin-top:90px}
 .supplier-meta{font-size:14px;color:var(--muted);margin:0 0 12px}
 .article .supplier figure{margin:14px 0 18px}
-.article .supplier figure img{width:100%;max-height:330px;object-fit:cover;border-radius:8px;background:var(--paper)}
+.article .supplier figure img{width:100%;height:auto;object-fit:contain;border-radius:8px;background:var(--paper)}
 .article .supplier figcaption{font-size:12px;color:var(--muted);margin-top:7px}
 .article .supplier ul{margin-bottom:12px}
 .supplier-cta{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--kraft);border-radius:8px;padding:16px 18px;margin:18px 0 2px}
