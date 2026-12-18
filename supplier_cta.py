@@ -91,6 +91,14 @@ PITCHES = {
     "Custom Boxes Lab": "Running a hot-wheel style program? Corruline can quote the outer cartons that protect each retail box.",
     "Packaging Hype": "Packing multi-car sets or collector editions? Corruline builds protective outer cartons to your brief.",
     "Qingdao Vista": "Sourcing a clear-window toy car carton? Corruline quotes comparable boxes to your size and flute.",
+
+    # --- Blind box packaging manufacturers ---
+    "The Box Zilla": "Launching a sealed blind series? Corruline quotes the outer shipper and display cartons to your spec.",
+    "Oakstone Packaging": "Packing blind boxes in 12 or 24 box trays? Corruline builds the display carton to your set size.",
+    "Ecofold Packaging": "Trialling a low-minimum blind box series? Corruline quotes the export shipper to your board and print.",
+    "Silver Edge Packaging": "Running a collectible or Japanese-style series? Corruline quotes the cartons that carry each display box.",
+    "Vital Custom Boxes": "Packing premium blind gift boxes? Corruline can quote the outer cartons that protect each one.",
+    "Hanyang Toy": "Planning a multi-design blind series with chase variants? Corruline quotes the master carton to your pack-out.",
 }
 
 _FALLBACK = "Need a comparable box? Send Corruline your size, board and print for a fast quote."
