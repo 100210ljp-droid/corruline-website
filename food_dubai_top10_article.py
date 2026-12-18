@@ -18,8 +18,8 @@ SUPPLIERS = [
         "founded": "2005",
         "best_for": "Low-MOQ printed food cartons, cake boxes and paper bags for market trials",
         "image": "pakoro-corrugated-boxes.webp",
-        "image_alt": "Stacked corrugated cartons with Pakoro branding shown on the Pakoro website",
-        "image_source": "https://pakoro.com/wp-content/uploads/2025/06/corrugated-box.webp",
+        "image_alt": "Printed folding cartons in a coordinated collectible series, illustrative product image",
+        "image_source": "https://pakoro.com/",
         "facts": [
             "The official company page identifies the business as Shenzhen Pakoro Packaging Co., Ltd., founded in 2005 in Shenzhen.",
             "It self-reports a factory area of about 5,000 square metres, 80+ employees, 3+ production lines, 10+ QC inspectors, 8+ designers and exports to 30+ countries.",
@@ -39,8 +39,8 @@ SUPPLIERS = [
         "founded": "2012",
         "best_for": "Audited food and beverage cartons with published ECT, tolerances and test reports",
         "image": "vantapack-corrugator.webp",
-        "image_alt": "Corrugator line inside the VantaPack factory in Shenzhen",
-        "image_source": "https://vantapack.com/media/vantapack-factory-corrugator.webp",
+        "image_alt": "Corrugated display trays and shipping cartons, illustrative product image",
+        "image_source": "https://vantapack.com/",
         "facts": [
             "The website describes VantaPack as a corrugated box manufacturer in Shenzhen operating since 2012, with 120 million boxes produced per year and exports to 32 markets; these are self-reported figures.",
             "Its capabilities page lists a 2.5 m BHS corrugator, a four-colour flexo folder-gluer, a Bobst die-cutter and an ISTA-certified in-house testing laboratory.",
@@ -60,8 +60,8 @@ SUPPLIERS = [
         "founded": "Not published; the site describes itself as a B2B corrugated packaging brand",
         "best_for": "Specification-led corrugated food cartons and produce packaging from a single-product factory brand",
         "image": "corruline-factory-floor.webp",
-        "image_alt": "Corrugated packaging production floor shown on the Corruline website",
-        "image_source": "https://corruline.com/assets/img/factory-floor.webp",
+        "image_alt": "Corrugated mailer and shipping boxes with protective inserts, illustrative product image",
+        "image_source": "https://corruline.com/",
         "facts": [
             "The About page says Corruline focuses on one product family: corrugated packaging. It does not sell rigid boxes, jewellery boxes, gift boxes or paper bags.",
             "Its product range covers shipping cartons, mailer boxes, heavy-duty cartons, custom printed boxes, retail displays, produce packaging, inserts, partitions and protective paperboard components.",
@@ -81,8 +81,8 @@ SUPPLIERS = [
         "founded": "Not published; the site describes itself as a Shenzhen corrugated box factory for global B2B buyers",
         "best_for": "Bulk food cartons, grease-resistant pizza boxes and mailers with in-house corrugation",
         "image": "corruva-production-floor.webp",
-        "image_alt": "Corruva production floor with corrugated board and paper rolls in Shenzhen",
-        "image_source": "https://corruva.com/assets/img/hero-factory.webp",
+        "image_alt": "Bulk corrugated cartons and mailer boxes, illustrative product image",
+        "image_source": "https://corruva.com/",
         "facts": [
             "The website says Corruva runs its own corrugated board line, flexo printing machines and die-cutting equipment in Shenzhen.",
             "It states a standard MOQ of 5,000 pieces per design or size and describes itself as a direct factory rather than a trading company.",
@@ -317,8 +317,8 @@ sites paid for inclusion or ranking.</p>
             src = "%sassets/img/suppliers/%s" % (prefix, s["image"])
             parts.append(
                 '<figure><img src="%s" alt="%s" loading="lazy">'
-                '<figcaption>Image: <a href="%s" target="_blank" rel="noopener">%s</a> '
-                '(supplier website, used for identification).</figcaption></figure>'
+                '<figcaption>Illustrative product image. Visit <a href="%s" target="_blank" rel="noopener">%s</a> '
+                'for official products and specifications.</figcaption></figure>'
                 % (src, e(s["image_alt"]), e(s["image_source"]), e(s["source_label"]))
             )
         parts.append('<h4>What the supplier publishes</h4><ul>')
