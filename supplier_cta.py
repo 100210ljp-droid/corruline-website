@@ -105,6 +105,14 @@ PITCHES = {
     "WOW Display": "Need FSDUs, PDQs or pallet displays made? Corruline quotes the outer cartons for your rollout.",
     "Kunshan Deco POP Display": "Developing a load-tested retail display? Corruline can quote the protective shipping cartons.",
     "PopDisplay.me": "Specifying eco display stands by shelf load? Corruline quotes the matching export cartons.",
+
+    # --- Tea set packaging manufacturers (China) ---
+    "Tianhui Packaging": "Building a full tea programme? Corruline quotes the cartons and mailers that ship your caddies.",
+    "Beilin Packaging": "Launching a premium tea gift box? Corruline quotes the outer cartons and protective inserts.",
+    "Bestys Packaging": "Running a high-volume tea box program? Corruline prices export cartons to your size and print.",
+    "Meijian Tin Box": "Filling a custom tea caddy order? Corruline quotes the shipper cartons that protect each tin.",
+    "GHL Can": "Packing tea tins by the million? Corruline quotes bulk cartons and dividers to your pack-out.",
+    "Yongshengtong": "Sending tea ware in a rigid gift set? Corruline builds the export carton and inserts to your spec.",
 }
 
 _FALLBACK = "Need a comparable box? Send Corruline your size, board and print for a fast quote."

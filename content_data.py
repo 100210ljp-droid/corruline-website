@@ -13,6 +13,7 @@ from cosmetic_gift_box_top10_article import FAQ as COSMETIC_GIFT_BOX_TOP10_FAQ
 from toy_car_packaging_top10_article import FAQ as TOY_CAR_PACKAGING_TOP10_FAQ
 from blind_box_packaging_top10_article import FAQ as BLIND_BOX_PACKAGING_TOP10_FAQ
 from corrugated_display_top10_article import FAQ as CORRUGATED_DISPLAY_TOP10_FAQ
+from tea_set_packaging_top10_article import FAQ as TEA_SET_PACKAGING_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -776,6 +777,19 @@ ARTICLES = [
         "custom_builder": "corrugated_display_top10",
         "date_published": "2026-12-18",
         "date_modified": "2026-12-18",
+        "itemlist": True
+    },
+    {
+        "slug": "top-tea-set-packaging-manufacturers",
+        "title": "Top 10 Tea Set Packaging Manufacturers in China: A Verified B2B Buyer's Guide",
+        "meta": "Ten tea set packaging manufacturers with verifiable websites, tea caddy, gift box and carton ranges, certifications and official images. Compare tea packaging suppliers before you request a quote.",
+        "image": "factory-floor.png",
+        "intro": "Tea set packaging makers range from Fujian sealed-caddie factories to Dongguan and Guangzhou gift box plants and Shenzhen tin and carton suppliers. This guide compares ten with publicly checkable information and explains what to verify before an RFQ.",
+        "sections": [],
+        "faq": TEA_SET_PACKAGING_TOP10_FAQ,
+        "custom_builder": "tea_set_packaging_top10",
+        "date_published": "2026-12-19",
+        "date_modified": "2026-12-19",
         "itemlist": True
     }
 ]
