@@ -15,6 +15,12 @@ tea packaging. The four standing brands publish corrugated cartons, mailers
 and protective inserts — the outer packaging that ships a tea gift set or
 fragile tea ware — and their profiles say so plainly. No supplier is described
 as making a product family it does not publish.
+
+Image note: every image in this article is an illustrative corrugated-box
+photograph, used to show the packaging category rather than a product made by
+the named supplier. The four standing brands use article-only image files
+(tsp-*.webp) so that this guide's imagery can change without affecting other
+Top 10 articles.
 """
 
 from supplier_cta import build_supplier_cta
@@ -27,7 +33,7 @@ SUPPLIERS = [
         "founded": "Business traced to 2005 in Anxi; Fujian Tianhui Industrial registered 2016-05-10; production entity Quanzhou Tianhui Packaging registered 2011-09-15",
         "best_for": "Food-grade tea packaging across five factory systems — sealed tins, rigid gift boxes, paper cans and paper bags",
         "image": "ts-tianhui.webp",
-        "image_alt": "Assorted red, white and silver tea tins shown in a coordinated tea packaging range",
+        "image_alt": "Colour-printed corrugated gift cartons in a coordinated tea packaging series",
         "image_source": "https://www.tianhui.com/tea",
         "facts": [
             "The English site describes Tianhui as a food-grade, gift and tea packaging supplier and lists tea, coffee and matcha among its solution categories.",
@@ -49,7 +55,7 @@ SUPPLIERS = [
         "founded": "2001",
         "best_for": "Premium tea gift boxes and wooden-style tea packaging with in-house design and 13 production lines",
         "image": "ts-beilin.webp",
-        "image_alt": "Wood-grain tea gift boxes with carved floral panels shown on the Beilin Packaging site",
+        "image_alt": "Dark corrugated mailer box with an open lid, illustrative packaging image",
         "image_source": "http://m.beilinbox.com/productInfo1/106.html",
         "facts": [
             "The company page states Beilin was founded in 2001 and designs and manufactures gift boxes including tea boxes, tea gift boxes, jewellery, watch, cosmetic, food and wine boxes.",
@@ -71,7 +77,7 @@ SUPPLIERS = [
         "founded": "2008-08-25",
         "best_for": "Tea gift boxes and folding cartons at high daily volume with FSC and ISO 9001 systems",
         "image": "ts-bestys.webp",
-        "image_alt": "Orange sliding-drawer tea gift box with fitted internal tray shown on the Bestys Packaging site",
+        "image_alt": "Kraft corrugated mailer boxes in stacked sizes, illustrative packaging image",
         "image_source": "http://www.bestys.cn/",
         "facts": [
             "The official site lists tea packaging gift boxes, tea gift hand boxes and tea packaging box manufacturing among its product categories.",
@@ -93,7 +99,7 @@ SUPPLIERS = [
         "founded": "2011-08-10; predecessor Shenzhen Bao'an Guanlan Meijian Tin Box Factory founded 2002-01-08",
         "best_for": "Round, square and shaped tinplate tea caddies with BRC food-hygiene certification",
         "image": "ts-meijian.webp",
-        "image_alt": "Black and gold tinplate tea caddies with a fitted lid shown on the Meijian Tin Box site",
+        "image_alt": "Kraft corrugated shipping cartons with hand holes, illustrative packaging image",
         "image_source": "http://www.mjtinbox.com/",
         "facts": [
             "The company profile states Meijian was established on 10 August 2011 from a tin box factory founded in 2002 and is a sino-foreign metal packaging manufacturer in Guanlan, Shenzhen.",
@@ -115,7 +121,7 @@ SUPPLIERS = [
         "founded": "1994-08",
         "best_for": "High-volume tinplate tea caddies in round, square and shaped formats from an ISO 9001 plant",
         "image": "ts-ghl.webp",
-        "image_alt": "Green and gold tinplate tea caddies with matching lids listed by GHL Can",
+        "image_alt": "Stacked kraft corrugated cartons on pallets, illustrative packaging image",
         "image_source": "http://ghl-tinbox.com/about.html",
         "facts": [
             "The company profile states GHL Can was founded in August 1994 as a Hong Kong-invested tinplate packaging manufacturer and has a plant of nearly 60,000 square metres.",
@@ -137,7 +143,7 @@ SUPPLIERS = [
         "founded": "Not published; the site states 10+ years of packaging experience",
         "best_for": "Lid-and-base, drawer and book-style tea gift boxes with 18 stated QC steps",
         "image": "ts-yongshengtong.webp",
-        "image_alt": "Brown rigid gift box with a fitted tray holding six round tea or pastry items",
+        "image_alt": "Colour-printed corrugated mailer box with an open lid, illustrative packaging image",
         "image_source": "https://ystbox.com/",
         "facts": [
             "The About page states Yongshengtong serves 3C digital, gift, wine, tea, food, toy, apparel and foreign-trade OEM customers.",
@@ -158,8 +164,8 @@ SUPPLIERS = [
         "location": "Shenzhen, China - China-based packaging supplier",
         "founded": "2005",
         "best_for": "Printed tea gift cartons and folding boxes at a 500-piece minimum",
-        "image": "pakoro-corrugated-boxes.webp",
-        "image_alt": "Printed folding cartons in a coordinated series, illustrative product image",
+        "image": "tsp-pakoro.webp",
+        "image_alt": "Orange and green printed corrugated cartons, illustrative packaging image",
         "image_source": "https://pakoro.com/",
         "facts": [
             "The official company page identifies the business as Shenzhen Pakoro Packaging Co., Ltd., founded in 2005 in Shenzhen.",
@@ -179,8 +185,8 @@ SUPPLIERS = [
         "location": "Shenzhen, China - China-based packaging supplier",
         "founded": "2012",
         "best_for": "Audited shipping cartons and mailers for tea sets with published tolerances",
-        "image": "vantapack-corrugator.webp",
-        "image_alt": "Corrugated shipping cartons and mailers, illustrative product image",
+        "image": "tsp-vantapack.webp",
+        "image_alt": "Kraft corrugated boxes and mailers with protective inserts, illustrative packaging image",
         "image_source": "https://vantapack.com/",
         "facts": [
             "The website describes VantaPack as a corrugated box manufacturer in Shenzhen operating since 2012, with 120 million boxes produced per year and exports to 32 markets; these are self-reported figures.",
@@ -200,8 +206,8 @@ SUPPLIERS = [
         "location": "Shenzhen, China - China-based packaging supplier",
         "founded": "Not published; the site describes itself as a B2B corrugated packaging brand",
         "best_for": "Specification-led outer cartons, mailers and protective inserts for tea gift sets",
-        "image": "corruline-factory-floor.webp",
-        "image_alt": "Corrugated mailer and shipping boxes with protective inserts, illustrative product image",
+        "image": "tsp-corruline.webp",
+        "image_alt": "Assorted small kraft corrugated boxes, illustrative packaging image",
         "image_source": "https://corruline.com/",
         "facts": [
             "The About page says Corruline focuses on one product family: corrugated packaging.",
@@ -221,8 +227,8 @@ SUPPLIERS = [
         "location": "Shenzhen, China - China-based packaging supplier",
         "founded": "Not published; the site describes itself as a Shenzhen corrugated box factory for global B2B buyers",
         "best_for": "Bulk export cartons and mailers for high-volume tea packaging programmes",
-        "image": "corruva-production-floor.webp",
-        "image_alt": "Bulk corrugated cartons and mailer boxes, illustrative product image",
+        "image": "tsp-corruva.webp",
+        "image_alt": "Bulk kraft corrugated cartons and boxes, illustrative packaging image",
         "image_source": "https://corruva.com/",
         "facts": [
             "The website says Corruva runs its own corrugated board line, flexo printing machines and die-cutting equipment in Shenzhen.",
