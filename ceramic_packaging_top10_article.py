@@ -36,7 +36,7 @@ SUPPLIERS = [
         "founded": "1984",
         "best_for": "Bespoke presentation and display boxes for ceramics, glassware and giftware",
         "image": "cp-pelican.webp",
-        "image_alt": "Dark blue corrugated mailer box with an open lid, illustrative packaging image",
+        "image_alt": "Colour-printed lidded corrugated presentation box, illustrative packaging image",
         "image_source": "https://pelican.eu.com/83-2/",
         "facts": [
             "The About page states Pelican Packaging was formed in 1984 by Jon Harris and Paul Tunstill and is based in Longton, Stoke-on-Trent, the UK ceramics district.",
@@ -78,7 +78,7 @@ SUPPLIERS = [
         "founded": "1999",
         "best_for": "Custom printed corrugated boxes for ceramics with offset and flexo production in one plant",
         "image": "cp-vista.webp",
-        "image_alt": "White corrugated cartons stacked in graduated sizes, illustrative packaging image",
+        "image_alt": "Colour-printed corrugated drawer box with a fitted lid, illustrative packaging image",
         "image_source": "https://www.cnvistapak.com/about.html",
         "facts": [
             "The About page states Qingdao Vista Packaging was established in 1999 and is a manufacturer of corrugated boxes, paper boxes, gift boxes and paper bags.",
@@ -141,7 +141,7 @@ SUPPLIERS = [
         "founded": "2009-09-02",
         "best_for": "High-volume corrugated board and cartons for ceramic packaging with published daily output",
         "image": "cp-xinhong.webp",
-        "image_alt": "Kraft corrugated mailer box with an open lid, illustrative packaging image",
+        "image_alt": "Heavy-duty kraft corrugated shipping carton with fitted inserts, illustrative packaging image",
         "image_source": "http://www.gdxinhong.com.cn/",
         "facts": [
             "The company profile states Guangdong Xinhong Packaging was founded in 2009 and produces corrugated board and corrugated packaging, describing itself as a leading ceramic packaging supplier in the Foshan area.",
