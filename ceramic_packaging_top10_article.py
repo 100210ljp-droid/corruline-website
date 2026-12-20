@@ -19,10 +19,11 @@ the four standing brands publish corrugated cartons, mailers and protective
 inserts — the outer packaging that ships ceramic goods — and say so plainly.
 No supplier is described as making a product family it does not publish.
 
-Image note: every image in this article is an illustrative ceramic-packaging
-scene photograph — ceramic ware packed in gift boxes, mailers and moulded-pulp
-trays — used to show the packaging category rather than a product made by the
-named supplier. The four standing brands use article-only image files
+Image note: every image in this article is an original illustrative rendering
+of a ceramic-packaging scene — ceramic ware packed in gift boxes, mailers and
+moulded-pulp trays — created for this guide to show the packaging category
+rather than a real product made by the named supplier. The four standing brands
+use article-only image files
 (csp-*.webp) so that this guide's imagery can change without affecting other
 Top 10 articles.
 """
@@ -37,7 +38,7 @@ SUPPLIERS = [
         "founded": "1984",
         "best_for": "Bespoke presentation and display boxes for ceramics, glassware and giftware",
         "image": "cp-pelican.webp",
-        "image_alt": "Set of blue-and-white ceramic dinner plates nested in a fitted kraft gift box, illustrative packaging image",
+        "image_alt": "Fine bone china dinner plates with gold rims in a cream rigid gift box, illustrative packaging image",
         "image_source": "https://pelican.eu.com/83-2/",
         "facts": [
             "The About page states Pelican Packaging was formed in 1984 by Jon Harris and Paul Tunstill and is based in Longton, Stoke-on-Trent, the UK ceramics district.",
@@ -58,7 +59,7 @@ SUPPLIERS = [
         "founded": "1990",
         "best_for": "Corrugated cartons and ceramic-tile packing with separators, built next to the tile mills",
         "image": "cp-cartonajes-europa.webp",
-        "image_alt": "Workers packing ceramic ware into cartons on a packaging production line, illustrative packaging image",
+        "image_alt": "Glazed ceramic wall tiles separated by cardboard dividers in a kraft shipping carton, illustrative packaging image",
         "image_source": "https://www.cartonajeseuropa.es/en/about-us/",
         "facts": [
             "The official About page states Cartonajes Europa was founded in 1990 and manufactures corrugated cardboard boxes in central Castellon province, described as being among orange trees and ceramic tile factories.",
@@ -79,7 +80,7 @@ SUPPLIERS = [
         "founded": "1999",
         "best_for": "Custom printed corrugated boxes for ceramics with offset and flexo production in one plant",
         "image": "cp-vista.webp",
-        "image_alt": "Ceramic cups in individual colour-printed gift boxes arranged on a retail shelf, illustrative packaging image",
+        "image_alt": "Terracotta ceramic mug in a colour-printed window gift box on a shelf, illustrative packaging image",
         "image_source": "https://www.cnvistapak.com/about.html",
         "facts": [
             "The About page states Qingdao Vista Packaging was established in 1999 and is a manufacturer of corrugated boxes, paper boxes, gift boxes and paper bags.",
@@ -100,7 +101,7 @@ SUPPLIERS = [
         "founded": "Registered 2008-10-13; colour-printing business from 2006",
         "best_for": "Colour boxes and gift boxes for daily-use ceramics, with ISO 9001 and BSCI systems",
         "image": "cp-huacai.webp",
-        "image_alt": "Green tea set gift box with a ceramic teapot and cups in a fitted insert, illustrative packaging image",
+        "image_alt": "Porcelain tea set in a navy-blue rigid gift box with satin-lined insert, illustrative packaging image",
         "image_source": "http://www.hnhcbz.cn/about",
         "facts": [
             "The About page states Huacai Packaging mainly produces colour boxes and gift boxes for daily-use ceramics, electronic ceramics, fireworks and food, and states a colour-printing business from 2006 with registration in 2008.",
@@ -121,7 +122,7 @@ SUPPLIERS = [
         "founded": "1996-09-23",
         "best_for": "Corrugated cartons for ceramic and sanitary ware, with a published tile-packing patent",
         "image": "cp-dongda.webp",
-        "image_alt": "Ceramic plates and bowls held in moulded pulp trays inside an open kraft carton, illustrative packaging image",
+        "image_alt": "Ceramic washbasin and tiles with cardboard inserts in a heavy double-wall carton, illustrative packaging image",
         "image_source": "http://www.tonetouchpaper.com.cn/",
         "facts": [
             "Company records state Dongda Packaging was founded on 23 September 1996, originally as a Nanhai Nanzhuang carton factory, and moved to Gaoming District, Foshan.",
@@ -142,7 +143,7 @@ SUPPLIERS = [
         "founded": "2009-09-02",
         "best_for": "High-volume corrugated board and cartons for ceramic packaging with published daily output",
         "image": "cp-xinhong.webp",
-        "image_alt": "Ceramic bowls and plates secured in a kraft corrugated mailer box, illustrative packaging image",
+        "image_alt": "Bulk stack of cream ceramic bowls wrapped in kraft paper in a large shipping carton, illustrative packaging image",
         "image_source": "http://www.gdxinhong.com.cn/",
         "facts": [
             "The company profile states Guangdong Xinhong Packaging was founded in 2009 and produces corrugated board and corrugated packaging, describing itself as a leading ceramic packaging supplier in the Foshan area.",
@@ -163,7 +164,7 @@ SUPPLIERS = [
         "founded": "2005",
         "best_for": "Printed ceramic gift cartons and folding boxes at a 500-piece minimum",
         "image": "csp-pakoro.webp",
-        "image_alt": "Ceramic packaging boxes running through a printing press, illustrative packaging image",
+        "image_alt": "Offset printing press running colourful printed ceramic packaging boxes, illustrative packaging image",
         "image_source": "https://pakoro.com/",
         "facts": [
             "The official company page identifies the business as Shenzhen Pakoro Packaging Co., Ltd., founded in 2005 in Shenzhen.",
@@ -184,7 +185,7 @@ SUPPLIERS = [
         "founded": "2012",
         "best_for": "Audited export cartons and mailers for ceramics with published tolerances",
         "image": "csp-vantapack.webp",
-        "image_alt": "A ceramic bowl being placed into a fitted protective insert in a gift box, illustrative packaging image",
+        "image_alt": "A ceramic bowl being placed into a die-cut protective insert in a gift box, illustrative packaging image",
         "image_source": "https://vantapack.com/",
         "facts": [
             "The website describes VantaPack as a corrugated box manufacturer in Shenzhen operating since 2012, with 120 million boxes produced per year and exports to 32 markets; these are self-reported figures.",
@@ -205,7 +206,7 @@ SUPPLIERS = [
         "founded": "Not published; the site describes itself as a B2B corrugated packaging brand",
         "best_for": "Specification-led outer cartons, mailers and protective inserts for ceramic goods",
         "image": "csp-corruline.webp",
-        "image_alt": "Green luxury ceramic tea set gift box with teapot and cups in fitted tray, illustrative packaging image",
+        "image_alt": "Speckled ceramic plates in a kraft mailer box beside a printed shipping carton, illustrative packaging image",
         "image_source": "https://corruline.com/",
         "facts": [
             "The About page says Corruline focuses on one product family: corrugated packaging.",
@@ -226,7 +227,7 @@ SUPPLIERS = [
         "founded": "Not published; the site describes itself as a Shenzhen corrugated box factory for global B2B buyers",
         "best_for": "Bulk export cartons and mailers for high-volume ceramic packaging programmes",
         "image": "csp-corruva.webp",
-        "image_alt": "Clay ceramic teapot and cups packed in a kraft corrugated gift box, illustrative packaging image",
+        "image_alt": "Rustic stoneware coffee set in a kraft rigid gift box tied with ribbon, illustrative packaging image",
         "image_source": "https://corruva.com/",
         "facts": [
             "The website says Corruva runs its own corrugated board line, flexo printing machines and die-cutting equipment in Shenzhen.",
