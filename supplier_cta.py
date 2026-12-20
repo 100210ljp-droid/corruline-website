@@ -113,6 +113,14 @@ PITCHES = {
     "Meijian Tin Box": "Filling a custom tea caddy order? Corruline quotes the shipper cartons that protect each tin.",
     "GHL Can": "Packing tea tins by the million? Corruline quotes bulk cartons and dividers to your pack-out.",
     "Yongshengtong": "Sending tea ware in a rigid gift set? Corruline builds the export carton and inserts to your spec.",
+
+    # --- Ceramic packaging manufacturers ---
+    "Pelican Packaging": "Presenting fine ceramics or glassware? Corruline quotes the corrugated shipper that protects each box.",
+    "Cartonajes Europa": "Shipping tile or sanitary ware by the pallet? Corruline builds high-compression cartons to your pack.",
+    "Qingdao Vista": "Printing a box for a ceramic range? Corruline quotes the export shipper to your size and flute.",
+    "Liling Huacai": "Launching a daily-use ceramic gift box? Corruline quotes the outer cartons and inserts to your spec.",
+    "Foshan Dongda": "Packing heavy ceramic or tile orders? Corruline builds corrugated shippers to your load and stack height.",
+    "Guangdong Xinhong": "Running a large ceramic carton program? Corruline prices export cartons to your board and volume.",
 }
 
 _FALLBACK = "Need a comparable box? Send Corruline your size, board and print for a fast quote."

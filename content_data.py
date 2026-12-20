@@ -14,6 +14,7 @@ from toy_car_packaging_top10_article import FAQ as TOY_CAR_PACKAGING_TOP10_FAQ
 from blind_box_packaging_top10_article import FAQ as BLIND_BOX_PACKAGING_TOP10_FAQ
 from corrugated_display_top10_article import FAQ as CORRUGATED_DISPLAY_TOP10_FAQ
 from tea_set_packaging_top10_article import FAQ as TEA_SET_PACKAGING_TOP10_FAQ
+from ceramic_packaging_top10_article import FAQ as CERAMIC_PACKAGING_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -790,6 +791,19 @@ ARTICLES = [
         "custom_builder": "tea_set_packaging_top10",
         "date_published": "2026-12-19",
         "date_modified": "2026-12-19",
+        "itemlist": True
+    },
+    {
+        "slug": "top-ceramic-packaging-manufacturers",
+        "title": "Top 10 Ceramic Packaging Manufacturers: A Verified B2B Buyer's Guide",
+        "meta": "Ten ceramic packaging manufacturers with verifiable websites, tableware, tile and gift box ranges, certifications and official images. Compare ceramic packaging suppliers before you request a quote.",
+        "image": "factory-floor.png",
+        "intro": "Ceramic packaging makers range from Stoke-on-Trent and Castellon presentation-box specialists to Chinese daily-use ceramic and tile carton factories. This guide compares ten with publicly checkable information and explains what to verify before an RFQ.",
+        "sections": [],
+        "faq": CERAMIC_PACKAGING_TOP10_FAQ,
+        "custom_builder": "ceramic_packaging_top10",
+        "date_published": "2026-12-20",
+        "date_modified": "2026-12-20",
         "itemlist": True
     }
 ]

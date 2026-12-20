@@ -17,6 +17,8 @@ from corrugated_display_top10_article import build_body as build_corrugated_disp
 from corrugated_display_top10_article import itemlist_schema as corrugated_display_top10_itemlist_schema
 from tea_set_packaging_top10_article import build_body as build_tea_set_packaging_top10_body
 from tea_set_packaging_top10_article import itemlist_schema as tea_set_packaging_top10_itemlist_schema
+from ceramic_packaging_top10_article import build_body as build_ceramic_packaging_top10_body
+from ceramic_packaging_top10_article import itemlist_schema as ceramic_packaging_top10_itemlist_schema
 from top10_article import build_body as build_top10_body, itemlist_schema as top10_itemlist_schema
 from singapore_top10_article import build_body as build_sg_top10_body, itemlist_schema as sg_top10_itemlist_schema
 from dubai_top10_article import build_body as build_dubai_top10_body, itemlist_schema as dubai_top10_itemlist_schema
@@ -38,7 +40,8 @@ ARTICLES = [a for a in _ALL_ARTICLES if a['slug'] in
              'top-toy-car-packaging-manufacturers',
              'top-blind-box-packaging-manufacturers',
              'top-corrugated-display-manufacturers',
-             'top-tea-set-packaging-manufacturers')]
+             'top-tea-set-packaging-manufacturers',
+             'top-ceramic-packaging-manufacturers')]
 
 # Publish all 20 country market pages.
 MARKETS = _ALL_MARKETS
@@ -514,7 +517,7 @@ def article_page(a):
     secs = ''.join('<h2>%s</h2><p>%s</p>' % (esc(h), esc(t)) for h, t in a['sections'])
     related = [(p['slug'], p['title']) for p in PRODUCTS[:5]]
     crumbs = [('Resources', 'resources.html'), (a['title'], '')]
-    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types', 'food_dubai_top10', 'cardboard_china_top10', 'cosmetic_gift_box_top10', 'toy_car_packaging_top10', 'blind_box_packaging_top10', 'corrugated_display_top10', 'tea_set_packaging_top10'):
+    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types', 'food_dubai_top10', 'cardboard_china_top10', 'cosmetic_gift_box_top10', 'toy_car_packaging_top10', 'blind_box_packaging_top10', 'corrugated_display_top10', 'tea_set_packaging_top10', 'ceramic_packaging_top10'):
         custom_body = (build_sg_top10_body if a.get('custom_builder') == 'singapore_top10'
                        else build_dubai_top10_body if a.get('custom_builder') == 'dubai_top10'
                        else build_heavy_duty_top10_body if a.get('custom_builder') == 'heavy_duty_top10'
@@ -527,6 +530,7 @@ def article_page(a):
                        else build_blind_box_packaging_top10_body if a.get('custom_builder') == 'blind_box_packaging_top10'
                        else build_corrugated_display_top10_body if a.get('custom_builder') == 'corrugated_display_top10'
                        else build_tea_set_packaging_top10_body if a.get('custom_builder') == 'tea_set_packaging_top10'
+                       else build_ceramic_packaging_top10_body if a.get('custom_builder') == 'ceramic_packaging_top10'
                        else build_top10_body)(PREFIX, esc)
         body = '''%s
 <section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Article</div>
@@ -579,7 +583,8 @@ def article_page(a):
             'toy_car_packaging_top10': toy_car_packaging_top10_itemlist_schema,
             'blind_box_packaging_top10': blind_box_packaging_top10_itemlist_schema,
             'corrugated_display_top10': corrugated_display_top10_itemlist_schema,
-            'tea_set_packaging_top10': tea_set_packaging_top10_itemlist_schema
+            'tea_set_packaging_top10': tea_set_packaging_top10_itemlist_schema,
+            'ceramic_packaging_top10': ceramic_packaging_top10_itemlist_schema
         }.get(a.get('custom_builder'), top10_itemlist_schema)
         schemas.append(itemlist_fn(SITE['url']))
     path = 'resources/%s.html' % a['slug']
@@ -849,6 +854,7 @@ def write_llms():
         ('Top 10 Blind Box Packaging Manufacturers', 'resources/top-blind-box-packaging-manufacturers.html', 'Six blind box and collectible packaging suppliers in the US and China and four standing China-based brands, with sealed-box structures, MOQs and official images'),
         ('Top 10 Corrugated Display Manufacturers', 'resources/top-corrugated-display-manufacturers.html', 'Six retail display manufacturers in the US and China and four standing China-based brands, with FSDU, PDQ, pallet formats, load data and official images'),
         ('Top 10 Tea Set Packaging Manufacturers in China', 'resources/top-tea-set-packaging-manufacturers.html', 'Six tea caddy, gift box and rigid box manufacturers in Fujian and Guangdong and four standing China-based brands, with materials, certifications, MOQs and official images'),
+        ('Top 10 Ceramic Packaging Manufacturers', 'resources/top-ceramic-packaging-manufacturers.html', 'Six ceramic, tableware and tile packaging manufacturers in Spain, the UK and China and four standing China-based brands, with presentation boxes, tile shippers, MOQs and official images'),
         ('Global Markets', 'markets.html', '20 country market pages'),
         ('About', 'about.html', 'Company and manufacturing overview'),
         ('Contact', 'contact.html', 'Email, WhatsApp and address'),
