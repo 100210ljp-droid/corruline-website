@@ -15,6 +15,7 @@ from blind_box_packaging_top10_article import FAQ as BLIND_BOX_PACKAGING_TOP10_F
 from corrugated_display_top10_article import FAQ as CORRUGATED_DISPLAY_TOP10_FAQ
 from tea_set_packaging_top10_article import FAQ as TEA_SET_PACKAGING_TOP10_FAQ
 from ceramic_packaging_top10_article import FAQ as CERAMIC_PACKAGING_TOP10_FAQ
+from moving_boxes_top10_article import FAQ as MOVING_BOXES_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -804,6 +805,19 @@ ARTICLES = [
         "custom_builder": "ceramic_packaging_top10",
         "date_published": "2026-12-20",
         "date_modified": "2026-12-20",
+        "itemlist": True
+    },
+    {
+        "slug": "top-moving-box-companies",
+        "title": "Top 10 Moving Box Companies: A Verified B2B Buyer's Guide",
+        "meta": "Ten moving box companies compared — self-move networks, box distributors, reuse specialists and corrugated factories. Sizes, grades, kits and what to verify before you buy.",
+        "image": "factory-floor.png",
+        "intro": "Moving box companies range from self-move rental networks and catalogue distributors to reuse specialists and corrugated factories. This guide compares ten with publicly checkable information and explains what to verify before you buy.",
+        "sections": [],
+        "faq": MOVING_BOXES_TOP10_FAQ,
+        "custom_builder": "moving_boxes_top10",
+        "date_published": "2026-12-21",
+        "date_modified": "2026-12-21",
         "itemlist": True
     }
 ]

@@ -121,6 +121,14 @@ PITCHES = {
     "Liling Huacai": "Launching a daily-use ceramic gift box? Corruline quotes the outer cartons and inserts to your spec.",
     "Foshan Dongda": "Packing heavy ceramic or tile orders? Corruline builds corrugated shippers to your load and stack height.",
     "Guangdong Xinhong": "Running a large ceramic carton program? Corruline prices export cartons to your board and volume.",
+
+    # --- Moving box companies ---
+    "U-Haul": "Packing up a move? Corruline quotes corrugated moving cartons and kits to your sizes and volume.",
+    "Uline": "Buying moving boxes by the bundle? Corruline prices stock and custom cartons to your size and grade.",
+    "The Boxery": "Stocking a moving-supply range? Corruline quotes cartons and mailers to your size mix.",
+    "UsedCardboardBoxes": "Running a reuse or refill program? Corruline quotes new cartons to match your recovered sizes.",
+    "New Haven": "Sourcing moving cartons and specialty boxes? Corruline builds to your dimensions and load.",
+    "Half Price Boxes": "Need moving kits or TV and wardrobe cartons? Corruline quotes the set to your pack list.",
 }
 
 _FALLBACK = "Need a comparable box? Send Corruline your size, board and print for a fast quote."
