@@ -137,6 +137,14 @@ PITCHES = {
     "Office Depot": "Need lift-lid storage boxes in bulk? Corruline quotes file cartons to your dimensions and volume.",
     "Grainger": "Standardising a file box across sites? Corruline builds to your spec with a grade named in writing.",
     "Menasha": "Running a custom file-box program? Corruline quotes corrugated cartons and displays to your brief.",
+
+    # --- Surprise box manufacturers ---
+    "Huaisheng Packaging": "Need advent or blind boxes at 500 pcs? Corruline quotes surprise cartons to your size and print.",
+    "Hannpack": "Testing a mystery box from 100 pcs? Corruline builds reveal boxes and mailers to your brief.",
+    "ARK Packaging": "Planning a 25-door countdown box? Corruline quotes corrugated surprise boxes to your spec.",
+    "Pomall Packaging": "Need magnetic or drawer surprise boxes? Corruline builds rigid-style cartons to your structure.",
+    "Yansheng Printing": "Designing a reveal unboxing moment? Corruline quotes corrugated structures with fitted inserts.",
+    "Belpac": "Need recyclable trays for your surprise box? Corruline sources fitted paperboard inserts to your pack-out.",
 }
 
 _FALLBACK = "Need a comparable box? Send Corruline your size, board and print for a fast quote."

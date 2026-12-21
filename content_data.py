@@ -17,6 +17,7 @@ from tea_set_packaging_top10_article import FAQ as TEA_SET_PACKAGING_TOP10_FAQ
 from ceramic_packaging_top10_article import FAQ as CERAMIC_PACKAGING_TOP10_FAQ
 from moving_boxes_top10_article import FAQ as MOVING_BOXES_TOP10_FAQ
 from corrugated_file_box_top10_article import FAQ as CORRUGATED_FILE_BOX_TOP10_FAQ
+from surprise_box_top10_article import FAQ as SURPRISE_BOX_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -830,6 +831,19 @@ ARTICLES = [
         "sections": [],
         "faq": CORRUGATED_FILE_BOX_TOP10_FAQ,
         "custom_builder": "corrugated_file_box_top10",
+        "date_published": "2026-12-21",
+        "date_modified": "2026-12-21",
+        "itemlist": True
+    },
+    {
+        "slug": "top-surprise-box-manufacturers",
+        "title": "Top 10 Surprise Box Manufacturers: A Verified B2B Buyer's Guide",
+        "meta": "Ten surprise box manufacturers compared — blind boxes, mystery boxes, advent calendars and reveal packaging. Materials, MOQs and what to verify before you buy.",
+        "image": "factory-floor.png",
+        "intro": "Surprise box suppliers range from blind-box and advent-calendar factories to high-end reveal designers and recyclable insert specialists. This guide compares ten with publicly checkable information and explains what to verify before you buy.",
+        "sections": [],
+        "faq": SURPRISE_BOX_TOP10_FAQ,
+        "custom_builder": "surprise_box_top10",
         "date_published": "2026-12-21",
         "date_modified": "2026-12-21",
         "itemlist": True
