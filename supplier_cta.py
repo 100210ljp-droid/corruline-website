@@ -145,6 +145,14 @@ PITCHES = {
     "Pomall Packaging": "Need magnetic or drawer surprise boxes? Corruline builds rigid-style cartons to your structure.",
     "Yansheng Printing": "Designing a reveal unboxing moment? Corruline quotes corrugated structures with fitted inserts.",
     "Belpac": "Need recyclable trays for your surprise box? Corruline sources fitted paperboard inserts to your pack-out.",
+
+    # --- Fruit packaging companies ---
+    "Smurfit Westrock": "Need vented fruit cartons or fibre punnets? Corruline quotes produce boxes to your size and board.",
+    "Sonoco": "Packing berries by the pallet? Corruline builds vented fruit cartons to your footprint and load.",
+    "Huhtamaki": "Need moulded-fibre fruit trays? Corruline quotes vented produce cartons to your calibre and pack.",
+    "TekniPlex": "Shipping apples or pears in volume? Corruline builds corrugated fruit shippers to your spec.",
+    "Waddington Europe": "Want recyclable produce packs? Corruline quotes fibre-based fruit cartons and fitted inserts.",
+    "Maxco Supply": "Packing grapes or citrus for export? Corruline builds vented fruit boxes to your pack-out line.",
 }
 
 _FALLBACK = "Need a comparable box? Send Corruline your size, board and print for a fast quote."

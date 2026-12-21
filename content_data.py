@@ -18,6 +18,7 @@ from ceramic_packaging_top10_article import FAQ as CERAMIC_PACKAGING_TOP10_FAQ
 from moving_boxes_top10_article import FAQ as MOVING_BOXES_TOP10_FAQ
 from corrugated_file_box_top10_article import FAQ as CORRUGATED_FILE_BOX_TOP10_FAQ
 from surprise_box_top10_article import FAQ as SURPRISE_BOX_TOP10_FAQ
+from fruit_packaging_top10_article import FAQ as FRUIT_PACKAGING_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -844,6 +845,19 @@ ARTICLES = [
         "sections": [],
         "faq": SURPRISE_BOX_TOP10_FAQ,
         "custom_builder": "surprise_box_top10",
+        "date_published": "2026-12-21",
+        "date_modified": "2026-12-21",
+        "itemlist": True
+    },
+    {
+        "slug": "top-fruit-packaging-companies",
+        "title": "Top 10 Fruit Packaging Companies: A Verified B2B Buyer's Guide",
+        "meta": "Ten fruit packaging companies compared — corrugated fruit cartons, punnets, clamshells and moulded-fibre trays. Materials, MOQs and what to verify before you buy.",
+        "image": "factory-floor.png",
+        "intro": "Fruit packaging suppliers range from corrugated carton converters to punnet, clamshell and moulded-fibre tray makers. This guide compares ten with publicly checkable information and explains what to verify before you buy.",
+        "sections": [],
+        "faq": FRUIT_PACKAGING_TOP10_FAQ,
+        "custom_builder": "fruit_packaging_top10",
         "date_published": "2026-12-21",
         "date_modified": "2026-12-21",
         "itemlist": True
