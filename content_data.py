@@ -16,6 +16,7 @@ from corrugated_display_top10_article import FAQ as CORRUGATED_DISPLAY_TOP10_FAQ
 from tea_set_packaging_top10_article import FAQ as TEA_SET_PACKAGING_TOP10_FAQ
 from ceramic_packaging_top10_article import FAQ as CERAMIC_PACKAGING_TOP10_FAQ
 from moving_boxes_top10_article import FAQ as MOVING_BOXES_TOP10_FAQ
+from corrugated_file_box_top10_article import FAQ as CORRUGATED_FILE_BOX_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -816,6 +817,19 @@ ARTICLES = [
         "sections": [],
         "faq": MOVING_BOXES_TOP10_FAQ,
         "custom_builder": "moving_boxes_top10",
+        "date_published": "2026-12-21",
+        "date_modified": "2026-12-21",
+        "itemlist": True
+    },
+    {
+        "slug": "top-corrugated-file-box-manufacturers",
+        "title": "Top 10 Corrugated File Box Manufacturers: A Verified B2B Buyer's Guide",
+        "meta": "Ten corrugated file box manufacturers compared — archive carton brands, office retailers, distributors and China-based factories. Sizes, strength ratings and what to verify before you buy.",
+        "image": "factory-floor.png",
+        "intro": "Corrugated file box suppliers range from century-old archive carton brands and office retailers to industrial distributors and custom corrugated factories. This guide compares ten with publicly checkable information and explains what to verify before you buy.",
+        "sections": [],
+        "faq": CORRUGATED_FILE_BOX_TOP10_FAQ,
+        "custom_builder": "corrugated_file_box_top10",
         "date_published": "2026-12-21",
         "date_modified": "2026-12-21",
         "itemlist": True

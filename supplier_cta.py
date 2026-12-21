@@ -129,6 +129,14 @@ PITCHES = {
     "UsedCardboardBoxes": "Running a reuse or refill program? Corruline quotes new cartons to match your recovered sizes.",
     "New Haven": "Sourcing moving cartons and specialty boxes? Corruline builds to your dimensions and load.",
     "Half Price Boxes": "Need moving kits or TV and wardrobe cartons? Corruline quotes the set to your pack list.",
+
+    # --- Corrugated file box manufacturers ---
+    "Fellowes": "Need archive cartons with a published stacking grade? Corruline builds file boxes to your size and board.",
+    "Smead": "Storing active files in volume? Corruline quotes corrugated file boxes and dividers to your pack-out.",
+    "Staples": "Buying file boxes by the case? Corruline prices archive cartons to your grade, size and print.",
+    "Office Depot": "Need lift-lid storage boxes in bulk? Corruline quotes file cartons to your dimensions and volume.",
+    "Grainger": "Standardising a file box across sites? Corruline builds to your spec with a grade named in writing.",
+    "Menasha": "Running a custom file-box program? Corruline quotes corrugated cartons and displays to your brief.",
 }
 
 _FALLBACK = "Need a comparable box? Send Corruline your size, board and print for a fast quote."
