@@ -990,9 +990,9 @@ def clean_urls_in_text(s):
     s = re.sub(r'(https://corruline\.com/)([^"\'<>\s]*?)index\.html', r'\1\2', s)
     s = re.sub(r'(https://corruline\.com/)([^"\'<>\s]*?)\.html', r'\1\2', s)
     # Relative Home links -> site root
-    s = re.sub(r'href="[^"]*index\.html"', 'href="/"', s)
-    # Relative page links in href attributes
-    s = re.sub(r'href="([^"]+)\.html"', r'href="\1"', s)
+    s = re.sub(r'href="[^"]*index\.html(#[^"]*)?"', 'href="/"', s)
+    # Relative page links in href attributes (including #anchor forms)
+    s = re.sub(r'href="([^"]+)\.html(#[^"]*)?"', lambda m: 'href="' + m.group(1) + (m.group(2) or '') + '"', s)
     # Relative internal URLs inside JSON-LD (e.g. "../resources/top-....html#id")
     s = re.sub(r'(\.\./[^"\'<>\s]*?)\.html', r'\1', s)
     s = re.sub(r'("(?:resources|products|industries|markets)/[^"\'<>\s]*?)\.html', r'\1', s)
