@@ -7,6 +7,7 @@ from dubai_top10_article import FAQ as DUBAI_TOP10_FAQ
 from heavy_duty_top10_article import FAQ as HEAVY_DUTY_TOP10_FAQ
 from best_box_top10_article import FAQ as BEST_BOX_TOP10_FAQ
 from flute_types_article import FAQ as FLUTE_TYPES_FAQ
+from measure_box_article import FAQ as MEASURE_BOX_FAQ
 from food_dubai_top10_article import FAQ as FOOD_DUBAI_TOP10_FAQ
 from cardboard_china_top10_article import FAQ as CARDBOARD_CHINA_TOP10_FAQ
 from cosmetic_gift_box_top10_article import FAQ as COSMETIC_GIFT_BOX_TOP10_FAQ
@@ -521,21 +522,15 @@ ARTICLES = [
     },
     {
         "slug": "measure-corrugated-box",
-        "title": "How to Measure a Corrugated Box: Inside Dimensions vs Outside Dimensions",
-        "meta": "Learn how to measure corrugated boxes correctly, why inside dimensions matter and how to avoid costly specification errors on bulk orders.",
+        "title": "How to Measure a Corrugated Box: Internal vs External Dimensions",
+        "meta": "Learn how to measure a corrugated box correctly: internal vs external dimensions, the board caliper formula, worked flute conversions, an interactive converter and an RFQ template.",
         "image": "quality-testing.png",
-        "intro": "A few millimetres can decide whether your product fits. Corrugated boxes are normally specified by inside dimensions, but buyers sometimes send outside measurements by mistake. Here is how to measure correctly.",
-        "sections": [
-            ["Inside dimensions", "Inside length, width and height describe the usable space and are the standard way to specify a box. Measure the internal space with the box folded and square, not flattened or distorted."],
-            ["Outside dimensions", "Outside dimensions include the board thickness on each side. They matter for pallet patterns, shelf fit and container planning. If you only have outside measurements, tell your supplier so they can convert them."],
-            ["Length, width and height order", "Length is the longer base dimension, width is the shorter base dimension, and height runs from the bottom flap edge to the top flap edge when the box is folded. Keeping this order consistent prevents reversed boxes."],
-            ["Allowance for contents", "Leave a small clearance for the product and any insert or cushioning. For fragile goods, the insert thickness must be included in the internal calculation. Confirm the final fit with a sample."]
-        ],
-        "faq": [
-            ["Should I measure a flat box or an assembled box?", "Measure an assembled, squared box. Flattened boxes can be measured but need to be folded correctly to confirm internal space."],
-            ["What if my product is slightly larger?", "Do not force the fit. Increase the internal size or change the insert design. A tight fit can damage both the product and the box during packing."],
-            ["Can you work from a sample box?", "Yes. Send a sample and we can measure and propose an equivalent specification."]
-        ]
+        "intro": "Internal dimensions define the usable space inside a box; external dimensions include the board thickness on every side. This guide shows how to measure both, convert between them with board caliper and write a dimension specification that cannot be misread.",
+        "sections": [],
+        "faq": MEASURE_BOX_FAQ,
+        "custom_builder": "measure_box",
+        "date_published": "2026-12-22",
+        "date_modified": "2026-12-22"
     },
     {
         "slug": "source-from-china",

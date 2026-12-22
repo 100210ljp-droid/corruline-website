@@ -25,6 +25,7 @@
 - [ECT vs Burst Test](https://corruline.com/resources/ect-vs-burst): Edge crush versus Mullen burst, with the McKee stacking equation and an interactive compression calculator
 - [Custom Box Cost Factors](https://corruline.com/resources/cost-factors): How board, tooling, print, setup and freight change across 5,000, 20,000 and 50,000 unit quantities
 - [Types of Flutes in Corrugated Boxes](https://corruline.com/resources/types-of-flutes-in-corrugated-boxes): A, B, C, E and F flute compared by thickness, flute count, strength and print surface, plus double wall combinations and a selection guide
+- [How to Measure a Corrugated Box](https://corruline.com/resources/measure-corrugated-box): Internal vs external dimensions, the external = internal + 2t board caliper formula, worked flute conversions, an interactive converter and an RFQ template
 - [Sourcing from China](https://corruline.com/resources/source-from-china): Guide to importing corrugated boxes from China
 - [Top 10 Carton Box Manufacturers in China](https://corruline.com/resources/top-carton-box-manufacturers-china): Ten Chinese carton factories with verifiable websites, factory facts and official images
 - [Top 10 Carton Box Manufacturers in Singapore](https://corruline.com/resources/top-carton-box-manufacturers-singapore): Ten Singapore carton factories with official sources, factory facts and supplier images
