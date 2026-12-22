@@ -304,9 +304,37 @@ MODULES['resources/top-carton-box-manufacturers-china.html'] = '''
 '''
 
 
+CITATIONS = {
+    'resources/types-of-flutes-in-corrugated-boxes.html': 'Corruline, "Standard flute profiles and selection matrix"',
+    'resources/ect-vs-burst.html': 'Corruline, "ECT vs Burst Test and McKee box compression calculator"',
+    'resources/cost-factors.html': 'Corruline, "How a corrugated box quotation changes with order quantity"',
+    'resources/top-carton-box-manufacturers-china.html': 'Corruline, "China carton supplier onboarding checklist"',
+    'resources/top-shoe-box-manufacturers.html': 'Corruline, "Shoe box structure decision matrix"',
+    'resources/top-fruit-packaging-companies.html': 'Corruline, "Fruit-to-pack matching matrix"',
+    'resources/top-corrugated-file-box-manufacturers.html': 'Corruline, "Archive file box specification matrix"',
+}
+
+
+def citation_block(path):
+    """Copyable attribution block that makes it easy for others to link the asset."""
+    label = CITATIONS.get(path)
+    if not label:
+        return ''
+    url = 'https://corruline.com/' + path[:-5] if path != 'index.html' else 'https://corruline.com/'
+    cite = '%s — %s' % (label, url)
+    return '''
+<div class="answer-box" style="margin-top:24px">
+  <h3>Reference this resource</h3>
+  <p>Feel free to link to this page in a buyer guide, technical article or course material. Suggested attribution:</p>
+  <code id="cite-text" style="display:block;padding:12px;background:#f7f4ee;border-radius:6px;font-size:13px;white-space:pre-wrap">%s</code>
+  <button class="btn btn-outline btn-sm" type="button" style="margin-top:12px" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('cite-text').textContent)">Copy citation</button>
+</div>
+''' % cite
+
+
 def apply_deepen(path, body):
-    """Insert the page-specific module before the closing quote CTA band."""
-    module = MODULES.get(path)
+    """Insert the page-specific module and citation block before the closing quote CTA band."""
+    module = MODULES.get(path, '') + citation_block(path)
     if not module:
         return body
     marker = '<section class="tint"><div class="container"><div class="cta-band">'

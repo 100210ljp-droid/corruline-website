@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Build the Corruline static B2B website."""
-import os, json, html, re
+import os, json, html, re, datetime, email.utils
 from content_data import PRODUCTS, INDUSTRIES, ARTICLES as _ALL_ARTICLES, MARKETS as _ALL_MARKETS
 from deepen import apply_deepen
 from flute_types_article import build_body as build_flute_types_body
@@ -231,6 +231,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, og_type='website'):
 <title>%s | Corruline</title>
 <meta name="description" content="%s">
 <link rel="canonical" href="%s">
+<link rel="alternate" type="application/rss+xml" title="Corruline Packaging Guides" href="%sfeed.xml">
 <link rel="icon" href="%sassets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="%s">
 <meta property="og:title" content="%s">
@@ -246,7 +247,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, og_type='website'):
 <main>
 %s
 </main>
-%s''' % (esc(title), esc(desc), canonical, PREFIX, og_type, esc(title), esc(desc), canonical, ldjson, PREFIX, CSS_VER, header(), body, footer())
+%s''' % (esc(title), esc(desc), canonical, PREFIX, PREFIX, og_type, esc(title), esc(desc), canonical, ldjson, PREFIX, CSS_VER, header(), body, footer())
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, 'w', encoding='utf-8') as f:
@@ -957,6 +958,28 @@ def write_sitemap():
                 'User-agent: Google-Extended\nAllow: /\n\n'
                 'Sitemap: %s/sitemap.xml\n' % SITE['url'])
 
+# ---------- RSS FEED ----------
+def write_feed():
+    items = []
+    for a in reversed(ARTICLES):
+        link = SITE['url'] + '/resources/' + a['slug'] + '.html'
+        date = a.get('date_modified', a.get('date_published', '2026-12-14'))
+        items.append(
+            '<item><title>%s</title><link>%s</link><guid>%s</guid>'
+            '<pubDate>%s</pubDate><description>%s</description></item>' % (
+                html.escape(a['title']), link, link,
+                email.utils.format_datetime(datetime.datetime.strptime(date, '%Y-%m-%d').replace(tzinfo=datetime.timezone.utc)),
+                html.escape(a['meta'])))
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<rss version="2.0"><channel>'
+           '<title>Corruline Packaging Guides</title>'
+           '<link>https://corruline.com/</link>'
+           '<description>Technical guides and supplier research for B2B corrugated packaging buyers.</description>'
+           '<language>en</language>'
+           '%s</channel></rss>\n') % ''.join(items)
+    with open(os.path.join(ROOT, 'feed.xml'), 'w', encoding='utf-8') as f:
+        f.write(xml)
+
 # ---------- CLEAN URL NORMALIZATION ----------
 # Cloudflare Pages serves every built .html file at its extensionless "clean" URL
 # and 308-redirects the .html form. Emit clean URLs everywhere (canonical, OG,
@@ -980,7 +1003,7 @@ def normalize_clean_urls():
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d not in ('.tmp', 'functions', 'assets', '.git')]
         for fn in filenames:
-            if fn.endswith('.html') or fn in ('sitemap.xml', 'llms.txt', 'llms-full.txt'):
+            if fn.endswith('.html') or fn in ('sitemap.xml', 'feed.xml', 'llms.txt', 'llms-full.txt'):
                 targets.append(os.path.join(dirpath, fn))
     for p in targets:
         with open(p, 'r', encoding='utf-8') as f:
@@ -1007,6 +1030,7 @@ about()
 contact()
 quote()
 write_sitemap()
+write_feed()
 write_llms()
 normalize_clean_urls()
-print('Built %d pages + sitemap.xml + robots.txt + llms.txt + llms-full.txt' % len(all_paths))
+print('Built %d pages + sitemap.xml + feed.xml + robots.txt + llms.txt + llms-full.txt' % len(all_paths))
