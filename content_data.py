@@ -19,6 +19,7 @@ from moving_boxes_top10_article import FAQ as MOVING_BOXES_TOP10_FAQ
 from corrugated_file_box_top10_article import FAQ as CORRUGATED_FILE_BOX_TOP10_FAQ
 from surprise_box_top10_article import FAQ as SURPRISE_BOX_TOP10_FAQ
 from fruit_packaging_top10_article import FAQ as FRUIT_PACKAGING_TOP10_FAQ
+from shoe_box_top10_article import FAQ as SHOE_BOX_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -860,6 +861,19 @@ ARTICLES = [
         "custom_builder": "fruit_packaging_top10",
         "date_published": "2026-12-21",
         "date_modified": "2026-12-21",
+        "itemlist": True
+    },
+    {
+        "slug": "top-shoe-box-manufacturers",
+        "title": "Top 10 Shoe Box Manufacturers: A Verified B2B Buyer's Guide",
+        "meta": "Ten shoe box manufacturers compared — corrugated mailers, two-piece retail boxes, rigid presentation boxes and export cartons. Sizes, MOQs and what to verify before you buy.",
+        "image": "factory-floor.png",
+        "intro": "Shoe box suppliers range from corrugated mailer converters to rigid presentation-box makers. This guide compares ten with publicly checkable information and explains what to verify before you buy.",
+        "sections": [],
+        "faq": SHOE_BOX_TOP10_FAQ,
+        "custom_builder": "shoe_box_top10",
+        "date_published": "2026-12-22",
+        "date_modified": "2026-12-22",
         "itemlist": True
     }
 ]

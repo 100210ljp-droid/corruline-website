@@ -153,6 +153,12 @@ PITCHES = {
     "TekniPlex": "Shipping apples or pears in volume? Corruline builds corrugated fruit shippers to your spec.",
     "Waddington Europe": "Want recyclable produce packs? Corruline quotes fibre-based fruit cartons and fitted inserts.",
     "Maxco Supply": "Packing grapes or citrus for export? Corruline builds vented fruit boxes to your pack-out line.",
+    "Packhelp": "Need a full footwear size run? Corruline quotes corrugated shoe boxes to your dimension list.",
+    "Fantastapack": "Testing a sneaker launch? Corruline quotes printed shoe mailers at your real volume.",
+    "Accurate Box Company": "Want high-graphic shoe cartons? Corruline builds corrugated boxes to your print brief.",
+    "Arka": "Shipping sneakers DTC? Corruline makes one-piece shoe mailers built for parcel routes.",
+    "NEWSTEP": "Sourcing rigid and corrugated shoe boxes? Corruline quotes both from one written spec.",
+    "Alya Packaging": "Need export shoe boxes with matching master cartons? Corruline quotes the full set.",
 }
 
 _FALLBACK = "Need a comparable box? Send Corruline your size, board and print for a fast quote."

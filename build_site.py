@@ -27,6 +27,8 @@ from surprise_box_top10_article import build_body as build_surprise_box_top10_bo
 from surprise_box_top10_article import itemlist_schema as surprise_box_top10_itemlist_schema
 from fruit_packaging_top10_article import build_body as build_fruit_packaging_top10_body
 from fruit_packaging_top10_article import itemlist_schema as fruit_packaging_top10_itemlist_schema
+from shoe_box_top10_article import build_body as build_shoe_box_top10_body
+from shoe_box_top10_article import itemlist_schema as shoe_box_top10_itemlist_schema
 from top10_article import build_body as build_top10_body, itemlist_schema as top10_itemlist_schema
 from singapore_top10_article import build_body as build_sg_top10_body, itemlist_schema as sg_top10_itemlist_schema
 from dubai_top10_article import build_body as build_dubai_top10_body, itemlist_schema as dubai_top10_itemlist_schema
@@ -53,7 +55,8 @@ ARTICLES = [a for a in _ALL_ARTICLES if a['slug'] in
              'top-moving-box-companies',
              'top-corrugated-file-box-manufacturers',
              'top-surprise-box-manufacturers',
-             'top-fruit-packaging-companies')]
+             'top-fruit-packaging-companies',
+             'top-shoe-box-manufacturers')]
 
 # Publish all 20 country market pages.
 MARKETS = _ALL_MARKETS
@@ -529,7 +532,7 @@ def article_page(a):
     secs = ''.join('<h2>%s</h2><p>%s</p>' % (esc(h), esc(t)) for h, t in a['sections'])
     related = [(p['slug'], p['title']) for p in PRODUCTS[:5]]
     crumbs = [('Resources', 'resources.html'), (a['title'], '')]
-    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types', 'food_dubai_top10', 'cardboard_china_top10', 'cosmetic_gift_box_top10', 'toy_car_packaging_top10', 'blind_box_packaging_top10', 'corrugated_display_top10', 'tea_set_packaging_top10', 'ceramic_packaging_top10', 'moving_boxes_top10', 'corrugated_file_box_top10', 'surprise_box_top10', 'fruit_packaging_top10'):
+    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types', 'food_dubai_top10', 'cardboard_china_top10', 'cosmetic_gift_box_top10', 'toy_car_packaging_top10', 'blind_box_packaging_top10', 'corrugated_display_top10', 'tea_set_packaging_top10', 'ceramic_packaging_top10', 'moving_boxes_top10', 'corrugated_file_box_top10', 'surprise_box_top10', 'fruit_packaging_top10', 'shoe_box_top10'):
         custom_body = (build_sg_top10_body if a.get('custom_builder') == 'singapore_top10'
                        else build_dubai_top10_body if a.get('custom_builder') == 'dubai_top10'
                        else build_heavy_duty_top10_body if a.get('custom_builder') == 'heavy_duty_top10'
@@ -547,6 +550,7 @@ def article_page(a):
                        else build_corrugated_file_box_top10_body if a.get('custom_builder') == 'corrugated_file_box_top10'
                        else build_surprise_box_top10_body if a.get('custom_builder') == 'surprise_box_top10'
                        else build_fruit_packaging_top10_body if a.get('custom_builder') == 'fruit_packaging_top10'
+                       else build_shoe_box_top10_body if a.get('custom_builder') == 'shoe_box_top10'
                        else build_top10_body)(PREFIX, esc)
         body = '''%s
 <section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Article</div>
@@ -604,7 +608,8 @@ def article_page(a):
             'moving_boxes_top10': moving_boxes_top10_itemlist_schema,
             'corrugated_file_box_top10': corrugated_file_box_top10_itemlist_schema,
             'surprise_box_top10': surprise_box_top10_itemlist_schema,
-            'fruit_packaging_top10': fruit_packaging_top10_itemlist_schema
+            'fruit_packaging_top10': fruit_packaging_top10_itemlist_schema,
+            'shoe_box_top10': shoe_box_top10_itemlist_schema
         }.get(a.get('custom_builder'), top10_itemlist_schema)
         schemas.append(itemlist_fn(SITE['url']))
     path = 'resources/%s.html' % a['slug']
@@ -879,6 +884,7 @@ def write_llms():
         ('Top 10 Corrugated File Box Manufacturers', 'resources/top-corrugated-file-box-manufacturers.html', 'Ten corrugated file box manufacturers — archive carton brands, office retailers, distributors and China-based factories — with sizes, strength ratings and what to verify before purchase'),
         ('Top 10 Surprise Box Manufacturers', 'resources/top-surprise-box-manufacturers.html', 'Ten surprise box manufacturers — blind boxes, mystery boxes, advent calendars and reveal packaging — with structures, MOQs, materials and what to verify before purchase'),
         ('Top 10 Fruit Packaging Companies', 'resources/top-fruit-packaging-companies.html', 'Ten fruit packaging companies — corrugated fruit cartons, punnets, clamshells and moulded-fibre trays — with sizes, materials, MOQs and what to verify before purchase'),
+        ('Top 10 Shoe Box Manufacturers', 'resources/top-shoe-box-manufacturers.html', 'Ten shoe box manufacturers — corrugated mailers, two-piece retail boxes, rigid presentation boxes and export cartons — with sizes, MOQs and what to verify before purchase'),
         ('Global Markets', 'markets.html', '20 country market pages'),
         ('About', 'about.html', 'Company and manufacturing overview'),
         ('Contact', 'contact.html', 'Email, WhatsApp and address'),
