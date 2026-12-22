@@ -2,6 +2,7 @@
 """Build the Corruline static B2B website."""
 import os, json, html, re
 from content_data import PRODUCTS, INDUSTRIES, ARTICLES as _ALL_ARTICLES, MARKETS as _ALL_MARKETS
+from deepen import apply_deepen
 from flute_types_article import build_body as build_flute_types_body
 from food_dubai_top10_article import build_body as build_food_dubai_top10_body
 from food_dubai_top10_article import itemlist_schema as food_dubai_top10_itemlist_schema
@@ -37,7 +38,7 @@ from best_box_top10_article import build_body as build_best_box_top10_body, item
 
 # Published guides. Add new slugs here after the article data is ready.
 ARTICLES = [a for a in _ALL_ARTICLES if a['slug'] in
-            ('rsc-box-guide', 'flute-guide', 'source-from-china',
+            ('rsc-box-guide', 'flute-guide', 'ect-vs-burst', 'cost-factors', 'source-from-china',
              'top-carton-box-manufacturers-china',
              'top-carton-box-manufacturers-singapore',
              'top-carton-box-manufacturers-dubai',
@@ -221,6 +222,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, og_type='website'):
                             for n, (label, url) in enumerate([('Home', 'index.html')] + crumbs)]
     })
     ldjson = json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False)
+    body = apply_deepen(path, body)
     out = '''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -865,6 +867,8 @@ def write_llms():
         ('Corrugated Packaging Glossary', 'resources/glossary.html', 'Definitions of 23 corrugated packaging terms'),
         ('RSC Box Guide', 'resources/rsc-box-guide.html', 'Regular Slotted Carton styles and uses'),
         ('Flute Selection Guide', 'resources/flute-guide.html', 'How to choose E, B and C flute'),
+        ('ECT vs Burst Test', 'resources/ect-vs-burst.html', 'Edge crush versus Mullen burst, with the McKee stacking equation and an interactive compression calculator'),
+        ('Custom Box Cost Factors', 'resources/cost-factors.html', 'How board, tooling, print, setup and freight change across 5,000, 20,000 and 50,000 unit quantities'),
         ('Types of Flutes in Corrugated Boxes', 'resources/types-of-flutes-in-corrugated-boxes.html', 'A, B, C, E and F flute compared by thickness, flute count, strength and print surface, plus double wall combinations and a selection guide'),
         ('Sourcing from China', 'resources/source-from-china.html', 'Guide to importing corrugated boxes from China'),
         ('Top 10 Carton Box Manufacturers in China', 'resources/top-carton-box-manufacturers-china.html', 'Ten Chinese carton factories with verifiable websites, factory facts and official images'),

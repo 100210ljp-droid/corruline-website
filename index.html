@@ -76,7 +76,7 @@
 <section><div class="container"><div class="content-layout">
   <div><span class="eyebrow">Knowledge</span><h2>Technical guides for packaging buyers</h2>
   <p class="lead">Practical answers on box styles, board selection, strength testing and sourcing from China.</p>
-  <ul class="article"><li><a href="resources/rsc-box-guide">What Is an RSC Box? A Guide to Regular Slotted Containers</a></li><li><a href="resources/flute-guide">E Flute vs B Flute vs C Flute: Which Corrugated Board Should You Choose?</a></li><li><a href="resources/source-from-china">How to Source Corrugated Boxes from China: A B2B Buyer&#x27;s Guide</a></li><li><a href="resources/top-carton-box-manufacturers-china">Top 10 Carton Box Manufacturers in China: A Verified B2B Buyer&#x27;s Guide</a></li><li><a href="resources/top-carton-box-manufacturers-singapore">Top 10 Carton Box Manufacturers in Singapore: Six Local Factories and Four China-Based Suppliers</a></li></ul>
+  <ul class="article"><li><a href="resources/rsc-box-guide">What Is an RSC Box? A Guide to Regular Slotted Containers</a></li><li><a href="resources/flute-guide">E Flute vs B Flute vs C Flute: Which Corrugated Board Should You Choose?</a></li><li><a href="resources/ect-vs-burst">ECT vs Burst Test: Understanding Corrugated Box Strength</a></li><li><a href="resources/source-from-china">How to Source Corrugated Boxes from China: A B2B Buyer&#x27;s Guide</a></li><li><a href="resources/cost-factors">What Affects the Cost of Custom Corrugated Boxes?</a></li></ul>
   <a class="link-arrow" href="resources">Visit the resource centre</a></div>
   <div class="card"><h3>Quick specification checklist</h3>
     <ul class="article"><li>Inside length x width x height</li><li>Box style and board / flute</li><li>Print colours and artwork</li><li>Quantity (MOQ 5,000)</li><li>Destination country</li><li>Product weight and stacking need</li></ul>
@@ -89,6 +89,61 @@
   <p>Every market page explains the local demand profile, product fit and the real logistics route from our production base in China. We do not claim local factories, offices or warehouses.</p>
 </div><div class="region-block"><h3>North America</h3><div class="market-list"><a href="markets/usa">United States<span>Custom corrugated boxes</span></a><a href="markets/canada">Canada<span>Custom corrugated boxes</span></a></div></div><div class="region-block"><h3>Europe</h3><div class="market-list"><a href="markets/uk">United Kingdom<span>Custom corrugated boxes</span></a><a href="markets/france">France<span>Custom corrugated boxes</span></a><a href="markets/italy">Italy<span>Custom corrugated boxes</span></a><a href="markets/spain">Spain<span>Custom corrugated boxes</span></a><a href="markets/netherlands">Netherlands<span>Custom corrugated boxes</span></a><a href="markets/belgium">Belgium<span>Custom corrugated boxes</span></a></div></div><div class="region-block"><h3>Central &amp; Eastern Europe</h3><div class="market-list"><a href="markets/poland">Poland<span>Custom corrugated boxes</span></a><a href="markets/czech-republic">Czech Republic<span>Custom corrugated boxes</span></a><a href="markets/romania">Romania<span>Custom corrugated boxes</span></a></div></div><div class="region-block"><h3>Europe / Eurasia</h3><div class="market-list"><a href="markets/turkey">Turkey<span>Custom corrugated boxes</span></a></div></div><div class="region-block"><h3>Northern Europe</h3><div class="market-list"><a href="markets/norway">Norway<span>Custom corrugated boxes</span></a></div></div><div class="region-block"><h3>Oceania</h3><div class="market-list"><a href="markets/australia">Australia<span>Custom corrugated boxes</span></a><a href="markets/new-zealand">New Zealand<span>Custom corrugated boxes</span></a></div></div><div class="region-block"><h3>Africa</h3><div class="market-list"><a href="markets/south-africa">South Africa<span>Custom corrugated boxes</span></a></div></div><div class="region-block"><h3>Middle East</h3><div class="market-list"><a href="markets/saudi-arabia">Saudi Arabia<span>Custom corrugated boxes</span></a><a href="markets/uae">United Arab Emirates<span>Custom corrugated boxes</span></a><a href="markets/kuwait">Kuwait<span>Custom corrugated boxes</span></a></div></div><div class="region-block"><h3>Asia</h3><div class="market-list"><a href="markets/mongolia">Mongolia<span>Custom corrugated boxes</span></a></div></div></div></section>
 
+
+
+<section class="tint"><div class="container"><div class="section-head">
+  <span class="eyebrow">Specification tool</span>
+  <h2>Get a starting board recommendation in 30 seconds</h2>
+  <p>Enter your box dimensions, filled weight and stack plan. This screening tool suggests a board structure to discuss with our engineers — final specification is confirmed on a physical sample and compression test.</p>
+</div>
+<div class="answer-box" style="max-width:960px">
+  <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+    <label>Inside length (cm)<input id="sp-l" type="number" min="1" max="300" step="1" value="40"></label>
+    <label>Inside width (cm)<input id="sp-w" type="number" min="1" max="300" step="1" value="30"></label>
+    <label>Inside height (cm)<input id="sp-h" type="number" min="1" max="300" step="1" value="25"></label>
+    <label>Filled weight (kg)<input id="sp-kg" type="number" min="0.1" max="500" step="0.1" value="8"></label>
+    <label>Stack layers<input id="sp-st" type="number" min="1" max="12" step="1" value="4"></label>
+    <label>Route<select id="sp-route"><option value="sea">Sea / palletised</option><option value="road">Road / warehouse</option><option value="parcel">Courier / parcel</option></select></label>
+  </div>
+  <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+    <button class="btn btn-primary" type="button" onclick="corrulineEstimate()">Recommend a board</button>
+    <button class="btn btn-outline" type="button" onclick="corrulineCopySpec()">Copy specification brief</button>
+  </div>
+  <div id="sp-out" style="margin-top:20px;padding:18px;background:#f7f4ee;border-radius:8px;line-height:1.7"></div>
+  <p class="disclaimer" style="margin-top:12px">Screening guidance only. Board grade, ECT or burst value, flute direction and box style must be confirmed against a physical sample and a compression or transit test for your actual distribution route. MOQ 5,000 units per design.</p>
+</div>
+<script>
+function corrulineEstimate(){
+  var L=+document.getElementById('sp-l').value||40, W=+document.getElementById('sp-w').value||30,
+      H=+document.getElementById('sp-h').value||25, kg=+document.getElementById('sp-kg').value||8,
+      st=+document.getElementById('sp-st').value||1, route=document.getElementById('sp-route').value;
+  var load=kg*Math.max(st-1,1), grade, flute, ect, style, note;
+  if(route==='parcel' && load<18){grade='Single wall';flute='E or B flute';ect='ECT 23–26 lb/in (approx. 4.0–4.5 kN/m)';style='Folding mailer or RSC';note='Parcel handling favours puncture and edge-crush resistance over vertical stack strength; drop-test the packed box.';}
+  else if(load<35 && route!=='sea'){grade='Single wall';flute='C flute';ect='ECT 26–32 lb/in (approx. 4.5–5.6 kN/m)';style='Regular Slotted Carton (RSC)';note='C flute balances stacking and print surface for general road and warehouse distribution.';}
+  else if(load<90){grade='Double wall';flute='BC or EB flute';ect='ECT 44–48 lb/in (approx. 7.7–8.4 kN/m)';style='RSC or heavy-duty slotted carton';note='Double wall adds a second liner and cushioning layer for multi-layer pallet stacks.';}
+  else {grade='Double wall (heavy) or triple wall';flute='BC with reinforced liners, or triple wall';ect='ECT 48–61 lb/in (approx. 8.4–10.7 kN/m)';style='Heavy-duty RSC / pallet box';note='Ask for a compression test report and confirm pallet pattern and humidity exposure before freezing the board.';}
+  var brief='Corruline spec brief — Inside '+L+' x '+W+' x '+H+' cm; filled weight '+kg+' kg; '+st+' stack layers; '+route+' route; suggested '+grade+' / '+flute+' / '+ect+'; '+style+'. MOQ 5,000 units per design.';
+  document.getElementById('sp-out').innerHTML='<strong>Suggested starting point</strong><br>'+grade+' &middot; '+flute+' &middot; '+ect+'<br><br><strong>Box style:</strong> '+style+'<br><strong>Estimated stack load on bottom box:</strong> '+load.toFixed(1)+' kg<br><strong>Why:</strong> '+note;
+  document.getElementById('sp-out').innerHTML+='<br><br><code style="display:block;white-space:pre-wrap;font-size:13px" id="sp-brief">'+brief+'</code>';
+}
+function corrulineCopySpec(){
+  var el=document.getElementById('sp-brief'); if(!el){corrulineEstimate();el=document.getElementById('sp-brief');}
+  if(navigator.clipboard){navigator.clipboard.writeText(el.textContent);}
+}
+corrulineEstimate();
+</script>
+</div></div></section>
+
+<section><div class="container"><div class="section-head">
+  <span class="eyebrow">Buyer decision hub</span>
+  <h2>Start with the engineering decisions, not a catalogue</h2>
+  <p>Most quotation delays come from an incomplete specification. These guides cover the four decisions that determine cost and transit performance.</p>
+</div><div class="grid g4">
+  <article class="card"><h3><a href="resources/types-of-flutes-in-corrugated-boxes">Choose the flute</a></h3><p>A, B, C, E and F flute compared with caliper, cushioning and print surface, plus a selector matrix.</p><a class="link-arrow" href="resources/types-of-flutes-in-corrugated-boxes">Flute guide</a></article>
+  <article class="card"><h3><a href="resources/ect-vs-burst">Choose the strength test</a></h3><p>ECT versus Mullen burst, with the McKee stacking formula and a worked example for pallet loads.</p><a class="link-arrow" href="resources/ect-vs-burst">ECT vs burst</a></article>
+  <article class="card"><h3><a href="resources/cost-factors">Understand the price</a></h3><p>How board, tooling, print and freight move when your order grows from 5,000 to 50,000 units.</p><a class="link-arrow" href="resources/cost-factors">Cost factors</a></article>
+  <article class="card"><h3><a href="resources/source-from-china">Verify the factory</a></h3><p>Documents, samples, inspection points and export terms to check before paying a deposit.</p><a class="link-arrow" href="resources/source-from-china">Sourcing guide</a></article>
+</div></div></section>
 
 <section class="tint"><div class="container"><div class="cta-band">
   <div><h2>Ready to quote your corrugated boxes?</h2><p>Share your box dimensions, quantity and destination. MOQ 5,000 units per design.</p></div>
@@ -110,7 +165,7 @@
       </div>
       <div><h4>Products</h4><ul><li><a href="products/corrugated-shipping-boxes">Corrugated Shipping Boxes</a></li><li><a href="products/corrugated-mailer-boxes">Corrugated Mailer Boxes</a></li><li><a href="products/heavy-duty-corrugated-boxes">Heavy-Duty Corrugated Boxes</a></li><li><a href="products/custom-printed-corrugated-boxes">Custom Printed Corrugated Boxes</a></li><li><a href="products/corrugated-displays">Corrugated Display Packaging</a></li><li><a href="products/produce-packaging">Produce &amp; Food Packaging</a></li></ul></div>
       <div><h4>Solutions</h4><ul><li><a href="industries/ecommerce-packaging">E-commerce Packaging</a></li><li><a href="industries/food-beverage">Food &amp; Beverage Packaging</a></li><li><a href="industries/agriculture-produce">Agriculture &amp; Produce</a></li><li><a href="industries/electronics-appliances">Electronics &amp; Appliances</a></li><li><a href="industries/automotive-industrial">Automotive &amp; Industrial</a></li><li><a href="industries/retail-consumer-goods">Retail &amp; Consumer Goods</a></li></ul></div>
-      <div><h4>Resources</h4><ul><li><a href="resources/rsc-box-guide">What Is an RSC Box? A Guide to Regular</a></li><li><a href="resources/flute-guide">E Flute vs B Flute vs C Flute: Which C</a></li><li><a href="resources/source-from-china">How to Source Corrugated Boxes from Ch</a></li><li><a href="resources/top-carton-box-manufacturers-china">Top 10 Carton Box Manufacturers in Chi</a></li><li><a href="resources/top-carton-box-manufacturers-singapore">Top 10 Carton Box Manufacturers in Sin</a></li><li><a href="resources/top-carton-box-manufacturers-dubai">Top 10 Carton Box Manufacturers in Dub</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="resources/rsc-box-guide">What Is an RSC Box? A Guide to Regular</a></li><li><a href="resources/flute-guide">E Flute vs B Flute vs C Flute: Which C</a></li><li><a href="resources/ect-vs-burst">ECT vs Burst Test: Understanding Corru</a></li><li><a href="resources/source-from-china">How to Source Corrugated Boxes from Ch</a></li><li><a href="resources/cost-factors">What Affects the Cost of Custom Corrug</a></li><li><a href="resources/top-carton-box-manufacturers-china">Top 10 Carton Box Manufacturers in Chi</a></li></ul></div>
       <div class="footer-contact">
         <h4>Contact</h4>
         <div class="qr-pair">

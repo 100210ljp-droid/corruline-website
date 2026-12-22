@@ -38,6 +38,14 @@ Regular Slotted Carton styles and uses
 URL: https://corruline.com/resources/flute-guide
 How to choose E, B and C flute
 
+## ECT vs Burst Test
+URL: https://corruline.com/resources/ect-vs-burst
+Edge crush versus Mullen burst, with the McKee stacking equation and an interactive compression calculator
+
+## Custom Box Cost Factors
+URL: https://corruline.com/resources/cost-factors
+How board, tooling, print, setup and freight change across 5,000, 20,000 and 50,000 unit quantities
+
 ## Types of Flutes in Corrugated Boxes
 URL: https://corruline.com/resources/types-of-flutes-in-corrugated-boxes
 A, B, C, E and F flute compared by thickness, flute count, strength and print surface, plus double wall combinations and a selection guide
