@@ -30,9 +30,8 @@ import sys
 from urllib.parse import quote
 
 SITE_URL = "https://corruline.com"
-# Domain property. If the property is URL-prefix instead, use:
-# SITE_PROPERTY = "https://corruline.com/"
-SITE_PROPERTY = "sc-domain:corruline.com"
+# Confirmed URL-prefix property in Google Search Console (not a domain property).
+SITE_PROPERTY = "https://corruline.com/"
 SITEMAP_URL = SITE_URL + "/sitemap.xml"
 
 

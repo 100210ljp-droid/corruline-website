@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Build the Corruline static B2B website."""
-import os, json, html
+import os, json, html, re
 from content_data import PRODUCTS, INDUSTRIES, ARTICLES as _ALL_ARTICLES, MARKETS as _ALL_MARKETS
 from flute_types_article import build_body as build_flute_types_body
 from food_dubai_top10_article import build_body as build_food_dubai_top10_body
@@ -953,6 +953,39 @@ def write_sitemap():
                 'User-agent: Google-Extended\nAllow: /\n\n'
                 'Sitemap: %s/sitemap.xml\n' % SITE['url'])
 
+# ---------- CLEAN URL NORMALIZATION ----------
+# Cloudflare Pages serves every built .html file at its extensionless "clean" URL
+# and 308-redirects the .html form. Emit clean URLs everywhere (canonical, OG,
+# JSON-LD, sitemap, internal links, llms files) so Google crawls one hop only and
+# canonicals never point to a redirecting URL.
+def clean_urls_in_text(s):
+    # Absolute internal URLs first: canonical, og:url, JSON-LD, sitemap, llms
+    s = re.sub(r'(https://corruline\.com/)([^"\'<>\s]*?)index\.html', r'\1\2', s)
+    s = re.sub(r'(https://corruline\.com/)([^"\'<>\s]*?)\.html', r'\1\2', s)
+    # Relative Home links -> site root
+    s = re.sub(r'href="[^"]*index\.html"', 'href="/"', s)
+    # Relative page links in href attributes
+    s = re.sub(r'href="([^"]+)\.html"', r'href="\1"', s)
+    # Relative internal URLs inside JSON-LD (e.g. "../resources/top-....html#id")
+    s = re.sub(r'(\.\./[^"\'<>\s]*?)\.html', r'\1', s)
+    s = re.sub(r'("(?:resources|products|industries|markets)/[^"\'<>\s]*?)\.html', r'\1', s)
+    return s
+
+def normalize_clean_urls():
+    targets = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in ('.tmp', 'functions', 'assets', '.git')]
+        for fn in filenames:
+            if fn.endswith('.html') or fn in ('sitemap.xml', 'llms.txt', 'llms-full.txt'):
+                targets.append(os.path.join(dirpath, fn))
+    for p in targets:
+        with open(p, 'r', encoding='utf-8') as f:
+            old = f.read()
+        new = clean_urls_in_text(old)
+        if new != old:
+            with open(p, 'w', encoding='utf-8') as f:
+                f.write(new)
+
 # ---------- RUN ----------
 collect()
 home()
@@ -971,4 +1004,5 @@ contact()
 quote()
 write_sitemap()
 write_llms()
+normalize_clean_urls()
 print('Built %d pages + sitemap.xml + robots.txt + llms.txt + llms-full.txt' % len(all_paths))

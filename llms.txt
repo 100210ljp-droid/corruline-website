@@ -13,59 +13,59 @@
 
 ## Documentation
 
-- [Home](https://corruline.com/index.html): Corrugated box manufacturer profile, products and 20 export markets
-- [Products](https://corruline.com/products.html): Nine corrugated box and packaging product ranges
-- [Industries](https://corruline.com/industries.html): Industry-specific packaging solutions
-- [Solutions](https://corruline.com/solutions.html): Custom packaging capabilities and options
-- [Resources](https://corruline.com/resources.html): Technical guides and buyer resources
-- [Custom Multi Depth Boxes](https://corruline.com/products/multi-depth-boxes.html): Adjustable-height corrugated boxes with multiple score lines — one carton fits several product heights, cutting box SKUs, void fill and dimensional weight; 2-4 depths, single or double wall, custom dieline and print, MOQ 5,000
-- [Corrugated Packaging Glossary](https://corruline.com/resources/glossary.html): Definitions of 23 corrugated packaging terms
-- [RSC Box Guide](https://corruline.com/resources/rsc-box-guide.html): Regular Slotted Carton styles and uses
-- [Flute Selection Guide](https://corruline.com/resources/flute-guide.html): How to choose E, B and C flute
-- [Types of Flutes in Corrugated Boxes](https://corruline.com/resources/types-of-flutes-in-corrugated-boxes.html): A, B, C, E and F flute compared by thickness, flute count, strength and print surface, plus double wall combinations and a selection guide
-- [Sourcing from China](https://corruline.com/resources/source-from-china.html): Guide to importing corrugated boxes from China
-- [Top 10 Carton Box Manufacturers in China](https://corruline.com/resources/top-carton-box-manufacturers-china.html): Ten Chinese carton factories with verifiable websites, factory facts and official images
-- [Top 10 Carton Box Manufacturers in Singapore](https://corruline.com/resources/top-carton-box-manufacturers-singapore.html): Ten Singapore carton factories with official sources, factory facts and supplier images
-- [Top 10 Carton Box Manufacturers in Dubai](https://corruline.com/resources/top-carton-box-manufacturers-dubai.html): Six UAE carton factories serving Dubai and four China-based suppliers, with verified facts and images
-- [Top 10 Heavy Duty Corrugated Box Manufacturers](https://corruline.com/resources/top-heavy-duty-corrugated-box-manufacturers.html): Six US and UK heavy-duty corrugated specialists and four China-based suppliers, with ECT grades, testing data and official images
-- [Top 10 Best Box Companies](https://corruline.com/resources/top-best-box-companies.html): Six large corrugated and fibre-based packaging groups and four China-based direct suppliers, with plant, mill, certification and MOQ data
-- [Top 10 Food Packaging Companies in Dubai](https://corruline.com/resources/top-food-packaging-companies-dubai.html): Six UAE food packaging manufacturers and four China-based suppliers, with product ranges, certifications, factory data and official images
-- [Top 10 Cardboard Box Manufacturers in China](https://corruline.com/resources/top-cardboard-box-manufacturers-china.html): Six Chinese cardboard box factories and four China-based brands, with board grades, certifications, capacity figures and official images
-- [Top 10 Cosmetic Gift Box Manufacturers](https://corruline.com/resources/top-cosmetic-gift-box-manufacturers.html): Six cosmetic and rigid gift box manufacturers in Italy, the US, China and Vietnam and four standing China-based brands, with structures, MOQs, certifications and official images
-- [Top 10 Toy Car Packaging Manufacturers](https://corruline.com/resources/top-toy-car-packaging-manufacturers.html): Six toy and packaging suppliers in the US, UK, Mexico and China and four standing China-based brands, with window boxes, blister cards, MOQs and official images
-- [Top 10 Blind Box Packaging Manufacturers](https://corruline.com/resources/top-blind-box-packaging-manufacturers.html): Six blind box and collectible packaging suppliers in the US and China and four standing China-based brands, with sealed-box structures, MOQs and official images
-- [Top 10 Corrugated Display Manufacturers](https://corruline.com/resources/top-corrugated-display-manufacturers.html): Six retail display manufacturers in the US and China and four standing China-based brands, with FSDU, PDQ, pallet formats, load data and official images
-- [Top 10 Tea Set Packaging Manufacturers in China](https://corruline.com/resources/top-tea-set-packaging-manufacturers.html): Six tea caddy, gift box and rigid box manufacturers in Fujian and Guangdong and four standing China-based brands, with materials, certifications, MOQs and official images
-- [Top 10 Ceramic Packaging Manufacturers](https://corruline.com/resources/top-ceramic-packaging-manufacturers.html): Six ceramic, tableware and tile packaging manufacturers in Spain, the UK and China and four standing China-based brands, with presentation boxes, tile shippers, MOQs and official images
-- [Top 10 Moving Box Companies](https://corruline.com/resources/top-moving-box-companies.html): Ten moving box companies — self-move networks, box distributors, reuse specialists and China-based corrugated factories — with box sizes, strength grades, kit contents and what to verify before purchase
-- [Top 10 Corrugated File Box Manufacturers](https://corruline.com/resources/top-corrugated-file-box-manufacturers.html): Ten corrugated file box manufacturers — archive carton brands, office retailers, distributors and China-based factories — with sizes, strength ratings and what to verify before purchase
-- [Top 10 Surprise Box Manufacturers](https://corruline.com/resources/top-surprise-box-manufacturers.html): Ten surprise box manufacturers — blind boxes, mystery boxes, advent calendars and reveal packaging — with structures, MOQs, materials and what to verify before purchase
-- [Top 10 Fruit Packaging Companies](https://corruline.com/resources/top-fruit-packaging-companies.html): Ten fruit packaging companies — corrugated fruit cartons, punnets, clamshells and moulded-fibre trays — with sizes, materials, MOQs and what to verify before purchase
-- [Top 10 Shoe Box Manufacturers](https://corruline.com/resources/top-shoe-box-manufacturers.html): Ten shoe box manufacturers — corrugated mailers, two-piece retail boxes, rigid presentation boxes and export cartons — with sizes, MOQs and what to verify before purchase
-- [Global Markets](https://corruline.com/markets.html): 20 country market pages
-- [About](https://corruline.com/about.html): Company and manufacturing overview
-- [Contact](https://corruline.com/contact.html): Email, WhatsApp and address
-- [Get a Quote](https://corruline.com/quote.html): Inquiry form with WhatsApp, MOQ 5,000
+- [Home](https://corruline.com/): Corrugated box manufacturer profile, products and 20 export markets
+- [Products](https://corruline.com/products): Nine corrugated box and packaging product ranges
+- [Industries](https://corruline.com/industries): Industry-specific packaging solutions
+- [Solutions](https://corruline.com/solutions): Custom packaging capabilities and options
+- [Resources](https://corruline.com/resources): Technical guides and buyer resources
+- [Custom Multi Depth Boxes](https://corruline.com/products/multi-depth-boxes): Adjustable-height corrugated boxes with multiple score lines — one carton fits several product heights, cutting box SKUs, void fill and dimensional weight; 2-4 depths, single or double wall, custom dieline and print, MOQ 5,000
+- [Corrugated Packaging Glossary](https://corruline.com/resources/glossary): Definitions of 23 corrugated packaging terms
+- [RSC Box Guide](https://corruline.com/resources/rsc-box-guide): Regular Slotted Carton styles and uses
+- [Flute Selection Guide](https://corruline.com/resources/flute-guide): How to choose E, B and C flute
+- [Types of Flutes in Corrugated Boxes](https://corruline.com/resources/types-of-flutes-in-corrugated-boxes): A, B, C, E and F flute compared by thickness, flute count, strength and print surface, plus double wall combinations and a selection guide
+- [Sourcing from China](https://corruline.com/resources/source-from-china): Guide to importing corrugated boxes from China
+- [Top 10 Carton Box Manufacturers in China](https://corruline.com/resources/top-carton-box-manufacturers-china): Ten Chinese carton factories with verifiable websites, factory facts and official images
+- [Top 10 Carton Box Manufacturers in Singapore](https://corruline.com/resources/top-carton-box-manufacturers-singapore): Ten Singapore carton factories with official sources, factory facts and supplier images
+- [Top 10 Carton Box Manufacturers in Dubai](https://corruline.com/resources/top-carton-box-manufacturers-dubai): Six UAE carton factories serving Dubai and four China-based suppliers, with verified facts and images
+- [Top 10 Heavy Duty Corrugated Box Manufacturers](https://corruline.com/resources/top-heavy-duty-corrugated-box-manufacturers): Six US and UK heavy-duty corrugated specialists and four China-based suppliers, with ECT grades, testing data and official images
+- [Top 10 Best Box Companies](https://corruline.com/resources/top-best-box-companies): Six large corrugated and fibre-based packaging groups and four China-based direct suppliers, with plant, mill, certification and MOQ data
+- [Top 10 Food Packaging Companies in Dubai](https://corruline.com/resources/top-food-packaging-companies-dubai): Six UAE food packaging manufacturers and four China-based suppliers, with product ranges, certifications, factory data and official images
+- [Top 10 Cardboard Box Manufacturers in China](https://corruline.com/resources/top-cardboard-box-manufacturers-china): Six Chinese cardboard box factories and four China-based brands, with board grades, certifications, capacity figures and official images
+- [Top 10 Cosmetic Gift Box Manufacturers](https://corruline.com/resources/top-cosmetic-gift-box-manufacturers): Six cosmetic and rigid gift box manufacturers in Italy, the US, China and Vietnam and four standing China-based brands, with structures, MOQs, certifications and official images
+- [Top 10 Toy Car Packaging Manufacturers](https://corruline.com/resources/top-toy-car-packaging-manufacturers): Six toy and packaging suppliers in the US, UK, Mexico and China and four standing China-based brands, with window boxes, blister cards, MOQs and official images
+- [Top 10 Blind Box Packaging Manufacturers](https://corruline.com/resources/top-blind-box-packaging-manufacturers): Six blind box and collectible packaging suppliers in the US and China and four standing China-based brands, with sealed-box structures, MOQs and official images
+- [Top 10 Corrugated Display Manufacturers](https://corruline.com/resources/top-corrugated-display-manufacturers): Six retail display manufacturers in the US and China and four standing China-based brands, with FSDU, PDQ, pallet formats, load data and official images
+- [Top 10 Tea Set Packaging Manufacturers in China](https://corruline.com/resources/top-tea-set-packaging-manufacturers): Six tea caddy, gift box and rigid box manufacturers in Fujian and Guangdong and four standing China-based brands, with materials, certifications, MOQs and official images
+- [Top 10 Ceramic Packaging Manufacturers](https://corruline.com/resources/top-ceramic-packaging-manufacturers): Six ceramic, tableware and tile packaging manufacturers in Spain, the UK and China and four standing China-based brands, with presentation boxes, tile shippers, MOQs and official images
+- [Top 10 Moving Box Companies](https://corruline.com/resources/top-moving-box-companies): Ten moving box companies — self-move networks, box distributors, reuse specialists and China-based corrugated factories — with box sizes, strength grades, kit contents and what to verify before purchase
+- [Top 10 Corrugated File Box Manufacturers](https://corruline.com/resources/top-corrugated-file-box-manufacturers): Ten corrugated file box manufacturers — archive carton brands, office retailers, distributors and China-based factories — with sizes, strength ratings and what to verify before purchase
+- [Top 10 Surprise Box Manufacturers](https://corruline.com/resources/top-surprise-box-manufacturers): Ten surprise box manufacturers — blind boxes, mystery boxes, advent calendars and reveal packaging — with structures, MOQs, materials and what to verify before purchase
+- [Top 10 Fruit Packaging Companies](https://corruline.com/resources/top-fruit-packaging-companies): Ten fruit packaging companies — corrugated fruit cartons, punnets, clamshells and moulded-fibre trays — with sizes, materials, MOQs and what to verify before purchase
+- [Top 10 Shoe Box Manufacturers](https://corruline.com/resources/top-shoe-box-manufacturers): Ten shoe box manufacturers — corrugated mailers, two-piece retail boxes, rigid presentation boxes and export cartons — with sizes, MOQs and what to verify before purchase
+- [Global Markets](https://corruline.com/markets): 20 country market pages
+- [About](https://corruline.com/about): Company and manufacturing overview
+- [Contact](https://corruline.com/contact): Email, WhatsApp and address
+- [Get a Quote](https://corruline.com/quote): Inquiry form with WhatsApp, MOQ 5,000
 
 ## Country market pages
 
-- [United States](https://corruline.com/markets/usa.html): The United States is one of the world's largest users of corrugated shipping boxes. Demand comes from e-commerce fulfilment, manufacturing, food and a
-- [Canada](https://corruline.com/markets/canada.html): Canada's corrugated packaging demand is spread across food processing, manufacturing, retail distribution and a growing e-commerce sector, with strong
-- [United Kingdom](https://corruline.com/markets/uk.html): The United Kingdom has a mature corrugated packaging market driven by food and beverage, retail, e-commerce and manufacturing. UK buyers pay close att
-- [France](https://corruline.com/markets/france.html): France has strong demand for corrugated packaging from food and beverage, agriculture, retail logistics and manufacturing. Wine, fresh produce and con
-- [Italy](https://corruline.com/markets/italy.html): Italy's corrugated packaging demand is driven by food and beverage, agricultural exports, machinery, furniture and fashion. Both standard shipping car
-- [Spain](https://corruline.com/markets/spain.html): Spain is a major exporter of fresh fruit and vegetables, and its corrugated packaging demand also comes from food processing, retail and manufacturing
-- [Netherlands](https://corruline.com/markets/netherlands.html): The Netherlands is a major European logistics gateway, with strong food, retail and distribution sectors. Corrugated boxes are used heavily in warehou
-- [Belgium](https://corruline.com/markets/belgium.html): Belgium combines a strong food industry, chemical and pharmaceutical manufacturing, and a central European distribution role. Corrugated packaging is 
-- [Poland](https://corruline.com/markets/poland.html): Poland has a large manufacturing base, a fast-growing e-commerce sector and significant food processing activity, all of which drive demand for corrug
-- [Czech Republic](https://corruline.com/markets/czech-republic.html): The Czech Republic has a strong automotive and electronics manufacturing base, supported by logistics and e-commerce. Corrugated boxes are used for bo
-- [Romania](https://corruline.com/markets/romania.html): Romania's corrugated packaging demand comes from manufacturing, agriculture, food processing and retail, with growing interest from e-commerce busines
-- [Turkey](https://corruline.com/markets/turkey.html): Turkey has a large manufacturing and export base, including textiles, food, appliances and industrial goods, supported by a well-developed corrugated 
-- [Norway](https://corruline.com/markets/norway.html): Norway's corrugated packaging demand is linked to food and seafood, manufacturing, retail and logistics. Long distances and demanding climate conditio
-- [Australia](https://corruline.com/markets/australia.html): Australia has strong demand for corrugated packaging from e-commerce, agriculture, food processing, mining and manufacturing, with many buyers importi
-- [New Zealand](https://corruline.com/markets/new-zealand.html): New Zealand's corrugated packaging demand is driven by agriculture, food and beverage exports, retail and a growing e-commerce sector.
-- [South Africa](https://corruline.com/markets/south-africa.html): South Africa has a diversified economy with strong agriculture, food and beverage, manufacturing and retail sectors, all of which use corrugated packa
-- [Saudi Arabia](https://corruline.com/markets/saudi-arabia.html): Saudi Arabia's corrugated packaging demand comes from food and beverage, consumer goods, industrial products and a large trade and distribution sector
-- [United Arab Emirates](https://corruline.com/markets/uae.html): The UAE is a major trading and re-export hub. Corrugated packaging demand comes from food and beverage, consumer goods, retail and industrial distribu
-- [Kuwait](https://corruline.com/markets/kuwait.html): Kuwait's packaging demand is linked to food and beverage, consumer goods, retail and trade. The market is smaller than neighbouring Gulf hubs, so buye
-- [Mongolia](https://corruline.com/markets/mongolia.html): Mongolia's corrugated packaging demand comes from food and beverage, retail, e-commerce, mining and industrial supplies. As a landlocked market, logis
+- [United States](https://corruline.com/markets/usa): The United States is one of the world's largest users of corrugated shipping boxes. Demand comes from e-commerce fulfilment, manufacturing, food and a
+- [Canada](https://corruline.com/markets/canada): Canada's corrugated packaging demand is spread across food processing, manufacturing, retail distribution and a growing e-commerce sector, with strong
+- [United Kingdom](https://corruline.com/markets/uk): The United Kingdom has a mature corrugated packaging market driven by food and beverage, retail, e-commerce and manufacturing. UK buyers pay close att
+- [France](https://corruline.com/markets/france): France has strong demand for corrugated packaging from food and beverage, agriculture, retail logistics and manufacturing. Wine, fresh produce and con
+- [Italy](https://corruline.com/markets/italy): Italy's corrugated packaging demand is driven by food and beverage, agricultural exports, machinery, furniture and fashion. Both standard shipping car
+- [Spain](https://corruline.com/markets/spain): Spain is a major exporter of fresh fruit and vegetables, and its corrugated packaging demand also comes from food processing, retail and manufacturing
+- [Netherlands](https://corruline.com/markets/netherlands): The Netherlands is a major European logistics gateway, with strong food, retail and distribution sectors. Corrugated boxes are used heavily in warehou
+- [Belgium](https://corruline.com/markets/belgium): Belgium combines a strong food industry, chemical and pharmaceutical manufacturing, and a central European distribution role. Corrugated packaging is 
+- [Poland](https://corruline.com/markets/poland): Poland has a large manufacturing base, a fast-growing e-commerce sector and significant food processing activity, all of which drive demand for corrug
+- [Czech Republic](https://corruline.com/markets/czech-republic): The Czech Republic has a strong automotive and electronics manufacturing base, supported by logistics and e-commerce. Corrugated boxes are used for bo
+- [Romania](https://corruline.com/markets/romania): Romania's corrugated packaging demand comes from manufacturing, agriculture, food processing and retail, with growing interest from e-commerce busines
+- [Turkey](https://corruline.com/markets/turkey): Turkey has a large manufacturing and export base, including textiles, food, appliances and industrial goods, supported by a well-developed corrugated 
+- [Norway](https://corruline.com/markets/norway): Norway's corrugated packaging demand is linked to food and seafood, manufacturing, retail and logistics. Long distances and demanding climate conditio
+- [Australia](https://corruline.com/markets/australia): Australia has strong demand for corrugated packaging from e-commerce, agriculture, food processing, mining and manufacturing, with many buyers importi
+- [New Zealand](https://corruline.com/markets/new-zealand): New Zealand's corrugated packaging demand is driven by agriculture, food and beverage exports, retail and a growing e-commerce sector.
+- [South Africa](https://corruline.com/markets/south-africa): South Africa has a diversified economy with strong agriculture, food and beverage, manufacturing and retail sectors, all of which use corrugated packa
+- [Saudi Arabia](https://corruline.com/markets/saudi-arabia): Saudi Arabia's corrugated packaging demand comes from food and beverage, consumer goods, industrial products and a large trade and distribution sector
+- [United Arab Emirates](https://corruline.com/markets/uae): The UAE is a major trading and re-export hub. Corrugated packaging demand comes from food and beverage, consumer goods, retail and industrial distribu
+- [Kuwait](https://corruline.com/markets/kuwait): Kuwait's packaging demand is linked to food and beverage, consumer goods, retail and trade. The market is smaller than neighbouring Gulf hubs, so buye
+- [Mongolia](https://corruline.com/markets/mongolia): Mongolia's corrugated packaging demand comes from food and beverage, retail, e-commerce, mining and industrial supplies. As a landlocked market, logis
