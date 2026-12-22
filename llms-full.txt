@@ -54,6 +54,10 @@ A, B, C, E and F flute compared by thickness, flute count, strength and print su
 URL: https://corruline.com/resources/measure-corrugated-box
 Internal vs external dimensions, the external = internal + 2t board caliper formula, worked flute conversions, an interactive converter and an RFQ template
 
+## ECT Rating Chart: 32 / 40 / 44 ECT
+URL: https://corruline.com/resources/ect-rating-chart
+What 32, 40 and 44 ECT mean in lb/in and kN/m, burst duty classes, Box Maker's Certificate limits and a side-by-side McKee stacking comparison
+
 ## Sourcing from China
 URL: https://corruline.com/resources/source-from-china
 Guide to importing corrugated boxes from China

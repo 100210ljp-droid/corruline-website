@@ -8,6 +8,7 @@ from heavy_duty_top10_article import FAQ as HEAVY_DUTY_TOP10_FAQ
 from best_box_top10_article import FAQ as BEST_BOX_TOP10_FAQ
 from flute_types_article import FAQ as FLUTE_TYPES_FAQ
 from measure_box_article import FAQ as MEASURE_BOX_FAQ
+from ect_rating_article import FAQ as ECT_RATING_FAQ
 from food_dubai_top10_article import FAQ as FOOD_DUBAI_TOP10_FAQ
 from cardboard_china_top10_article import FAQ as CARDBOARD_CHINA_TOP10_FAQ
 from cosmetic_gift_box_top10_article import FAQ as COSMETIC_GIFT_BOX_TOP10_FAQ
@@ -870,6 +871,18 @@ ARTICLES = [
         "date_published": "2026-12-22",
         "date_modified": "2026-12-22",
         "itemlist": True
+    },
+    {
+        "slug": "ect-rating-chart",
+        "title": "ECT Rating Chart: What 32/40/44 ECT Actually Means",
+        "meta": "Decode 32, 40 and 44 ECT ratings: lb/in to kN/m conversion, burst duty classes, Box Maker's Certificate limits, a full ECT chart and an interactive 32/40/44 stacking comparison.",
+        "image": "quality-testing.png",
+        "intro": "32, 40 and 44 ECT are board edge-crush values, not box weight limits. This chart explains what each grade measures, how it maps to metric units and burst classes, and which grade fits your load.",
+        "sections": [],
+        "faq": ECT_RATING_FAQ,
+        "custom_builder": "ect_rating",
+        "date_published": "2026-12-22",
+        "date_modified": "2026-12-22"
     }
 ]
 
