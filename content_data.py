@@ -10,6 +10,7 @@ from flute_types_article import FAQ as FLUTE_TYPES_FAQ
 from measure_box_article import FAQ as MEASURE_BOX_FAQ
 from ect_rating_article import FAQ as ECT_RATING_FAQ
 from wall_strength_article import FAQ as WALL_STRENGTH_FAQ
+from box_size_chart_article import FAQ as BOX_SIZE_CHART_FAQ
 from food_dubai_top10_article import FAQ as FOOD_DUBAI_TOP10_FAQ
 from cardboard_china_top10_article import FAQ as CARDBOARD_CHINA_TOP10_FAQ
 from cosmetic_gift_box_top10_article import FAQ as COSMETIC_GIFT_BOX_TOP10_FAQ
@@ -894,6 +895,18 @@ ARTICLES = [
         "sections": [],
         "faq": WALL_STRENGTH_FAQ,
         "custom_builder": "wall_strength",
+        "date_published": "2026-12-23",
+        "date_modified": "2026-12-23"
+    },
+    {
+        "slug": "corrugated-box-size-chart",
+        "title": "Corrugated Box Size Chart: Common Sizes and When to Use Them",
+        "meta": "Common corrugated box sizes in inches and mm with when to use each, board grade starting points, pallet fit and an interactive size matcher.",
+        "image": "shipping-boxes.png",
+        "intro": "From 4 x 4 x 4 in small-parts cartons to 600 x 400 x 400 mm export boxes, this chart maps common stock sizes to real applications, board grades and pallet patterns.",
+        "sections": [],
+        "faq": BOX_SIZE_CHART_FAQ,
+        "custom_builder": "box_size_chart",
         "date_published": "2026-12-23",
         "date_modified": "2026-12-23"
     }

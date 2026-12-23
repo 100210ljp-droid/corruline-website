@@ -62,6 +62,10 @@ What 32, 40 and 44 ECT mean in lb/in and kN/m, burst duty classes, Box Maker's C
 URL: https://corruline.com/resources/single-vs-double-wall-weight-capacity
 Certified gross weight and stacking capacity by board grade for single and double wall boxes, with a side-by-side board checker
 
+## Corrugated Box Size Chart
+URL: https://corruline.com/resources/corrugated-box-size-chart
+Common stock sizes in inches and mm with applications, board suggestions, pallet-fit rules and an interactive size matcher
+
 ## Sourcing from China
 URL: https://corruline.com/resources/source-from-china
 Guide to importing corrugated boxes from China

@@ -28,6 +28,7 @@
 - [How to Measure a Corrugated Box](https://corruline.com/resources/measure-corrugated-box): Internal vs external dimensions, the external = internal + 2t board caliper formula, worked flute conversions, an interactive converter and an RFQ template
 - [ECT Rating Chart: 32 / 40 / 44 ECT](https://corruline.com/resources/ect-rating-chart): What 32, 40 and 44 ECT mean in lb/in and kN/m, burst duty classes, Box Maker's Certificate limits and a side-by-side McKee stacking comparison
 - [Single Wall vs Double Wall Weight Capacity](https://corruline.com/resources/single-vs-double-wall-weight-capacity): Certified gross weight and stacking capacity by board grade for single and double wall boxes, with a side-by-side board checker
+- [Corrugated Box Size Chart](https://corruline.com/resources/corrugated-box-size-chart): Common stock sizes in inches and mm with applications, board suggestions, pallet-fit rules and an interactive size matcher
 - [Sourcing from China](https://corruline.com/resources/source-from-china): Guide to importing corrugated boxes from China
 - [Top 10 Carton Box Manufacturers in China](https://corruline.com/resources/top-carton-box-manufacturers-china): Ten Chinese carton factories with verifiable websites, factory facts and official images
 - [Top 10 Carton Box Manufacturers in Singapore](https://corruline.com/resources/top-carton-box-manufacturers-singapore): Ten Singapore carton factories with official sources, factory facts and supplier images
