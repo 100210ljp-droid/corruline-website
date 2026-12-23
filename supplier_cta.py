@@ -159,6 +159,14 @@ PITCHES = {
     "Arka": "Shipping sneakers DTC? Corruline makes one-piece shoe mailers built for parcel routes.",
     "NEWSTEP": "Sourcing rigid and corrugated shoe boxes? Corruline quotes both from one written spec.",
     "Alya Packaging": "Need export shoe boxes with matching master cartons? Corruline quotes the full set.",
+
+    # --- Top 10 mailer box manufacturers ---
+    "Packlane": "Testing a custom mailer before scaling? Corruline quotes production runs from 5,000 per design.",
+    "Packola": "Need two-sided digital print on mailers? Corruline matches your artwork and board grade.",
+    "noissue": "Want sustainable mailers with documented specs? Corruline quotes ECT, flute and inserts to your brief.",
+    "PackMojo": "Scaling from a small mailer trial? Corruline prices bulk die-cut mailers to your exact size.",
+    "Refine Packaging": "Need structural input on a subscription mailer? Corruline builds to your written spec.",
+    "The BoxMaker": "Running graphic-heavy REFT mailers? Corruline quotes board, print and inserts to your volume.",
 }
 
 _FALLBACK = "Need a comparable box? Send Corruline your size, board and print for a fast quote."
