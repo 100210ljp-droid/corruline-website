@@ -88,6 +88,103 @@ STOCK_MM = [
 ]
 
 
+
+DEFAULT_MATCHER_HEADING = 'Size matcher &amp; pallet-layer estimator'
+DEFAULT_MATCHER_INTRO = """<p>Enter your product dimensions and packing allowance. The tool calculates the recommended
+internal carton size, finds the nearest stock size that fits, estimates volumetric weight and
+shows how many cartons fit per layer on a chosen pallet in each orientation.</p>"""
+
+
+def size_matcher_widget(pfx='sz', match_fn='corrulineSizeMatch', copy_fn='corrulineSizeCopy',
+                        anchor='matcher', heading=None, intro=None, extra=''):
+    """Interactive size matcher reused on the size-chart guide and the homepage."""
+    tpl = """<h2 id="@@ANCHOR@@">@@HEADING@@</h2>
+@@INTRO@@
+<div class="answer-box">
+  <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+    <label>Product length (mm)<input id="@@PFX@@-l" type="number" min="20" max="2000" step="5" value="290"></label>
+    <label>Product width (mm)<input id="@@PFX@@-w" type="number" min="20" max="2000" step="5" value="190"></label>
+    <label>Product height (mm)<input id="@@PFX@@-h" type="number" min="20" max="2000" step="5" value="140"></label>
+    <label>Clearance per side (mm)<input id="@@PFX@@-cl" type="number" min="0" max="50" step="1" value="3"></label>
+    <label>Insert / padding per side (mm)<input id="@@PFX@@-in" type="number" min="0" max="50" step="1" value="0"></label>
+    <label>Board caliper t (mm)<select id="@@PFX@@-t">
+      <option value="1.4">E flute (~1.4 mm)</option>
+      <option value="2.8">B flute (~2.8 mm)</option>
+      <option value="3.8" selected>C flute (~3.8 mm)</option>
+      <option value="6.5">BC double wall (~6.5 mm)</option>
+    </select></label>
+    <label>Pallet footprint<select id="@@PFX@@-pal">
+      <option value="1200x800" selected>EUR 1200 x 800 mm</option>
+      <option value="1200x1000">ISO 1200 x 1000 mm</option>
+      <option value="1219x1016">US GMA 1219 x 1016 mm</option>
+      <option value="none">No pallet check</option>
+    </select></label>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-primary" type="button" onclick="@@MATCH@@()">Match size</button>
+    <button class="btn btn-outline" type="button" onclick="@@COPY@@()">Copy size brief</button>
+  </div>
+  <div id="@@PFX@@-out" style="margin-top:16px;line-height:1.7"></div>
+  <p class="disclaimer" style="margin-top:10px">Pallet-layer estimate uses simple grid packing of outside base dimensions with no mixed orientations, overhang or container height constraint. Confirm pallet pattern, board grade, tolerances and physical fit on a sample before production.</p>@@EXTRA@@
+</div>
+<script>
+var CORRULINE_STOCK_MM = @@STOCK@@;
+function @@MATCH@@(){
+  var pL=parseFloat(document.getElementById('@@PFX@@-l').value)||290,
+      pW=parseFloat(document.getElementById('@@PFX@@-w').value)||190,
+      pH=parseFloat(document.getElementById('@@PFX@@-h').value)||140,
+      cl=parseFloat(document.getElementById('@@PFX@@-cl').value)||0,
+      ins=parseFloat(document.getElementById('@@PFX@@-in').value)||0,
+      t=parseFloat(document.getElementById('@@PFX@@-t').value)||3.8,
+      pal=document.getElementById('@@PFX@@-pal').value;
+  var allow=2*(cl+ins);
+  var iL=pL+allow, iW=pW+allow, iH=pH+allow;
+  if(iL<iW){var tmp=iL;iL=iW;iW=tmp;}
+  var oL=iL+2*t, oW=iW+2*t, oH=iH+2*t;
+  var volAir=(oL/10)*(oW/10)*(oH/10)/5000, volRoad=(oL/10)*(oW/10)*(oH/10)/8000;
+  var fit=null;
+  CORRULINE_STOCK_MM.forEach(function(s){
+    var dims=[s[1],s[2],s[3]].sort(function(a,b){return b-a;});
+    if(dims[0]>=iL && dims[1]>=iW && dims[2]>=iH && (!fit || (s[1]*s[2]*s[3])<(fit[1]*fit[2]*fit[3]))) fit=s;
+  });
+  var palText='';
+  if(pal!=='none'){
+    var pp=pal.split('x'), pA=parseFloat(pp[0]), pB=parseFloat(pp[1]);
+    var nA=Math.floor(pA/oL)*Math.floor(pB/oW);
+    var nB=Math.floor(pA/oW)*Math.floor(pB/oL);
+    var best=Math.max(nA,nB);
+    palText='<br><strong>Pallet layers:</strong> '+nA+' per layer (standard) / '+nB+' per layer (rotated) &rarr; best <strong>'+best+'</strong> cartons per layer on '+pA+' x '+pB+' mm';
+  }
+  var stockText=fit ? 'Nearest fitting stock size: <strong>'+fit[0]+'</strong>' : 'No listed stock size fits &mdash; specify a <strong>custom internal size</strong>';
+  var brief='Product '+pL+' x '+pW+' x '+pH+' mm; clearance '+cl+' mm/side; insert '+ins+' mm/side; board t='+t+
+    ' mm. Recommended internal '+iL.toFixed(0)+' x '+iW.toFixed(0)+' x '+iH.toFixed(0)+' mm; external approx. '+
+    oL.toFixed(1)+' x '+oW.toFixed(1)+' x '+oH.toFixed(1)+' mm. '+stockText.replace(/<[^>]+>/g,'')+
+    '. Volumetric weight ~'+volAir.toFixed(2)+' kg @5000. MOQ 5,000 units per design.';
+  document.getElementById('@@PFX@@-out').innerHTML=
+    '<div class="answer-box" style="background:#f7f4ee;margin:0"><strong>Recommended internal size:</strong> '+
+    '<span style="font-size:21px;font-weight:700;color:var(--navy)">'+iL.toFixed(0)+' &times; '+iW.toFixed(0)+' &times; '+iH.toFixed(0)+' mm</span><br>'+
+    '<strong>Estimated external size:</strong> '+oL.toFixed(1)+' &times; '+oW.toFixed(1)+' &times; '+oH.toFixed(1)+' mm<br>'+
+    stockText+'<br>'+
+    '<strong>Volumetric weight:</strong> ~'+volAir.toFixed(2)+' kg (@5000) / ~'+volRoad.toFixed(2)+' kg (@8000)'+palText+
+    '<br><code style="display:block;white-space:pre-wrap;font-size:12px;margin-top:10px" id="@@PFX@@-brief">'+brief+'</code></div>';
+}
+function @@COPY@@(){
+  var el=document.getElementById('@@PFX@@-brief'); if(!el){@@MATCH@@();el=document.getElementById('@@PFX@@-brief');}
+  if(navigator.clipboard){navigator.clipboard.writeText(el.textContent);}
+}
+@@MATCH@@();
+</script>"""
+    return (tpl
+            .replace('@@PFX@@', pfx)
+            .replace('@@MATCH@@', match_fn)
+            .replace('@@COPY@@', copy_fn)
+            .replace('@@ANCHOR@@', anchor)
+            .replace('@@HEADING@@', heading or DEFAULT_MATCHER_HEADING)
+            .replace('@@INTRO@@', intro if intro is not None else DEFAULT_MATCHER_INTRO)
+            .replace('@@EXTRA@@', ('\n' + extra) if extra else '')
+            .replace('@@STOCK@@', json.dumps(STOCK_MM)))
+
+
 def build_body(prefix, esc):
     e = esc
 
@@ -198,85 +295,7 @@ on the carrier and service. For a 40 x 30 x 25 cm box: 30,000 &divide; 5000 = <s
 and 30,000 &divide; 8000 = <strong>3.75 kg</strong>. Trimming 2-3 cm from each axis reduces both
 void fill and billable volume across every shipment.</p>"""
 
-    calculator = """
-<h2 id="matcher">Size matcher &amp; pallet-layer estimator</h2>
-<p>Enter your product dimensions and packing allowance. The tool calculates the recommended
-internal carton size, finds the nearest stock size that fits, estimates volumetric weight and
-shows how many cartons fit per layer on a chosen pallet in each orientation.</p>
-<div class="answer-box">
-  <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
-    <label>Product length (mm)<input id="sz-l" type="number" min="20" max="2000" step="5" value="290"></label>
-    <label>Product width (mm)<input id="sz-w" type="number" min="20" max="2000" step="5" value="190"></label>
-    <label>Product height (mm)<input id="sz-h" type="number" min="20" max="2000" step="5" value="140"></label>
-    <label>Clearance per side (mm)<input id="sz-cl" type="number" min="0" max="50" step="1" value="3"></label>
-    <label>Insert / padding per side (mm)<input id="sz-in" type="number" min="0" max="50" step="1" value="0"></label>
-    <label>Board caliper t (mm)<select id="sz-t">
-      <option value="1.4">E flute (~1.4 mm)</option>
-      <option value="2.8">B flute (~2.8 mm)</option>
-      <option value="3.8" selected>C flute (~3.8 mm)</option>
-      <option value="6.5">BC double wall (~6.5 mm)</option>
-    </select></label>
-    <label>Pallet footprint<select id="sz-pal">
-      <option value="1200x800" selected>EUR 1200 x 800 mm</option>
-      <option value="1200x1000">ISO 1200 x 1000 mm</option>
-      <option value="1219x1016">US GMA 1219 x 1016 mm</option>
-      <option value="none">No pallet check</option>
-    </select></label>
-  </div>
-  <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
-    <button class="btn btn-primary" type="button" onclick="corrulineSizeMatch()">Match size</button>
-    <button class="btn btn-outline" type="button" onclick="corrulineSizeCopy()">Copy size brief</button>
-  </div>
-  <div id="sz-out" style="margin-top:16px;line-height:1.7"></div>
-  <p class="disclaimer" style="margin-top:10px">Pallet-layer estimate uses simple grid packing of outside base dimensions with no mixed orientations, overhang or container height constraint. Confirm pallet pattern, board grade, tolerances and physical fit on a sample before production.</p>
-</div>
-<script>
-var CORRULINE_STOCK_MM = @@STOCK@@;
-function corrulineSizeMatch(){
-  var pL=parseFloat(document.getElementById('sz-l').value)||290,
-      pW=parseFloat(document.getElementById('sz-w').value)||190,
-      pH=parseFloat(document.getElementById('sz-h').value)||140,
-      cl=parseFloat(document.getElementById('sz-cl').value)||0,
-      ins=parseFloat(document.getElementById('sz-in').value)||0,
-      t=parseFloat(document.getElementById('sz-t').value)||3.8,
-      pal=document.getElementById('sz-pal').value;
-  var allow=2*(cl+ins);
-  var iL=pL+allow, iW=pW+allow, iH=pH+allow;
-  if(iL<iW){var tmp=iL;iL=iW;iW=tmp;}
-  var oL=iL+2*t, oW=iW+2*t, oH=iH+2*t;
-  var volAir=(oL/10)*(oW/10)*(oH/10)/5000, volRoad=(oL/10)*(oW/10)*(oH/10)/8000;
-  var fit=null;
-  CORRULINE_STOCK_MM.forEach(function(s){
-    var dims=[s[1],s[2],s[3]].sort(function(a,b){return b-a;});
-    if(dims[0]>=iL && dims[1]>=iW && dims[2]>=iH && (!fit || (s[1]*s[2]*s[3])<(fit[1]*fit[2]*fit[3]))) fit=s;
-  });
-  var palText='';
-  if(pal!=='none'){
-    var pp=pal.split('x'), pA=parseFloat(pp[0]), pB=parseFloat(pp[1]);
-    var nA=Math.floor(pA/oL)*Math.floor(pB/oW);
-    var nB=Math.floor(pA/oW)*Math.floor(pB/oL);
-    var best=Math.max(nA,nB);
-    palText='<br><strong>Pallet layers:</strong> '+nA+' per layer (standard) / '+nB+' per layer (rotated) &rarr; best <strong>'+best+'</strong> cartons per layer on '+pA+' x '+pB+' mm';
-  }
-  var stockText=fit ? 'Nearest fitting stock size: <strong>'+fit[0]+'</strong>' : 'No listed stock size fits &mdash; specify a <strong>custom internal size</strong>';
-  var brief='Product '+pL+' x '+pW+' x '+pH+' mm; clearance '+cl+' mm/side; insert '+ins+' mm/side; board t='+t+
-    ' mm. Recommended internal '+iL.toFixed(0)+' x '+iW.toFixed(0)+' x '+iH.toFixed(0)+' mm; external approx. '+
-    oL.toFixed(1)+' x '+oW.toFixed(1)+' x '+oH.toFixed(1)+' mm. '+stockText.replace(/<[^>]+>/g,'')+
-    '. Volumetric weight ~'+volAir.toFixed(2)+' kg @5000. MOQ 5,000 units per design.';
-  document.getElementById('sz-out').innerHTML=
-    '<div class="answer-box" style="background:#f7f4ee;margin:0"><strong>Recommended internal size:</strong> '+
-    '<span style="font-size:21px;font-weight:700;color:var(--navy)">'+iL.toFixed(0)+' &times; '+iW.toFixed(0)+' &times; '+iH.toFixed(0)+' mm</span><br>'+
-    '<strong>Estimated external size:</strong> '+oL.toFixed(1)+' &times; '+oW.toFixed(1)+' &times; '+oH.toFixed(1)+' mm<br>'+
-    stockText+'<br>'+
-    '<strong>Volumetric weight:</strong> ~'+volAir.toFixed(2)+' kg (@5000) / ~'+volRoad.toFixed(2)+' kg (@8000)'+palText+
-    '<br><code style="display:block;white-space:pre-wrap;font-size:12px;margin-top:10px" id="sz-brief">'+brief+'</code></div>';
-}
-function corrulineSizeCopy(){
-  var el=document.getElementById('sz-brief'); if(!el){corrulineSizeMatch();el=document.getElementById('sz-brief');}
-  if(navigator.clipboard){navigator.clipboard.writeText(el.textContent);}
-}
-corrulineSizeMatch();
-</script>""".replace("@@STOCK@@", json.dumps(STOCK_MM))
+    calculator = size_matcher_widget()
 
     choose = """
 <h2 id="choose">How to pick the right size in 6 steps</h2>

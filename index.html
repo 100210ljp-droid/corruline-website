@@ -36,6 +36,7 @@
     <div class="hero-actions">
       <a class="btn btn-primary" href="quote">Get a Corrugated Box Quote</a>
       <a class="btn btn-ghost" href="products">Browse Products</a>
+      <a class="btn btn-ghost" href="#size-matcher">Find My Box Size</a>
     </div>
     <div class="hero-proof">
       <div><strong>5,000</strong><span>Units MOQ per design</span></div>
@@ -145,6 +146,91 @@ corrulineEstimate();
   <article class="card"><h3><a href="resources/cost-factors">Understand the price</a></h3><p>How board, tooling, print and freight move when your order grows from 5,000 to 50,000 units.</p><a class="link-arrow" href="resources/cost-factors">Cost factors</a></article>
   <article class="card"><h3><a href="resources/source-from-china">Verify the factory</a></h3><p>Documents, samples, inspection points and export terms to check before paying a deposit.</p><a class="link-arrow" href="resources/source-from-china">Sourcing guide</a></article>
 </div></div></section>
+
+<section class="tint" id="size-matcher"><div class="container"><div class="section-head">
+  <span class="eyebrow">Free sizing tool</span>
+  <h2>Find the right carton size for your product</h2>
+  <p>Enter your product dimensions and packing allowance to get a recommended internal size,
+  the nearest matching stock carton, estimated volumetric weight and cartons per pallet layer.</p>
+</div>
+<h2 id="size-matcher-tool">Size matcher &amp; pallet-layer estimator</h2>
+<p>Use this quick checker before sending an inquiry, or share the copied size brief with our team.</p>
+<div class="answer-box">
+  <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+    <label>Product length (mm)<input id="hsz-l" type="number" min="20" max="2000" step="5" value="290"></label>
+    <label>Product width (mm)<input id="hsz-w" type="number" min="20" max="2000" step="5" value="190"></label>
+    <label>Product height (mm)<input id="hsz-h" type="number" min="20" max="2000" step="5" value="140"></label>
+    <label>Clearance per side (mm)<input id="hsz-cl" type="number" min="0" max="50" step="1" value="3"></label>
+    <label>Insert / padding per side (mm)<input id="hsz-in" type="number" min="0" max="50" step="1" value="0"></label>
+    <label>Board caliper t (mm)<select id="hsz-t">
+      <option value="1.4">E flute (~1.4 mm)</option>
+      <option value="2.8">B flute (~2.8 mm)</option>
+      <option value="3.8" selected>C flute (~3.8 mm)</option>
+      <option value="6.5">BC double wall (~6.5 mm)</option>
+    </select></label>
+    <label>Pallet footprint<select id="hsz-pal">
+      <option value="1200x800" selected>EUR 1200 x 800 mm</option>
+      <option value="1200x1000">ISO 1200 x 1000 mm</option>
+      <option value="1219x1016">US GMA 1219 x 1016 mm</option>
+      <option value="none">No pallet check</option>
+    </select></label>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-primary" type="button" onclick="corrulineHomeSizeMatch()">Match size</button>
+    <button class="btn btn-outline" type="button" onclick="corrulineHomeSizeCopy()">Copy size brief</button>
+  </div>
+  <div id="hsz-out" style="margin-top:16px;line-height:1.7"></div>
+  <p class="disclaimer" style="margin-top:10px">Pallet-layer estimate uses simple grid packing of outside base dimensions with no mixed orientations, overhang or container height constraint. Confirm pallet pattern, board grade, tolerances and physical fit on a sample before production.</p>
+<p style="margin-top:12px">Want the full imperial and metric charts? <a href="resources/corrugated-box-size-chart">Open the Corrugated Box Size Chart</a> or <a href="resources/measure-corrugated-box">learn how to measure internal vs external dimensions</a>.</p>
+</div>
+<script>
+var CORRULINE_STOCK_MM = [["200 x 150 x 100 mm", 200, 150, 100], ["250 x 200 x 150 mm", 250, 200, 150], ["300 x 200 x 150 mm", 300, 200, 150], ["300 x 200 x 200 mm", 300, 200, 200], ["350 x 250 x 200 mm", 350, 250, 200], ["400 x 300 x 250 mm", 400, 300, 250], ["450 x 350 x 300 mm", 450, 350, 300], ["500 x 400 x 350 mm", 500, 400, 350], ["600 x 400 x 400 mm", 600, 400, 400]];
+function corrulineHomeSizeMatch(){
+  var pL=parseFloat(document.getElementById('hsz-l').value)||290,
+      pW=parseFloat(document.getElementById('hsz-w').value)||190,
+      pH=parseFloat(document.getElementById('hsz-h').value)||140,
+      cl=parseFloat(document.getElementById('hsz-cl').value)||0,
+      ins=parseFloat(document.getElementById('hsz-in').value)||0,
+      t=parseFloat(document.getElementById('hsz-t').value)||3.8,
+      pal=document.getElementById('hsz-pal').value;
+  var allow=2*(cl+ins);
+  var iL=pL+allow, iW=pW+allow, iH=pH+allow;
+  if(iL<iW){var tmp=iL;iL=iW;iW=tmp;}
+  var oL=iL+2*t, oW=iW+2*t, oH=iH+2*t;
+  var volAir=(oL/10)*(oW/10)*(oH/10)/5000, volRoad=(oL/10)*(oW/10)*(oH/10)/8000;
+  var fit=null;
+  CORRULINE_STOCK_MM.forEach(function(s){
+    var dims=[s[1],s[2],s[3]].sort(function(a,b){return b-a;});
+    if(dims[0]>=iL && dims[1]>=iW && dims[2]>=iH && (!fit || (s[1]*s[2]*s[3])<(fit[1]*fit[2]*fit[3]))) fit=s;
+  });
+  var palText='';
+  if(pal!=='none'){
+    var pp=pal.split('x'), pA=parseFloat(pp[0]), pB=parseFloat(pp[1]);
+    var nA=Math.floor(pA/oL)*Math.floor(pB/oW);
+    var nB=Math.floor(pA/oW)*Math.floor(pB/oL);
+    var best=Math.max(nA,nB);
+    palText='<br><strong>Pallet layers:</strong> '+nA+' per layer (standard) / '+nB+' per layer (rotated) &rarr; best <strong>'+best+'</strong> cartons per layer on '+pA+' x '+pB+' mm';
+  }
+  var stockText=fit ? 'Nearest fitting stock size: <strong>'+fit[0]+'</strong>' : 'No listed stock size fits &mdash; specify a <strong>custom internal size</strong>';
+  var brief='Product '+pL+' x '+pW+' x '+pH+' mm; clearance '+cl+' mm/side; insert '+ins+' mm/side; board t='+t+
+    ' mm. Recommended internal '+iL.toFixed(0)+' x '+iW.toFixed(0)+' x '+iH.toFixed(0)+' mm; external approx. '+
+    oL.toFixed(1)+' x '+oW.toFixed(1)+' x '+oH.toFixed(1)+' mm. '+stockText.replace(/<[^>]+>/g,'')+
+    '. Volumetric weight ~'+volAir.toFixed(2)+' kg @5000. MOQ 5,000 units per design.';
+  document.getElementById('hsz-out').innerHTML=
+    '<div class="answer-box" style="background:#f7f4ee;margin:0"><strong>Recommended internal size:</strong> '+
+    '<span style="font-size:21px;font-weight:700;color:var(--navy)">'+iL.toFixed(0)+' &times; '+iW.toFixed(0)+' &times; '+iH.toFixed(0)+' mm</span><br>'+
+    '<strong>Estimated external size:</strong> '+oL.toFixed(1)+' &times; '+oW.toFixed(1)+' &times; '+oH.toFixed(1)+' mm<br>'+
+    stockText+'<br>'+
+    '<strong>Volumetric weight:</strong> ~'+volAir.toFixed(2)+' kg (@5000) / ~'+volRoad.toFixed(2)+' kg (@8000)'+palText+
+    '<br><code style="display:block;white-space:pre-wrap;font-size:12px;margin-top:10px" id="hsz-brief">'+brief+'</code></div>';
+}
+function corrulineHomeSizeCopy(){
+  var el=document.getElementById('hsz-brief'); if(!el){corrulineHomeSizeMatch();el=document.getElementById('hsz-brief');}
+  if(navigator.clipboard){navigator.clipboard.writeText(el.textContent);}
+}
+corrulineHomeSizeMatch();
+</script>
+</div></section>
 
 <section class="tint"><div class="container"><div class="cta-band">
   <div><h2>Ready to quote your corrugated boxes?</h2><p>Share your box dimensions, quantity and destination. MOQ 5,000 units per design.</p></div>

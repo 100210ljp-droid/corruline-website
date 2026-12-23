@@ -6,10 +6,12 @@ interactive estimators and verification checklists that other sites can cite.
 All URLs are emitted with .html and normalized to clean URLs by build_site.py.
 """
 
+from box_size_chart_article import size_matcher_widget
+
 MODULES = {}
 
 # ---------------------------------------------------------------------------
-# 1. HOME — interactive specification estimator (the only calculator on site)
+# 1. HOME — interactive specification estimator + size matcher
 # ---------------------------------------------------------------------------
 MODULES['index.html'] = '''
 <section class="tint"><div class="container"><div class="section-head">
@@ -65,6 +67,27 @@ corrulineEstimate();
   <article class="card"><h3><a href="resources/cost-factors.html">Understand the price</a></h3><p>How board, tooling, print and freight move when your order grows from 5,000 to 50,000 units.</p><a class="link-arrow" href="resources/cost-factors.html">Cost factors</a></article>
   <article class="card"><h3><a href="resources/source-from-china.html">Verify the factory</a></h3><p>Documents, samples, inspection points and export terms to check before paying a deposit.</p><a class="link-arrow" href="resources/source-from-china.html">Sourcing guide</a></article>
 </div></div></section>
+'''
+
+# Homepage size matcher: same stock data and algorithm as the size-chart guide,
+# with its own DOM prefix and function names so it never collides with the board estimator.
+MODULES['index.html'] += '''
+<section class="tint" id="size-matcher"><div class="container"><div class="section-head">
+  <span class="eyebrow">Free sizing tool</span>
+  <h2>Find the right carton size for your product</h2>
+  <p>Enter your product dimensions and packing allowance to get a recommended internal size,
+  the nearest matching stock carton, estimated volumetric weight and cartons per pallet layer.</p>
+</div>
+''' + size_matcher_widget(
+    pfx='hsz',
+    match_fn='corrulineHomeSizeMatch',
+    copy_fn='corrulineHomeSizeCopy',
+    anchor='size-matcher-tool',
+    heading='Size matcher &amp; pallet-layer estimator',
+    intro='<p>Use this quick checker before sending an inquiry, or share the copied size brief with our team.</p>',
+    extra='<p style="margin-top:12px">Want the full imperial and metric charts? <a href="resources/corrugated-box-size-chart.html">Open the Corrugated Box Size Chart</a> or <a href="resources/measure-corrugated-box.html">learn how to measure internal vs external dimensions</a>.</p>'
+) + '''
+</div></section>
 '''
 
 # ---------------------------------------------------------------------------

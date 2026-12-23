@@ -321,6 +321,7 @@ def home():
     <div class="hero-actions">
       <a class="btn btn-primary" href="%squote.html">Get a Corrugated Box Quote</a>
       <a class="btn btn-ghost" href="%sproducts.html">Browse Products</a>
+      <a class="btn btn-ghost" href="#size-matcher">Find My Box Size</a>
     </div>
     <div class="hero-proof">
       <div><strong>5,000</strong><span>Units MOQ per design</span></div>
