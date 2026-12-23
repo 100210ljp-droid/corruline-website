@@ -30,6 +30,7 @@
 - [Single Wall vs Double Wall Weight Capacity](https://corruline.com/resources/single-vs-double-wall-weight-capacity): Certified gross weight and stacking capacity by board grade for single and double wall boxes, with a side-by-side board checker
 - [Corrugated Box Size Chart](https://corruline.com/resources/corrugated-box-size-chart): Common stock sizes in inches and mm with applications, board suggestions, pallet-fit rules and an interactive size matcher
 - [How to Choose the Right Flute for Your Product](https://corruline.com/resources/how-to-choose-the-right-flute): Product-driven flute selection by weight, fragility, print, route and cube, with a decision flow, 12-category product matrix and interactive flute selector
+- [How Much Weight Can a Corrugated Box Hold?](https://corruline.com/resources/how-much-weight-can-a-corrugated-box-hold): Certified gross weight vs bottom-box stacking capacity by grade, time and humidity effects, four failure modes and a reverse calculator for maximum stack layers
 - [Sourcing from China](https://corruline.com/resources/source-from-china): Guide to importing corrugated boxes from China
 - [Top 10 Carton Box Manufacturers in China](https://corruline.com/resources/top-carton-box-manufacturers-china): Ten Chinese carton factories with verifiable websites, factory facts and official images
 - [Top 10 Carton Box Manufacturers in Singapore](https://corruline.com/resources/top-carton-box-manufacturers-singapore): Ten Singapore carton factories with official sources, factory facts and supplier images

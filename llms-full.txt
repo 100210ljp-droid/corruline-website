@@ -70,6 +70,10 @@ Common stock sizes in inches and mm with applications, board suggestions, pallet
 URL: https://corruline.com/resources/how-to-choose-the-right-flute
 Product-driven flute selection by weight, fragility, print, route and cube, with a decision flow, 12-category product matrix and interactive flute selector
 
+## How Much Weight Can a Corrugated Box Hold?
+URL: https://corruline.com/resources/how-much-weight-can-a-corrugated-box-hold
+Certified gross weight vs bottom-box stacking capacity by grade, time and humidity effects, four failure modes and a reverse calculator for maximum stack layers
+
 ## Sourcing from China
 URL: https://corruline.com/resources/source-from-china
 Guide to importing corrugated boxes from China

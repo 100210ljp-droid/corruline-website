@@ -12,6 +12,7 @@ from ect_rating_article import FAQ as ECT_RATING_FAQ
 from wall_strength_article import FAQ as WALL_STRENGTH_FAQ
 from box_size_chart_article import FAQ as BOX_SIZE_CHART_FAQ
 from choose_flute_article import FAQ as CHOOSE_FLUTE_FAQ
+from box_weight_capacity_article import FAQ as BOX_WEIGHT_CAPACITY_FAQ
 from food_dubai_top10_article import FAQ as FOOD_DUBAI_TOP10_FAQ
 from cardboard_china_top10_article import FAQ as CARDBOARD_CHINA_TOP10_FAQ
 from cosmetic_gift_box_top10_article import FAQ as COSMETIC_GIFT_BOX_TOP10_FAQ
@@ -920,6 +921,18 @@ ARTICLES = [
         "sections": [],
         "faq": CHOOSE_FLUTE_FAQ,
         "custom_builder": "choose_flute",
+        "date_published": "2026-12-23",
+        "date_modified": "2026-12-23"
+    },
+    {
+        "slug": "how-much-weight-can-a-corrugated-box-hold",
+        "title": "How Much Weight Can a Corrugated Box Hold? Gross Weight vs Stack Load",
+        "meta": "Direct weight limits by board grade, why single-box gross weight differs from bottom-box stacking capacity, humidity and creep effects, and a reverse calculator for max stack layers.",
+        "image": "quality-testing.png",
+        "intro": "A 32 ECT shipping box is certified for 29.5 kg gross — but how much can the bottom box carry in a stack? Get direct numbers, the McKee formula, and a reverse calculator for safe stack height.",
+        "sections": [],
+        "faq": BOX_WEIGHT_CAPACITY_FAQ,
+        "custom_builder": "box_weight_capacity",
         "date_published": "2026-12-23",
         "date_modified": "2026-12-23"
     }
