@@ -27,6 +27,7 @@ from surprise_box_top10_article import FAQ as SURPRISE_BOX_TOP10_FAQ
 from fruit_packaging_top10_article import FAQ as FRUIT_PACKAGING_TOP10_FAQ
 from shoe_box_top10_article import FAQ as SHOE_BOX_TOP10_FAQ
 from mailer_box_top10_article import FAQ as MAILER_BOX_TOP10_FAQ
+from pack_shoes_article import FAQ as PACK_SHOES_FAQ
 
 PRODUCTS = [
     {
@@ -949,6 +950,18 @@ ARTICLES = [
         "date_published": "2026-12-23",
         "date_modified": "2026-12-23",
         "itemlist": True
+    },
+    {
+        "slug": "how-to-pack-shoes-for-shipping",
+        "title": "How to Pack Shoes for Shipping Without Crushing the Box",
+        "meta": "A step-by-step guide to shipping shoes without a crushed shoebox: inner support, outer carton sizing, cushioning, board grade, volumetric weight and a packing calculator.",
+        "image": "quality-testing.webp",
+        "intro": "A retail shoebox cannot survive a parcel network on its own. Learn the eight-step packing workflow, outer carton sizes by shoe type, and how to calculate board grade and chargeable weight.",
+        "sections": [],
+        "faq": PACK_SHOES_FAQ,
+        "custom_builder": "pack_shoes",
+        "date_published": "2026-12-23",
+        "date_modified": "2026-12-23"
     }
 ]
 
