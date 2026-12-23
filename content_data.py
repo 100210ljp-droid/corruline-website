@@ -9,6 +9,7 @@ from best_box_top10_article import FAQ as BEST_BOX_TOP10_FAQ
 from flute_types_article import FAQ as FLUTE_TYPES_FAQ
 from measure_box_article import FAQ as MEASURE_BOX_FAQ
 from ect_rating_article import FAQ as ECT_RATING_FAQ
+from wall_strength_article import FAQ as WALL_STRENGTH_FAQ
 from food_dubai_top10_article import FAQ as FOOD_DUBAI_TOP10_FAQ
 from cardboard_china_top10_article import FAQ as CARDBOARD_CHINA_TOP10_FAQ
 from cosmetic_gift_box_top10_article import FAQ as COSMETIC_GIFT_BOX_TOP10_FAQ
@@ -883,6 +884,18 @@ ARTICLES = [
         "custom_builder": "ect_rating",
         "date_published": "2026-12-22",
         "date_modified": "2026-12-22"
+    },
+    {
+        "slug": "single-vs-double-wall-weight-capacity",
+        "title": "Single Wall vs Double Wall: Weight Capacity by Board Grade",
+        "meta": "Compare single wall and double wall corrugated boxes by board grade: certified gross weight, ECT and burst classes, stacking strength, a side-by-side checker and when to step up.",
+        "image": "board-flutes.png",
+        "intro": "Single wall and double wall boxes are not separated by one weight number. Each grade carries a certified gross-weight ceiling, while pallet stacking is a separate compression question. Here is the comparison by board grade.",
+        "sections": [],
+        "faq": WALL_STRENGTH_FAQ,
+        "custom_builder": "wall_strength",
+        "date_published": "2026-12-23",
+        "date_modified": "2026-12-23"
     }
 ]
 

@@ -58,6 +58,10 @@ Internal vs external dimensions, the external = internal + 2t board caliper form
 URL: https://corruline.com/resources/ect-rating-chart
 What 32, 40 and 44 ECT mean in lb/in and kN/m, burst duty classes, Box Maker's Certificate limits and a side-by-side McKee stacking comparison
 
+## Single Wall vs Double Wall Weight Capacity
+URL: https://corruline.com/resources/single-vs-double-wall-weight-capacity
+Certified gross weight and stacking capacity by board grade for single and double wall boxes, with a side-by-side board checker
+
 ## Sourcing from China
 URL: https://corruline.com/resources/source-from-china
 Guide to importing corrugated boxes from China
