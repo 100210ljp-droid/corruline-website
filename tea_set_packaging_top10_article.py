@@ -204,7 +204,7 @@ SUPPLIERS = [
         "name": "Corruline",
         "short": "Corruline",
         "location": "Shenzhen, China - China-based packaging supplier",
-        "founded": "Not published; the site describes itself as a B2B corrugated packaging brand",
+        "founded": "Founded in 2008",
         "best_for": "Specification-led outer cartons, mailers and protective inserts for tea gift sets",
         "image": "tsp-corruline.webp",
         "image_alt": "Assorted small kraft corrugated boxes, illustrative packaging image",

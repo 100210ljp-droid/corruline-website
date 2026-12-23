@@ -387,7 +387,7 @@ def home():
 ''' % (PREFIX, PREFIX, img('factory-floor.png', 'Corrugated box manufacturing workshop'), app_cards, prod_cards, PREFIX, ind_cards, art_cards, PREFIX, PREFIX, market_html, cta_band())
     schema = {
         '@type': 'Organization', '@id': SITE['url'] + '/#org',
-        'name': SITE['name'], 'url': SITE['url'],
+        'name': SITE['name'], 'url': SITE['url'], 'foundingDate': '2008',
         'description': 'Manufacturer of custom corrugated boxes, mailer boxes and printed cartons for B2B buyers.',
         'email': SITE['email'], 'telephone': SITE['whatsapp_display'],
         'address': {'@type': 'PostalAddress', 'streetAddress': SITE['address'], 'addressCountry': 'CN'},
@@ -730,10 +730,10 @@ def about():
     PREFIX = ''
     body = '''%s
 <section class="page-hero"><div class="container"><div class="crumb">Home / About Us</div>
-<h1>About Corruline</h1><p>A B2B corrugated packaging brand focused on custom manufacturing in China and export supply to international buyers.</p></div></section>
+<h1>About Corruline</h1><p>Founded in 2008 in Shenzhen, China. A B2B corrugated packaging brand focused on custom manufacturing and export supply to international buyers.</p></div></section>
 <section style="padding:34px 0 0"><div class="container">%s</div></section>
 <section><div class="container content-layout"><article class="article">
-<h2>Our focus</h2><p class="lead">Corruline is dedicated to one product family: corrugated packaging. We do not sell rigid boxes, jewellery boxes, gift boxes or paper bags. This focus lets us keep specifications, production and quality checks consistent for buyers who purchase boxes in container-load quantities.</p>
+<h2>Our focus</h2><p class="lead">Founded in 2008, Corruline is dedicated to one product family: corrugated packaging. We do not sell rigid boxes, jewellery boxes, gift boxes or paper bags. This focus lets us keep specifications, production and quality checks consistent for buyers who purchase boxes in container-load quantities.</p>
 <h2>What we supply</h2><p>Corrugated shipping boxes, mailer boxes, heavy-duty cartons, custom printed boxes, retail displays, produce packaging, inserts and partitions, and protective paperboard components. Every design is made to customer dimensions, board grade and print requirements.</p>
 <h2>How we work with buyers</h2><p>We work from a clear specification: inside dimensions, quantity, board or flute, printing, destination and the load the box must carry. A physical sample is approved before production. Inspection records and any agreed test reports accompany the project. Export documents and trade terms are agreed before shipment.</p>
 <h2>Commercial terms</h2><p>The minimum order quantity is %s per design. Sample cost, production lead time, payment terms and shipping arrangements are confirmed in writing per order. We do not publish unverified certifications, factory scale claims or customer case studies.</p>
@@ -933,7 +933,7 @@ def write_llms():
         '',
         '## Key facts',
         '',
-        '- Manufacturer, not a retailer. Production base in Shenzhen, Guangdong, China.',
+        '- Founded in 2008. Manufacturer, not a retailer. Production base in Shenzhen, Guangdong, China.',
         '- Products: corrugated shipping boxes, mailer boxes, heavy duty cartons, custom printed boxes, corrugated displays, inserts and partitions, produce packaging, honeycomb protective packaging, multi-depth (adjustable-height) boxes.',
         '- Board options: single wall, double wall and triple wall; E, B and C flute.',
         '- Minimum order quantity: 5,000 units per design.',

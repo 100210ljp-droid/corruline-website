@@ -198,7 +198,7 @@ SUPPLIERS = [
         "name": "Corruline",
         "short": "Corruline",
         "location": "Shenzhen, China - China-based packaging supplier",
-        "founded": "Not published; the site describes itself as a B2B corrugated packaging brand",
+        "founded": "Founded in 2008",
         "best_for": "Specification-led shipping cartons and retail displays that carry blind box sets - not printed blind boxes",
         "image": "corruline-factory-floor.webp",
         "image_alt": "Corrugated mailer and shipping boxes with protective inserts, illustrative product image",

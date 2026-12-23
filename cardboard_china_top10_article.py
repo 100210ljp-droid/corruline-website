@@ -185,7 +185,7 @@ SUPPLIERS = [
         "name": "Corruline",
         "short": "Corruline",
         "location": "Shenzhen, China - China-based cardboard box supplier",
-        "founded": "Not published; the site describes itself as a B2B corrugated packaging brand",
+        "founded": "Founded in 2008",
         "best_for": "Specification-led cardboard boxes from a corrugated-only factory brand",
         "image": "corruline-factory-floor.webp",
         "image_alt": "Corrugated mailer and shipping boxes with protective inserts, illustrative product image",

@@ -66,7 +66,7 @@ SUPPLIERS = [
         "name": "Corruline",
         "short": "Corruline",
         "location": "Shenzhen, China - China-based packaging supplier",
-        "founded": "Not published; the site describes itself as a B2B corrugated packaging brand",
+        "founded": "Founded in 2008",
         "best_for": "Specification-led shoe boxes, mailers and protective inserts",
         "image": "sbxsp-corruline.webp",
         "image_alt": "Kraft corrugated shoe box with an open lid and internal dividers beside a blank specification sheet and a pencil",

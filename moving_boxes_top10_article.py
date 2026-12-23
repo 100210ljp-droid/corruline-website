@@ -185,7 +185,7 @@ SUPPLIERS = [
         "name": "Corruline",
         "short": "Corruline",
         "location": "Shenzhen, China - China-based packaging supplier",
-        "founded": "Not published; the site describes itself as a B2B corrugated packaging brand",
+        "founded": "Founded in 2008",
         "best_for": "Specification-led moving cartons, mailers and protective inserts",
         "image": "mbsp-corruline.webp",
         "image_alt": "Tall corrugated wardrobe moving box with a hanging rail and clothes inside beside standard kraft boxes",

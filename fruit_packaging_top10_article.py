@@ -66,7 +66,7 @@ SUPPLIERS = [
         "name": "Corruline",
         "short": "Corruline",
         "location": "Shenzhen, China - China-based packaging supplier",
-        "founded": "Not published; the site describes itself as a B2B corrugated packaging brand",
+        "founded": "Founded in 2008",
         "best_for": "Specification-led fruit cartons, mailers and protective inserts",
         "image": "fpsp-corruline.webp",
         "image_alt": "Kraft fruit carton with vent holes and a fitted protective insert beside a written specification sheet",

@@ -185,7 +185,7 @@ SUPPLIERS = [
         "name": "Corruline",
         "short": "Corruline",
         "location": "Shenzhen, China - China-based packaging supplier",
-        "founded": "Not published; the site describes itself as a B2B corrugated packaging brand",
+        "founded": "Founded in 2008",
         "best_for": "Specification-led file boxes, mailers and protective inserts",
         "image": "cfsp-corruline.webp",
         "image_alt": "Kraft corrugated file box with a lift-off lid and document dividers beside a written specification sheet",

@@ -57,7 +57,7 @@ SUPPLIERS = [
         "name": "Corruline",
         "short": "Corruline",
         "location": "Shenzhen, China - China-based supplier for Dubai food brands",
-        "founded": "Not published; the site describes itself as a B2B corrugated packaging brand",
+        "founded": "Founded in 2008",
         "best_for": "Specification-led corrugated food cartons and produce packaging from a single-product factory brand",
         "image": "corruline-factory-floor.webp",
         "image_alt": "Corrugated mailer and shipping boxes with protective inserts, illustrative product image",

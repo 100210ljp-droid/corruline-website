@@ -191,7 +191,7 @@ SUPPLIERS = [
         "name": "Corruline",
         "short": "Corruline",
         "location": "Shenzhen, China - China-based exporter for international buyers",
-        "founded": "Not published; the site describes itself as a B2B corrugated packaging brand",
+        "founded": "Founded in 2008",
         "strength": "Corrugated-only product range; written specification workflow; MOQ 5,000 units per design",
         "best_for": "Buyers who want a written specification before samples and production",
         "image": "corruline-factory-floor.webp",
