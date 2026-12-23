@@ -8,6 +8,7 @@ from measure_box_article import build_body as build_measure_box_body
 from ect_rating_article import build_body as build_ect_rating_body
 from wall_strength_article import build_body as build_wall_strength_body
 from box_size_chart_article import build_body as build_box_size_chart_body
+from choose_flute_article import build_body as build_choose_flute_body
 from food_dubai_top10_article import build_body as build_food_dubai_top10_body
 from food_dubai_top10_article import itemlist_schema as food_dubai_top10_itemlist_schema
 from cardboard_china_top10_article import build_body as build_cardboard_china_top10_body
@@ -53,6 +54,7 @@ ARTICLES = [a for a in _ALL_ARTICLES if a['slug'] in
              'ect-rating-chart',
              'single-vs-double-wall-weight-capacity',
              'corrugated-box-size-chart',
+             'how-to-choose-the-right-flute',
              'top-food-packaging-companies-dubai',
              'top-cardboard-box-manufacturers-china',
              'top-cosmetic-gift-box-manufacturers',
@@ -544,7 +546,7 @@ def article_page(a):
     secs = ''.join('<h2>%s</h2><p>%s</p>' % (esc(h), esc(t)) for h, t in a['sections'])
     related = [(p['slug'], p['title']) for p in PRODUCTS[:5]]
     crumbs = [('Resources', 'resources.html'), (a['title'], '')]
-    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types', 'measure_box', 'ect_rating', 'wall_strength', 'box_size_chart', 'food_dubai_top10', 'cardboard_china_top10', 'cosmetic_gift_box_top10', 'toy_car_packaging_top10', 'blind_box_packaging_top10', 'corrugated_display_top10', 'tea_set_packaging_top10', 'ceramic_packaging_top10', 'moving_boxes_top10', 'corrugated_file_box_top10', 'surprise_box_top10', 'fruit_packaging_top10', 'shoe_box_top10'):
+    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types', 'measure_box', 'ect_rating', 'wall_strength', 'box_size_chart', 'choose_flute', 'food_dubai_top10', 'cardboard_china_top10', 'cosmetic_gift_box_top10', 'toy_car_packaging_top10', 'blind_box_packaging_top10', 'corrugated_display_top10', 'tea_set_packaging_top10', 'ceramic_packaging_top10', 'moving_boxes_top10', 'corrugated_file_box_top10', 'surprise_box_top10', 'fruit_packaging_top10', 'shoe_box_top10'):
         custom_body = (build_sg_top10_body if a.get('custom_builder') == 'singapore_top10'
                        else build_dubai_top10_body if a.get('custom_builder') == 'dubai_top10'
                        else build_heavy_duty_top10_body if a.get('custom_builder') == 'heavy_duty_top10'
@@ -554,6 +556,7 @@ def article_page(a):
                        else build_ect_rating_body if a.get('custom_builder') == 'ect_rating'
                        else build_wall_strength_body if a.get('custom_builder') == 'wall_strength'
                        else build_box_size_chart_body if a.get('custom_builder') == 'box_size_chart'
+                       else build_choose_flute_body if a.get('custom_builder') == 'choose_flute'
                        else build_food_dubai_top10_body if a.get('custom_builder') == 'food_dubai_top10'
                        else build_cardboard_china_top10_body if a.get('custom_builder') == 'cardboard_china_top10'
                        else build_cosmetic_gift_box_top10_body if a.get('custom_builder') == 'cosmetic_gift_box_top10'
@@ -888,6 +891,7 @@ def write_llms():
         ('ECT Rating Chart: 32 / 40 / 44 ECT', 'resources/ect-rating-chart.html', 'What 32, 40 and 44 ECT mean in lb/in and kN/m, burst duty classes, Box Maker\'s Certificate limits and a side-by-side McKee stacking comparison'),
         ('Single Wall vs Double Wall Weight Capacity', 'resources/single-vs-double-wall-weight-capacity.html', 'Certified gross weight and stacking capacity by board grade for single and double wall boxes, with a side-by-side board checker'),
         ('Corrugated Box Size Chart', 'resources/corrugated-box-size-chart.html', 'Common stock sizes in inches and mm with applications, board suggestions, pallet-fit rules and an interactive size matcher'),
+        ('How to Choose the Right Flute for Your Product', 'resources/how-to-choose-the-right-flute.html', 'Product-driven flute selection by weight, fragility, print, route and cube, with a decision flow, 12-category product matrix and interactive flute selector'),
         ('Sourcing from China', 'resources/source-from-china.html', 'Guide to importing corrugated boxes from China'),
         ('Top 10 Carton Box Manufacturers in China', 'resources/top-carton-box-manufacturers-china.html', 'Ten Chinese carton factories with verifiable websites, factory facts and official images'),
         ('Top 10 Carton Box Manufacturers in Singapore', 'resources/top-carton-box-manufacturers-singapore.html', 'Ten Singapore carton factories with official sources, factory facts and supplier images'),

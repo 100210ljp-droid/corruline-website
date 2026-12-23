@@ -11,6 +11,7 @@ from measure_box_article import FAQ as MEASURE_BOX_FAQ
 from ect_rating_article import FAQ as ECT_RATING_FAQ
 from wall_strength_article import FAQ as WALL_STRENGTH_FAQ
 from box_size_chart_article import FAQ as BOX_SIZE_CHART_FAQ
+from choose_flute_article import FAQ as CHOOSE_FLUTE_FAQ
 from food_dubai_top10_article import FAQ as FOOD_DUBAI_TOP10_FAQ
 from cardboard_china_top10_article import FAQ as CARDBOARD_CHINA_TOP10_FAQ
 from cosmetic_gift_box_top10_article import FAQ as COSMETIC_GIFT_BOX_TOP10_FAQ
@@ -907,6 +908,18 @@ ARTICLES = [
         "sections": [],
         "faq": BOX_SIZE_CHART_FAQ,
         "custom_builder": "box_size_chart",
+        "date_published": "2026-12-23",
+        "date_modified": "2026-12-23"
+    },
+    {
+        "slug": "how-to-choose-the-right-flute",
+        "title": "How to Choose the Right Flute for Your Product: A Practical Decision Guide",
+        "meta": "Choose the right corrugated flute by product weight, fragility, print finish, route and cube limits, with a product matrix, decision flow and interactive selector.",
+        "image": "board-flutes.png",
+        "intro": "Match flute thickness, cushioning, puncture resistance and print surface to your product and distribution route — with a 12-category product matrix and interactive selector.",
+        "sections": [],
+        "faq": CHOOSE_FLUTE_FAQ,
+        "custom_builder": "choose_flute",
         "date_published": "2026-12-23",
         "date_modified": "2026-12-23"
     }
