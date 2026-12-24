@@ -28,6 +28,7 @@ from fruit_packaging_top10_article import FAQ as FRUIT_PACKAGING_TOP10_FAQ
 from shoe_box_top10_article import FAQ as SHOE_BOX_TOP10_FAQ
 from mailer_box_top10_article import FAQ as MAILER_BOX_TOP10_FAQ
 from pack_shoes_article import FAQ as PACK_SHOES_FAQ
+from fragile_pack_article import FAQ as FRAGILE_PACK_FAQ
 
 PRODUCTS = [
     {
@@ -962,6 +963,18 @@ ARTICLES = [
         "custom_builder": "pack_shoes",
         "date_published": "2026-12-23",
         "date_modified": "2026-12-23"
+    },
+    {
+        "slug": "how-to-pack-fragile-items-in-corrugated-boxes",
+        "title": "How to Pack Fragile Items in Corrugated Boxes: Cushioning, Board Grade & Testing",
+        "meta": "A B2B guide to packing fragile items in corrugated boxes: critical G, cushion thickness, die-cut cradles and partitions, board grade by route, an interactive pack calculator and validation tests.",
+        "image": "quality-testing.webp",
+        "intro": "Prevent breakage by controlling impact and stack load: classify fragility, suspend every item in a fitted cushion, choose the right outer board grade, verify on a packed sample, and generate a ready-to-quote packing spec.",
+        "sections": [],
+        "faq": FRAGILE_PACK_FAQ,
+        "custom_builder": "fragile_pack",
+        "date_published": "2026-12-24",
+        "date_modified": "2026-12-24"
     }
 ]
 
