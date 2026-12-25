@@ -40,6 +40,8 @@ from mailer_box_top10_article import build_body as build_mailer_box_top10_body
 from mailer_box_top10_article import itemlist_schema as mailer_box_top10_itemlist_schema
 from pack_shoes_article import build_body as build_pack_shoes_body
 from fragile_pack_article import build_body as build_fragile_pack_body
+from die_cut_box_top10_article import build_body as build_die_cut_box_top10_body
+from die_cut_box_top10_article import itemlist_schema as die_cut_box_top10_itemlist_schema
 from top10_article import build_body as build_top10_body, itemlist_schema as top10_itemlist_schema
 from singapore_top10_article import build_body as build_sg_top10_body, itemlist_schema as sg_top10_itemlist_schema
 from dubai_top10_article import build_body as build_dubai_top10_body, itemlist_schema as dubai_top10_itemlist_schema
@@ -76,7 +78,8 @@ ARTICLES = [a for a in _ALL_ARTICLES if a['slug'] in
              'top-shoe-box-manufacturers',
              'top-mailer-box-manufacturers',
              'how-to-pack-shoes-for-shipping',
-             'how-to-pack-fragile-items-in-corrugated-boxes')]
+             'how-to-pack-fragile-items-in-corrugated-boxes',
+             'top-die-cut-box-manufacturers')]
 
 # Publish all 20 country market pages.
 MARKETS = _ALL_MARKETS
@@ -555,7 +558,7 @@ def article_page(a):
     secs = ''.join('<h2>%s</h2><p>%s</p>' % (esc(h), esc(t)) for h, t in a['sections'])
     related = [(p['slug'], p['title']) for p in PRODUCTS[:5]]
     crumbs = [('Resources', 'resources.html'), (a['title'], '')]
-    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types', 'measure_box', 'ect_rating', 'wall_strength', 'box_size_chart', 'choose_flute', 'box_weight_capacity', 'food_dubai_top10', 'cardboard_china_top10', 'cosmetic_gift_box_top10', 'toy_car_packaging_top10', 'blind_box_packaging_top10', 'corrugated_display_top10', 'tea_set_packaging_top10', 'ceramic_packaging_top10', 'moving_boxes_top10', 'corrugated_file_box_top10', 'surprise_box_top10', 'fruit_packaging_top10', 'shoe_box_top10', 'mailer_box_top10', 'pack_shoes', 'fragile_pack'):
+    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types', 'measure_box', 'ect_rating', 'wall_strength', 'box_size_chart', 'choose_flute', 'box_weight_capacity', 'food_dubai_top10', 'cardboard_china_top10', 'cosmetic_gift_box_top10', 'toy_car_packaging_top10', 'blind_box_packaging_top10', 'corrugated_display_top10', 'tea_set_packaging_top10', 'ceramic_packaging_top10', 'moving_boxes_top10', 'corrugated_file_box_top10', 'surprise_box_top10', 'fruit_packaging_top10', 'shoe_box_top10', 'mailer_box_top10', 'pack_shoes', 'fragile_pack', 'die_cut_box_top10'):
         custom_body = (build_sg_top10_body if a.get('custom_builder') == 'singapore_top10'
                        else build_dubai_top10_body if a.get('custom_builder') == 'dubai_top10'
                        else build_heavy_duty_top10_body if a.get('custom_builder') == 'heavy_duty_top10'
@@ -583,6 +586,7 @@ def article_page(a):
                        else build_mailer_box_top10_body if a.get('custom_builder') == 'mailer_box_top10'
                        else build_pack_shoes_body if a.get('custom_builder') == 'pack_shoes'
                        else build_fragile_pack_body if a.get('custom_builder') == 'fragile_pack'
+                       else build_die_cut_box_top10_body if a.get('custom_builder') == 'die_cut_box_top10'
                        else build_top10_body)(PREFIX, esc)
         body = '''%s
 <section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Article</div>
@@ -642,7 +646,8 @@ def article_page(a):
             'surprise_box_top10': surprise_box_top10_itemlist_schema,
             'fruit_packaging_top10': fruit_packaging_top10_itemlist_schema,
             'shoe_box_top10': shoe_box_top10_itemlist_schema,
-            'mailer_box_top10': mailer_box_top10_itemlist_schema
+            'mailer_box_top10': mailer_box_top10_itemlist_schema,
+            'die_cut_box_top10': die_cut_box_top10_itemlist_schema
         }.get(a.get('custom_builder'), top10_itemlist_schema)
         schemas.append(itemlist_fn(SITE['url']))
     path = 'resources/%s.html' % a['slug']
@@ -929,6 +934,7 @@ def write_llms():
         ('Top 10 Mailer Box Manufacturers', 'resources/top-mailer-box-manufacturers.html', 'Ten mailer box manufacturers — web-to-print digital printers, low-minimum platforms, sustainable suppliers and China-based corrugated factories — with MOQs, flutes, print options and what to verify before purchase'),
         ('How to Pack Shoes for Shipping', 'resources/how-to-pack-shoes-for-shipping.html', 'Eight-step shoe packing workflow, outer carton sizing and board grade tables, cushioning choices, volumetric weight and an interactive packing calculator'),
         ('How to Pack Fragile Items in Corrugated Boxes', 'resources/how-to-pack-fragile-items-in-corrugated-boxes.html', 'Critical G, cushion thickness, die-cut cradles and partitions, board grade by route, interactive pack calculator and ISTA/ASTM validation'),
+        ('Top 10 Die Cut Box Manufacturers', 'resources/top-die-cut-box-manufacturers.html', 'Ten die-cut box suppliers — offset-printed mailers, precision ISTA-validated converters, litho-laminated cartons and crash-lock bases — with dielines, tolerances, MOQs and what to verify'),
         ('Global Markets', 'markets.html', '20 country market pages'),
         ('About', 'about.html', 'Company and manufacturing overview'),
         ('Contact', 'contact.html', 'Email, WhatsApp and address'),

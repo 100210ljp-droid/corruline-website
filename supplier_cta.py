@@ -172,15 +172,17 @@ PITCHES = {
 _FALLBACK = "Need a comparable box? Send Corruline your size, board and print for a fast quote."
 
 
-def build_supplier_cta(name, prefix, esc):
+def build_supplier_cta(name, prefix, esc, pitches=None):
     """Return HTML for a short, personalized marketing line + inquiry button.
 
-    name   - supplier short name
-    prefix - '' for root pages, '../' for resources/ pages
-    esc    - html escape function
+    name    - supplier short name
+    prefix  - '' for root pages, '../' for resources/ pages
+    esc     - html escape function
+    pitches - optional article-specific pitch mapping; defaults to PITCHES
     """
     href = "%squote.html?source=%s" % (prefix, _urlquote(name))
-    pitch = esc(PITCHES.get(name, _FALLBACK))
+    table = PITCHES if pitches is None else pitches
+    pitch = esc(table.get(name, _FALLBACK))
     return (
         '<div class="supplier-cta">'
         '<p>%s</p>'

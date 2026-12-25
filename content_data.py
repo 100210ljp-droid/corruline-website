@@ -29,6 +29,7 @@ from shoe_box_top10_article import FAQ as SHOE_BOX_TOP10_FAQ
 from mailer_box_top10_article import FAQ as MAILER_BOX_TOP10_FAQ
 from pack_shoes_article import FAQ as PACK_SHOES_FAQ
 from fragile_pack_article import FAQ as FRAGILE_PACK_FAQ
+from die_cut_box_top10_article import FAQ as DIE_CUT_BOX_TOP10_FAQ
 
 PRODUCTS = [
     {
@@ -975,6 +976,19 @@ ARTICLES = [
         "custom_builder": "fragile_pack",
         "date_published": "2026-12-24",
         "date_modified": "2026-12-24"
+    },
+    {
+        "slug": "top-die-cut-box-manufacturers",
+        "title": "Top 10 Die Cut Box Manufacturers: A Verified B2B Buyer's Guide",
+        "meta": "Ten die-cut box manufacturers compared — offset-printed mailers, precision ISTA-validated converters, litho-laminated cartons, crash-lock bases and FEFCO structures. MOQs, tolerances and what to verify before you buy.",
+        "image": "board-flutes.png",
+        "intro": "Die-cut box suppliers range from 500-piece offset-printed runs to integrated mill-to-box programmes. This guide compares ten with publicly checkable information and explains how to specify dielines, tolerances and tooling.",
+        "sections": [],
+        "faq": DIE_CUT_BOX_TOP10_FAQ,
+        "custom_builder": "die_cut_box_top10",
+        "date_published": "2026-12-25",
+        "date_modified": "2026-12-25",
+        "itemlist": True
     }
 ]
 
