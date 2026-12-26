@@ -345,10 +345,11 @@ MOQ: 5,000 units per design; target landed cost per shipped unit: ___</p>
 <p>For related specifications, see our <a href="%sresources/how-to-choose-the-right-flute">flute
 selection guide</a>, <a href="%sresources/single-vs-double-wall-weight-capacity">single vs double
 wall capacity guide</a>, <a href="%sresources/how-much-weight-can-a-corrugated-box-hold">weight
-capacity guide</a> and <a href="%sresources/measure-corrugated-box">measurement guide</a>. Ready
+capacity guide</a>, <a href="%sresources/measure-corrugated-box">measurement guide</a> and
+<a href="%sresources/how-to-ship-candles-case-pack">How to Ship Candles: Test a Case Pack for Glass Jars</a>. Ready
 to specify a protective pack for your product? Send the filled brief on our
-<a href="%squote.html">quote request page</a>.</p>
-""" % (prefix, prefix, prefix, prefix, prefix)
+<a href="%squote.html?source=how-to-pack-fragile-items-in-corrugated-boxes">quote request page</a>.</p>
+""" % (prefix, prefix, prefix, prefix, prefix, prefix)
 
     faq_html = '<h2>FAQ</h2><div class="faq">%s</div>' % "".join(
         '<details><summary>%s</summary><p>%s</p></details>' % (e(q), e(a)) for q, a in FAQ

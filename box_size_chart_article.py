@@ -349,7 +349,8 @@ order.</p>
 <a href="@@PREFIX@@resources/ect-rating-chart.html">ECT Rating Chart: 32 / 40 / 44 ECT</a>,
 <a href="@@PREFIX@@resources/rsc-box-guide.html">RSC box basics</a>,
 <a href="@@PREFIX@@resources/flute-guide.html">E flute vs B flute vs C flute</a> and
-<a href="@@PREFIX@@products/multi-depth-boxes.html">Custom multi-depth boxes</a>.</p>
+<a href="@@PREFIX@@products/multi-depth-boxes.html">Custom multi-depth boxes</a> and
+<a href="@@PREFIX@@resources/gaylord-box-bulk-buyers-guide.html">What Is a Gaylord Box? A Guide for Bulk Material Buyers</a>.</p>
 <p class="disclaimer">Corruline is a corrugated packaging manufacturer based in Shenzhen, China.
 MOQ is 5,000 units per design. This guide is general B2B information, not a specification or a test report.</p>"""
 

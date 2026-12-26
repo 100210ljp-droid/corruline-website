@@ -30,6 +30,9 @@ from mailer_box_top10_article import FAQ as MAILER_BOX_TOP10_FAQ
 from pack_shoes_article import FAQ as PACK_SHOES_FAQ
 from fragile_pack_article import FAQ as FRAGILE_PACK_FAQ
 from die_cut_box_top10_article import FAQ as DIE_CUT_BOX_TOP10_FAQ
+from double_wall_upgrade_article import FAQ as DOUBLE_WALL_UPGRADE_FAQ
+from gaylord_box_guide_article import FAQ as GAYLORD_BOX_GUIDE_FAQ
+from ship_candles_article import FAQ as SHIP_CANDLES_FAQ
 
 PRODUCTS = [
     {
@@ -989,6 +992,42 @@ ARTICLES = [
         "date_published": "2026-12-25",
         "date_modified": "2026-12-25",
         "itemlist": True
+    },
+    {
+        "slug": "double-wall-corrugated-boxes-upgrade",
+        "title": "Double Wall Corrugated Boxes: When Does the Upgrade Pay Off?",
+        "meta": "A B2B decision guide to double wall corrugated boxes: 5-ply construction, McKee stack screening, hidden cube and freight costs, and a sample approval checklist for 5,000+ unit orders.",
+        "image": "dwb-upgrade-single-vs-double-wall.webp",
+        "intro": "Double wall corrugated boxes cost more per carton, yet often cost less per shipped unit when stack load, humidity or puncture risk defeats single wall board. Learn when the upgrade pays off and how to verify it.",
+        "sections": [],
+        "faq": DOUBLE_WALL_UPGRADE_FAQ,
+        "custom_builder": "double_wall_upgrade",
+        "date_published": "2026-12-26",
+        "date_modified": "2026-12-26"
+    },
+    {
+        "slug": "gaylord-box-bulk-buyers-guide",
+        "title": "What Is a Gaylord Box? A Guide for Bulk Material Buyers",
+        "meta": "What a Gaylord box is, how new corrugated bulk bins are specified (48 x 40 GMA footprint, wall count, base, pallet, liner), and how to verify load capacity before a 5,000+ unit order.",
+        "image": "gaylord-box-bulk-bin-pallet.webp",
+        "intro": "A Gaylord box is a pallet-sized corrugated bulk container, not a single brand or a fixed load rating. This buyer guide covers the seven specification items, material matching and sample verification.",
+        "sections": [],
+        "faq": GAYLORD_BOX_GUIDE_FAQ,
+        "custom_builder": "gaylord_box_guide",
+        "date_published": "2026-12-26",
+        "date_modified": "2026-12-26"
+    },
+    {
+        "slug": "how-to-ship-candles-case-pack",
+        "title": "How to Ship Candles: Test a Case Pack for Glass Jars",
+        "meta": "A B2B guide to shipping glass jar candles: fitted inserts and full-height dividers, starting case dimensions, board grade, heat and carrier rules, and a seven-step physical sample validation workflow.",
+        "image": "ship-candles-jar-case-pack.webp",
+        "intro": "Glass jar candles break when jars move or collide, and wax fails on hot lanes. Build a repeatable case pack with a fitted cell for every jar, then validate it on a physical sample before ordering.",
+        "sections": [],
+        "faq": SHIP_CANDLES_FAQ,
+        "custom_builder": "ship_candles",
+        "date_published": "2026-12-26",
+        "date_modified": "2026-12-26"
     }
 ]
 

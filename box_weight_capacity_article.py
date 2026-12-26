@@ -308,6 +308,8 @@ Quantity: [MOQ 5,000 units per design] | Destination: [country / port]</code>
   <li><a href="resources/ect-vs-burst.html">ECT vs Burst Strength</a> — the McKee equation and a single-grade compression calculator.</li>
   <li><a href="resources/how-to-choose-the-right-flute.html">How to Choose the Right Flute for Your Product</a> — match thickness, cushioning and print surface to your product.</li>
   <li><a href="resources/cost-factors.html">Custom Box Cost Factors</a> — how board grade and quantity drive price.</li>
+  <li><a href="@@PREFIX@@resources/double-wall-corrugated-boxes-upgrade.html">Double Wall Corrugated Boxes: When Does the Upgrade Pay Off?</a> — a worked stack-load screening example and hidden freight costs.</li>
+  <li><a href="@@PREFIX@@resources/gaylord-box-bulk-buyers-guide.html">What Is a Gaylord Box? A Guide for Bulk Material Buyers</a> — load verification for pallet-sized bulk bins.</li>
 </ul>"""
 
     faq_html = '<h2>FAQ</h2>' + "".join(

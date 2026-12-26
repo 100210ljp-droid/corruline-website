@@ -384,6 +384,7 @@ Quantity: [MOQ 5,000 units per design] | Destination: [country / port]</code>
   <li><a href="resources/single-vs-double-wall-weight-capacity.html">Single Wall vs Double Wall Weight Capacity</a> — certified gross weight and bottom-box stacking by board grade.</li>
   <li><a href="resources/corrugated-box-size-chart.html">Corrugated Box Size Chart</a> — common stock sizes and how outside dimensions affect pallet fit.</li>
   <li><a href="resources/measure-corrugated-box.html">How to Measure a Corrugated Box</a> — internal vs external dimensions and the board-caliper converter.</li>
+  <li><a href="@@PREFIX@@resources/double-wall-corrugated-boxes-upgrade.html">Double Wall Corrugated Boxes: When Does the Upgrade Pay Off?</a> — stack screening, cube trade-offs and sample approval.</li>
 </ul>"""
 
     faq_html = '<h2>FAQ</h2>' + "".join(
