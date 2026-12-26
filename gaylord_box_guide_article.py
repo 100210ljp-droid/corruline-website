@@ -215,8 +215,8 @@ Destination: ___ port / plant ; Incoterms ___</p>
 </div>
 <p>Related reading: <a href="@@PREFIX@@resources/corrugated-box-size-chart">corrugated box size chart</a>,
 <a href="@@PREFIX@@resources/single-vs-double-wall-weight-capacity">board weight capacity</a>, and our
-<a href="%sproducts/heavy-duty-corrugated-boxes">heavy-duty corrugated boxes</a> and
-<a href="%sproducts/corrugated-shipping-boxes">corrugated shipping boxes</a> ranges. For an
+<a href="@@PREFIX@@products/heavy-duty-corrugated-boxes">heavy-duty corrugated boxes</a> and
+<a href="@@PREFIX@@products/corrugated-shipping-boxes">corrugated shipping boxes</a> ranges. For an
 overview of all technical guides, visit the <a href="@@PREFIX@@resources">Resources hub</a> or our
 <a href="@@PREFIX@@solutions.html">packaging solutions page</a>.</p>
 """

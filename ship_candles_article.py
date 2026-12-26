@@ -164,7 +164,9 @@ for the melt range and test your finished candle in its own box. Practical contr
   <li>Ship Monday to Wednesday so parcels do not sit in a depot over a hot weekend.</li>
   <li>Use a faster service on long summer lanes to cut hours in transit.</li>
   <li>Add an insulated liner or thermal wrap only for soft wax, wax melts and hot lanes; hard
-  container candles in a snug fitted box usually need less.</li>
+  container candles in a snug fitted box usually need less. For how the outer carton and liner
+  system are specified as a complete assembly, see our
+  <a href="@@PREFIX@@resources/insulated-shipping-boxes-spec">insulated shipping boxes guide</a>.</li>
   <li>Do not place a leaking gel pack directly against wax or a printed label; if cold packs are
   used, they must be sealed and isolated from the product.</li>
 </ul>
@@ -235,9 +237,9 @@ inserts or dividers, and export packing. These are the inputs that change the qu
 minimum order quantity of <strong>5,000 units per design</strong>. We quote the mailer or master
 carton, die-cut insert and divider as separate lines so you can compare a fully paper-based
 case pack against a wrap-and-void-fill alternative on equal terms. Related products:
-<a href="%sproducts/corrugated-inserts-partitions">corrugated inserts &amp; partitions</a>,
-<a href="%sproducts/corrugated-mailer-boxes">corrugated mailer boxes</a> and
-<a href="%sproducts/honeycomb-protective-packaging">honeycomb protective packaging</a>.</p>
+<a href="@@PREFIX@@products/corrugated-inserts-partitions">corrugated inserts &amp; partitions</a>,
+<a href="@@PREFIX@@products/corrugated-mailer-boxes">corrugated mailer boxes</a> and
+<a href="@@PREFIX@@products/honeycomb-protective-packaging">honeycomb protective packaging</a>.</p>
 <p>For more guidance, see our <a href="@@PREFIX@@resources/corrugated-box-size-chart">size chart</a>,
 <a href="@@PREFIX@@resources/cost-factors">cost factors guide</a>, and the
 <a href="@@PREFIX@@resources">Resources hub</a> or <a href="@@PREFIX@@solutions.html">solutions overview</a>.</p>

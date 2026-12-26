@@ -113,7 +113,10 @@ With a 3x safety factor for sustained warehouse stacking, allowable load is only
 far below the 90 kg requirement. For BC double wall 48 ECT at t ≈ 0.25 in: BCT ≈ 5.19 x 48 x
 √(56 x 0.25) ≈ 294 lbf (133 kgf), about 44 kg allowable at the same 3x factor. Even that needs a
 taller stack check or a stronger grade, fewer layers, or a smaller carton footprint. This is why
-companies often move to double wall <em>and</em> improve the pallet pattern together.</p>
+companies often move to double wall <em>and</em> improve the pallet pattern together. Where carton
+tiers need load spreading between layers, our
+<a href="@@PREFIX@@resources/corrugated-pads-layer-pads">corrugated pads guide</a> covers layer
+pad flute, caliper and ECT selection.</p>
 <p class="disclaimer">Assumptions: uniformly distributed top load, column-aligned stacking, dry
 conditioned board, and no forklift impact. McKee is a screening estimate. Corrugated board loses
 compression strength under sustained load and high relative humidity — published industry guidance
@@ -140,8 +143,8 @@ humid storage, and store pallets off concrete floors.</p>
 stacking before reaching the destination. Each transfer adds edge strikes and corner drops. A double
 wall RSC or full-overlap carton (FEFCO 0201 / 0203 style) with H-taping and properly aligned pallet
 columns tolerates that handling better than a light single wall carton. Our
-<a href="@@PREFIX@@resources/export-shipping-boxes">export shipping box guide</a> covers container
-humidity, palletisation and documentation.</p>
+<a href="@@PREFIX@@resources/source-from-china">sourcing corrugated boxes from China guide</a> covers export
+packing, container humidity, palletisation and documentation.</p>
 """
 
     diagram1 = fig('dwb-upgrade-decision-flow.webp',
@@ -240,8 +243,8 @@ printing plates before signing off.</p>
 </ol>
 <p>Related technical reading: <a href="@@PREFIX@@resources/measure-corrugated-box">internal vs external box
 measurement</a>, <a href="@@PREFIX@@resources/cost-factors">custom box cost factors</a>, and our
-<a href="%sproducts/heavy-duty-corrugated-boxes">heavy-duty corrugated boxes</a> and
-<a href="%sproducts/corrugated-shipping-boxes">corrugated shipping boxes</a> product ranges. For
+<a href="@@PREFIX@@products/heavy-duty-corrugated-boxes">heavy-duty corrugated boxes</a> and
+<a href="@@PREFIX@@products/corrugated-shipping-boxes">corrugated shipping boxes</a> product ranges. For
 a broader overview of board construction, start at the <a href="@@PREFIX@@resources">Resources hub</a>.</p>
 """
 

@@ -167,7 +167,8 @@ alignment — confirm on a physical sample.</p>"""
   <li><strong>Moisture and temperature.</strong> Board moisture content rising by 1 percentage point
   can reduce compression by roughly 5–8%; at around 85% relative humidity, compression can be 35–50%
   below dry-condition values. Sea containers with condensation and cold-chain environments are the
-  highest-risk cases.</li>
+  highest-risk cases; our <a href="@@PREFIX@@resources/insulated-shipping-boxes-spec">insulated shipping boxes guide</a>
+  covers the corrugated outer carton and moisture-control specification for chilled parcels.</li>
   <li><strong>Contents and closure.</strong> Rigid contents (bottles, cans) can share vertical load
   but create point loads; soft contents do not reinforce the walls. Weak tape, poorly aligned flaps,
   hand holes and heavy printing or deep creasing all reduce effective BCT.</li>
@@ -316,4 +317,6 @@ Quantity: [MOQ 5,000 units per design] | Destination: [country / port]</code>
         '<details><summary>%s</summary><p>%s</p></details>' % (e(q), e(a)) for q, a in FAQ
     )
 
-    return (lead + answer + diagram + quick + why + calc + verify + faq_html).replace("@@PREFIX@@", prefix)
+    return (lead + answer + diagram + quick + why + calc + verify + faq_html).replace("@@PREFIX@@", prefix).replace(
+        'href="resources/', 'href="' + prefix + 'resources/').replace(
+        'href="quote', 'href="' + prefix + 'quote')

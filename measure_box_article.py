@@ -131,7 +131,7 @@ def build_body(prefix, esc):
 <tr><td><strong>Board caliper (t)</strong></td><td>Total thickness of one corrugated sheet, including both liners and the flute medium, in mm or inches.</td><td>The bridge between internal and external size. Caliper changes with flute profile, liner weights and converting pressure.</td></tr>
 <tr><td><strong>Dimensional tolerance</strong></td><td>The agreed permissible variation on a finished dimension, commonly +/-2 to +/-3 mm.</td><td>Protects both buyer and converter when paperboard responds to humidity and machine tolerances.</td></tr>
 </tbody></table></div>
-<p>Both sets of numbers are useful, but they are not interchangeable. If a buyer sends "300 x 200 x 150 mm" without saying inside or outside, the difference is small on E flute (about 2.8 mm per axis) and substantial on double wall BC (about 13 mm per axis) &mdash; enough to ruin a tight pallet pattern or jam an automated packing line.</p>"""
+<p>Both sets of numbers are useful, but they are not interchangeable. If a buyer sends "300 x 200 x 150 mm" without saying inside or outside, the difference is small on E flute (about 2.8 mm per axis) and substantial on double wall BC (about 13 mm per axis) &mdash; enough to ruin a tight pallet pattern or jam an automated packing line. For how inside dimensions and flap geometry are written into a production carton, see our <a href="@@PREFIX@@resources/rsc-box-guide">RSC box design guide</a>.</p>"""
 
     measure = """
 <h2 id="how-to-measure">How to measure a corrugated box step by step</h2>

@@ -45,6 +45,10 @@ from die_cut_box_top10_article import itemlist_schema as die_cut_box_top10_iteml
 from double_wall_upgrade_article import build_body as build_double_wall_upgrade_body
 from gaylord_box_guide_article import build_body as build_gaylord_box_guide_body
 from ship_candles_article import build_body as build_ship_candles_body
+from rsc_box_design_article import build_body as build_rsc_box_design_body
+from corrugated_pads_article import build_body as build_corrugated_pads_body
+from snowboard_shipping_article import build_body as build_snowboard_shipping_body
+from insulated_shipping_article import build_body as build_insulated_shipping_body
 from top10_article import build_body as build_top10_body, itemlist_schema as top10_itemlist_schema
 from singapore_top10_article import build_body as build_sg_top10_body, itemlist_schema as sg_top10_itemlist_schema
 from dubai_top10_article import build_body as build_dubai_top10_body, itemlist_schema as dubai_top10_itemlist_schema
@@ -85,7 +89,10 @@ ARTICLES = [a for a in _ALL_ARTICLES if a['slug'] in
              'top-die-cut-box-manufacturers',
              'double-wall-corrugated-boxes-upgrade',
              'gaylord-box-bulk-buyers-guide',
-             'how-to-ship-candles-case-pack')]
+             'how-to-ship-candles-case-pack',
+             'corrugated-pads-layer-pads',
+             'how-to-ship-a-snowboard-adjustable-carton',
+             'insulated-shipping-boxes-spec')]
 
 # Publish all 20 country market pages.
 MARKETS = _ALL_MARKETS
@@ -564,7 +571,7 @@ def article_page(a):
     secs = ''.join('<h2>%s</h2><p>%s</p>' % (esc(h), esc(t)) for h, t in a['sections'])
     related = [(p['slug'], p['title']) for p in PRODUCTS[:5]]
     crumbs = [('Resources', 'resources.html'), (a['title'], '')]
-    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types', 'measure_box', 'ect_rating', 'wall_strength', 'box_size_chart', 'choose_flute', 'box_weight_capacity', 'food_dubai_top10', 'cardboard_china_top10', 'cosmetic_gift_box_top10', 'toy_car_packaging_top10', 'blind_box_packaging_top10', 'corrugated_display_top10', 'tea_set_packaging_top10', 'ceramic_packaging_top10', 'moving_boxes_top10', 'corrugated_file_box_top10', 'surprise_box_top10', 'fruit_packaging_top10', 'shoe_box_top10', 'mailer_box_top10', 'pack_shoes', 'fragile_pack', 'die_cut_box_top10', 'double_wall_upgrade', 'gaylord_box_guide', 'ship_candles'):
+    if a.get('custom_builder') in ('top10', 'singapore_top10', 'dubai_top10', 'heavy_duty_top10', 'best_box_top10', 'flute_types', 'measure_box', 'ect_rating', 'wall_strength', 'box_size_chart', 'choose_flute', 'box_weight_capacity', 'food_dubai_top10', 'cardboard_china_top10', 'cosmetic_gift_box_top10', 'toy_car_packaging_top10', 'blind_box_packaging_top10', 'corrugated_display_top10', 'tea_set_packaging_top10', 'ceramic_packaging_top10', 'moving_boxes_top10', 'corrugated_file_box_top10', 'surprise_box_top10', 'fruit_packaging_top10', 'shoe_box_top10', 'mailer_box_top10', 'pack_shoes', 'fragile_pack', 'die_cut_box_top10', 'double_wall_upgrade', 'gaylord_box_guide', 'ship_candles', 'rsc_box_design', 'corrugated_pads', 'snowboard_shipping', 'insulated_shipping'):
         custom_body = (build_sg_top10_body if a.get('custom_builder') == 'singapore_top10'
                        else build_dubai_top10_body if a.get('custom_builder') == 'dubai_top10'
                        else build_heavy_duty_top10_body if a.get('custom_builder') == 'heavy_duty_top10'
@@ -596,6 +603,10 @@ def article_page(a):
                        else build_double_wall_upgrade_body if a.get('custom_builder') == 'double_wall_upgrade'
                        else build_gaylord_box_guide_body if a.get('custom_builder') == 'gaylord_box_guide'
                        else build_ship_candles_body if a.get('custom_builder') == 'ship_candles'
+                       else build_rsc_box_design_body if a.get('custom_builder') == 'rsc_box_design'
+                       else build_corrugated_pads_body if a.get('custom_builder') == 'corrugated_pads'
+                       else build_snowboard_shipping_body if a.get('custom_builder') == 'snowboard_shipping'
+                       else build_insulated_shipping_body if a.get('custom_builder') == 'insulated_shipping'
                        else build_top10_body)(PREFIX, esc)
         body = '''%s
 <section class="page-hero"><div class="container"><div class="crumb">Home / Resources / Article</div>
@@ -947,6 +958,10 @@ def write_llms():
         ('Double Wall Corrugated Boxes: When Does the Upgrade Pay Off?', 'resources/double-wall-corrugated-boxes-upgrade.html', 'Five-ply construction, McKee stack screening, hidden cube and freight costs, and a sample approval checklist for 5,000+ unit orders'),
         ('What Is a Gaylord Box? A Guide for Bulk Material Buyers', 'resources/gaylord-box-bulk-buyers-guide.html', 'Pallet-sized corrugated bulk bins: 48 x 40 GMA footprint, wall count, base, pallet, liner, material matching and load verification'),
         ('How to Ship Candles: Test a Case Pack for Glass Jars', 'resources/how-to-ship-candles-case-pack.html', 'Fitted inserts and dividers, starting case dimensions, board grade, heat and carrier rules, and a seven-step sample validation workflow'),
+        ('RSC Box Design: Specify Dimensions, Flaps and Board Grade', 'resources/rsc-box-guide.html', 'Regular slotted container (FEFCO 0201) inside dimensions, flap geometry, flute and ECT selection, closure and sample validation'),
+        ('Corrugated Pads: How to Choose a Layer Pad for Pallet Loads', 'resources/corrugated-pads-layer-pads.html', 'Layer pad footprint, B/C/BC flute and ECT selection, fiber vs PP pad comparison, anti-slip control and loaded-pallet validation'),
+        ('How to Ship a Snowboard: Adjustable Cartons for Multiple Sizes', 'resources/how-to-ship-a-snowboard-adjustable-carton.html', 'Adjustable pre-scored and telescoping long cartons, edge guards, tip/tail blocks, carrier size rules and a repeatable pack-out'),
+        ('Insulated Shipping Boxes: Specify the Corrugated Outer and Liner System', 'resources/insulated-shipping-boxes-spec.html', 'Usable cavity sizing, outer carton ECT, EPS vs foil-lined vs molded fiber liners, moisture control and thermal qualification'),
         ('Global Markets', 'markets.html', '20 country market pages'),
         ('About', 'about.html', 'Company and manufacturing overview'),
         ('Contact', 'contact.html', 'Email, WhatsApp and address'),

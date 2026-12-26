@@ -310,7 +310,7 @@ Always verify current carrier rules, mill certificates and physical performance 
 <a href="@@PREFIX@@resources/ect-vs-burst.html">ECT vs Burst Test and McKee calculator</a>,
 <a href="@@PREFIX@@resources/types-of-flutes-in-corrugated-boxes.html">Types of flutes in corrugated boxes</a>,
 <a href="@@PREFIX@@resources/measure-corrugated-box.html">How to measure a corrugated box</a> and
-<a href="@@PREFIX@@resources/single-double-triple-wall.html">Single Wall vs Double Wall vs Triple Wall overview</a>,
+<a href="@@PREFIX@@resources/single-vs-double-wall-weight-capacity">Single Wall vs Double Wall weight capacity guide</a>,
 <a href="@@PREFIX@@resources/double-wall-corrugated-boxes-upgrade.html">Double Wall Corrugated Boxes: When Does the Upgrade Pay Off?</a> and
 <a href="@@PREFIX@@resources/gaylord-box-bulk-buyers-guide.html">What Is a Gaylord Box? A Guide for Bulk Material Buyers</a>.</p>
 <p class="disclaimer">Corruline is a corrugated packaging manufacturer based in Shenzhen, China.

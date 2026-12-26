@@ -197,7 +197,8 @@ from E flute to C flute improves cushioning but does not stop jar-to-jar breakag
 is <strong>C flute RSC with ECT 40–44 + die-cut partitions</strong>; if the carton will be stacked six
 high on an ocean pallet, step up to <strong>BC double wall</strong> and verify the bottom-box BCT.
 Changing only the flute letter would have been the most expensive mistake to fix after a damaged
-container arrived.</p>"""
+container arrived. For a long, high-aspect-ratio carton specified in double wall with adjustable
+scores, see our <a href="@@PREFIX@@resources/how-to-ship-a-snowboard-adjustable-carton">snowboard shipping carton guide</a>.</p>"""
 
     # Interactive product flute selector
     presets = json.dumps([{"key": p[0], "kg": p[2], "frag": p[3], "print": p[4],
@@ -392,4 +393,6 @@ Quantity: [MOQ 5,000 units per design] | Destination: [country / port]</code>
     )
 
     return (lead + answer + flow + matrix + factors + tradeoff + selector
-            + checklist + faq_html).replace("@@PREFIX@@", prefix)
+            + checklist + faq_html).replace("@@PREFIX@@", prefix).replace(
+                'href="resources/', 'href="' + prefix + 'resources/').replace(
+                'href="quote', 'href="' + prefix + 'quote')

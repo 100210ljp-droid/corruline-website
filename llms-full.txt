@@ -178,6 +178,22 @@ Pallet-sized corrugated bulk bins: 48 x 40 GMA footprint, wall count, base, pall
 URL: https://corruline.com/resources/how-to-ship-candles-case-pack
 Fitted inserts and dividers, starting case dimensions, board grade, heat and carrier rules, and a seven-step sample validation workflow
 
+## RSC Box Design: Specify Dimensions, Flaps and Board Grade
+URL: https://corruline.com/resources/rsc-box-guide
+Regular slotted container (FEFCO 0201) inside dimensions, flap geometry, flute and ECT selection, closure and sample validation
+
+## Corrugated Pads: How to Choose a Layer Pad for Pallet Loads
+URL: https://corruline.com/resources/corrugated-pads-layer-pads
+Layer pad footprint, B/C/BC flute and ECT selection, fiber vs PP pad comparison, anti-slip control and loaded-pallet validation
+
+## How to Ship a Snowboard: Adjustable Cartons for Multiple Sizes
+URL: https://corruline.com/resources/how-to-ship-a-snowboard-adjustable-carton
+Adjustable pre-scored and telescoping long cartons, edge guards, tip/tail blocks, carrier size rules and a repeatable pack-out
+
+## Insulated Shipping Boxes: Specify the Corrugated Outer and Liner System
+URL: https://corruline.com/resources/insulated-shipping-boxes-spec
+Usable cavity sizing, outer carton ECT, EPS vs foil-lined vs molded fiber liners, moisture control and thermal qualification
+
 ## Global Markets
 URL: https://corruline.com/markets
 20 country market pages

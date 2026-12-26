@@ -33,6 +33,10 @@ from die_cut_box_top10_article import FAQ as DIE_CUT_BOX_TOP10_FAQ
 from double_wall_upgrade_article import FAQ as DOUBLE_WALL_UPGRADE_FAQ
 from gaylord_box_guide_article import FAQ as GAYLORD_BOX_GUIDE_FAQ
 from ship_candles_article import FAQ as SHIP_CANDLES_FAQ
+from rsc_box_design_article import FAQ as RSC_BOX_DESIGN_FAQ
+from corrugated_pads_article import FAQ as CORRUGATED_PADS_FAQ
+from snowboard_shipping_article import FAQ as SNOWBOARD_SHIPPING_FAQ
+from insulated_shipping_article import FAQ as INSULATED_SHIPPING_FAQ
 
 PRODUCTS = [
     {
@@ -462,21 +466,14 @@ INDUSTRIES = [
 ARTICLES = [
     {
         "slug": "rsc-box-guide",
-        "title": "What Is an RSC Box? A Guide to Regular Slotted Containers",
-        "meta": "A regular slotted container (RSC) is the most common corrugated shipping box. Learn its structure, when to use it and how to specify one for bulk orders.",
-        "image": "shipping-boxes.png",
-        "intro": "An RSC box, or Regular Slotted Container, is the standard corrugated shipping carton. All four flaps fold in from the body panels and the two outer flaps meet at the centre of the top and bottom. It is the most widely used box style because it ships flat, packs efficiently and suits a very broad range of products.",
-        "sections": [
-            ["How an RSC is constructed", "A single corrugated sheet is cut and scored into four body panels with flaps attached to the top and bottom. When folded, the major flaps meet in the middle and are sealed with tape, staples or adhesive. The minor flaps sit inside. This simple structure is why RSC boxes are economical at volume and easy to assemble automatically."],
-            ["When to choose an RSC box", "RSC cartons suit general merchandise, warehousing, e-commerce fulfilment and distribution where the product does not need a custom-shaped box. If you need higher top strength for stacking, a full overlap box (FOL) may be more suitable. If presentation matters, consider a die-cut mailer or a printed carton."],
-            ["How to specify an RSC box", "Give the inside length x width x height in millimetres, the board grade or flute, the required print colours and the order quantity. Also state the product weight and stacking requirement so the board can be checked against the load. A drawing or existing sample removes ambiguity."],
-            ["RSC and shipping cost", "Because RSC boxes ship flat, they consume very little container space. Carton dimensions still matter: small changes can improve pallet patterns and reduce freight per unit. Ask for a packing calculation together with the quotation."]
-        ],
-        "faq": [
-            ["Are RSC boxes recyclable?", "Corrugated cardboard is widely recyclable. Actual recyclability depends on local collection systems and any non-paper additives such as laminates or heavy coatings."],
-            ["What is the difference between RSC and FOL?", "In an RSC the outer flaps meet at the centre. In a full overlap (FOL) carton they overlap completely, creating a double layer on top and bottom for better stacking strength."],
-            ["Can RSC boxes be printed?", "Yes. Flexographic printing is common for shipping cartons, while digital or litho-lamination is used for higher graphic quality."]
-        ]
+        "title": "RSC Box Design: Specify Dimensions, Flaps and Board Grade",
+        "meta": "A B2B specification guide to the RSC (regular slotted container, FEFCO 0201): inside dimensions, flap geometry, ECT and flute selection, closure and sample validation for 5,000+ unit orders.",
+        "image": "rsc-design-flap-anatomy.webp",
+        "intro": "An RSC box, or Regular Slotted Container, is the standard corrugated shipping carton. Learn how to specify inside dimensions, flap layout, flute and board grade for a repeatable bulk order.",
+        "sections": [],
+        "faq": RSC_BOX_DESIGN_FAQ,
+        "custom_builder": "rsc_box_design",
+        "date_modified": "2026-12-26"
     },
     {
         "slug": "flute-guide",
@@ -1026,6 +1023,42 @@ ARTICLES = [
         "sections": [],
         "faq": SHIP_CANDLES_FAQ,
         "custom_builder": "ship_candles",
+        "date_published": "2026-12-26",
+        "date_modified": "2026-12-26"
+    },
+    {
+        "slug": "corrugated-pads-layer-pads",
+        "title": "Corrugated Pads: How to Choose a Layer Pad for Pallet Loads",
+        "meta": "A B2B guide to corrugated pads and layer sheets: pallet footprint, B/C/BC flute selection, ECT, fiber vs PP comparison, anti-slip control and a physical validation checklist for 5,000+ unit orders.",
+        "image": "cp-pads-pallet-layer-stacks.webp",
+        "intro": "Corrugated pads distribute stacked load, separate carton tiers and protect palletised goods. Learn how to choose flute, caliper, ECT and surface treatment before ordering in bulk.",
+        "sections": [],
+        "faq": CORRUGATED_PADS_FAQ,
+        "custom_builder": "corrugated_pads",
+        "date_published": "2026-12-26",
+        "date_modified": "2026-12-26"
+    },
+    {
+        "slug": "how-to-ship-a-snowboard-adjustable-carton",
+        "title": "How to Ship a Snowboard: Adjustable Cartons for Multiple Sizes",
+        "meta": "A B2B pack-out guide for shipping snowboards: adjustable pre-scored and telescoping cartons, edge guards, tip and tail blocks, carrier size rules and a six-step validation protocol.",
+        "image": "snowboard-adjustable-long-carton.webp",
+        "intro": "Snowboards are damaged in transit when they slide, their steel edges cut through thin board, or a long carton flexes. Build a repeatable pack-out with an adjustable-length corrugated carton.",
+        "sections": [],
+        "faq": SNOWBOARD_SHIPPING_FAQ,
+        "custom_builder": "snowboard_shipping",
+        "date_published": "2026-12-26",
+        "date_modified": "2026-12-26"
+    },
+    {
+        "slug": "insulated-shipping-boxes-spec",
+        "title": "Insulated Shipping Boxes: Specify the Corrugated Outer and Liner System",
+        "meta": "A B2B specification guide to insulated shipping boxes: usable cavity sizing, outer carton ECT, EPS vs foil-lined vs molded fiber, moisture control and thermal qualification before a 5,000+ unit order.",
+        "image": "insulated-shipper-liner-cutaway.webp",
+        "intro": "An insulated shipping box is a system: corrugated outer carton, insulating liner, coolant layout and moisture control. Separate the structural specification from the thermal qualification.",
+        "sections": [],
+        "faq": INSULATED_SHIPPING_FAQ,
+        "custom_builder": "insulated_shipping",
         "date_published": "2026-12-26",
         "date_modified": "2026-12-26"
     }

@@ -178,11 +178,13 @@ verified at the intended stack height and route.</p>
 <p>For a repeat B2B programme, paper-based engineered cushioning (die-cut corrugated cradles,
 partitions and honeycomb pads) usually lowers both damage rate and packing labour while meeting
 retailer recyclability requirements. Reserve foam for products whose fragility cannot be met with
-paper solutions, and use bubble or air pillows where SKU variety makes fixed tooling impractical.</p>
-""" % "".join(
+paper solutions, and use bubble or air pillows where SKU variety makes fixed tooling impractical.
+For palletised tiers and base sheets, see our
+<a href="%sresources/corrugated-pads-layer-pads">corrugated pads and layer pad guide</a>.</p>
+""" % ("".join(
         '<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (a, b, c, d)
         for a, b, c, d in material_rows
-    )
+    ), prefix)
 
     calculator = """
 <h2 id="fragile-calculator">Fragile pack calculator</h2>
